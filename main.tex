@@ -5,6 +5,8 @@
 \usepackage{amsmath, amssymb}
 \usepackage{braket}
 \usepackage[hidelinks]{hyperref}
+\usepackage{tikz}
+\usetikzlibrary{quantikz}
 
 \title{ECE 523 Quantum Computing Portfolio}
 \author{Manny Serrano Campa}
@@ -19,482 +21,791 @@
 \section*{Introduction}
 \addcontentsline{toc}{section}{Introduction}
 
-This portfolio contains reading notes, exercises and glossary terms related to Quantum Computing, developed throughout the Fall 2026 semester as part of my ECE 523 Quantum Computing course. 
+This portfolio contains reading notes, exercises and glossary terms
+for ECE 523 Quantum Computing, Fall 2026. Exercises are from the
+Exercise Set by Prof.~Natalie Klco.
 
-Exercises were taken from the Exercise Set pdf constructed by Prof. Natalie Klco. // insert link here. 
 
 
-% Add your introduction as the portfolio develops.
-
+\newpage
 \part{Reading Notes}
 
-% Add reading notes here.
+\section{KLM Chapter 1: Introduction and Background}
 
+\noindent\textit{Source: Kaye, Laflamme and Mosca, An Introduction
+to Quantum Computing (2007), Chapter 1.}
+
+\subsection{Overview (KLM 1.1)}
+
+An information processing task can always be translated to a
+physical task. Quantum information processing uses the physical
+reality of quantum theory for impossible/infeasible tasks.
+
+\subsection{Complexity (KLM 1.2)}
+
+\textbf{Complexity} of computation: amount of resources used by a
+computer to solve a problem. Example resources are time and space
+(amount of memory).
+
+Problem: general task. Instance: specific case. We measure a resource
+as a function of the length of the input of the instance. Example:
+multiplying two $n$-bit numbers takes $2n^2+3$ units of time.
+
+$O$-notation is an upper bound: $O(n)$ means at most $n$ steps.
+$\Omega$ is a lower bound: $\Omega(n)$ means at least $n$ steps.
+
+An algorithm is \textbf{efficient} with respect to a resource if it
+uses $O(n^k)$ for some $k$, i.e.\ polynomial with respect to the
+resource. Linear $O(n)$ and logarithmic $O(\log n)$ are also
+efficient. $\Omega(c^n)$ resources is exponential, not efficient.
+\textbf{Superpolynomial}: runtime can't be bounded above by any
+polynomial ($\approx$ exponential).
+
+\paragraph{Church--Turing Thesis.} A computing problem can be solved
+on any computer iff it can be solved by a simple Turing machine.
+
+\paragraph{Turing machine.} A finite set of states, an infinite
+``tape'' which can be written to and read using a finite alphabet,
+and a transition function which specifies the next state in terms of
+the current state and the current head (read/write tape).
+
+% Figure: Turing machine states s0 -> s1 (loop) -> stop (add later)
+
+\paragraph{RAM (random access machine).} Log RAM: $n$-bit numbers
+take time $n$. A probabilistic Turing machine is a coin flipper: it
+makes a random binary choice each step.
+
+\paragraph{(Classical) Strong Church--Turing Thesis.} A probabilistic
+Turing machine can efficiently simulate any realistic model of
+computation (consistent with the laws of physics / accounts for all
+physical resources). We need error correction in a fault-tolerant way
+to deal with realistic errors.
+
+\textbf{Problem:} classical physics is not powerful enough to
+efficiently simulate quantum physics. \textbf{Solution:} the quantum
+computing model replaces the probabilistic Turing machine.
+
+\paragraph{Quantum Strong Church--Turing Thesis.} A quantum Turing
+machine can efficiently simulate any realistic model of computation.
+
+\subsection{Circuit Model of Computation (KLM 1.3)}
+
+Acyclic: bits move linearly, wires never feed back to a prior
+location. A circuit $C_n$ has $n$ wires. A circuit is an array or
+network of gates (from a finite family).
+
+% Figure: example circuit, inputs i1-i4, gates G1-G4, outputs o1-o4 (add later)
+
+Family of circuits: the set $\{C_n\mid n\in\mathbb{Z}^+\}$, one
+circuit for each input size $n$. $|C_n|\in O(n^k)$, where $|C_n|$
+denotes the number of gates in $C_n$.
+
+Universality: a finite set of different gates can construct a
+circuit for any computation.
+
+\paragraph{KLM 1.3.1.} A set of gates is universal for classical
+computation if, for any positive integers $n,m$ and function
+$f:\{0,1\}^n\to\{0,1\}^m$, a circuit can be constructed for computing
+$f$ using only gates from that set. For example, the NAND function is
+universal. The Toffoli gate is a reversible 3-bit CCNOT:
+$A'=A$, $B'=B$, $C'=C\oplus AB$.
+
+% Figure: Toffoli gate (add later)
+
+\textbf{Complexity} = number of gates. \textbf{Depth} = number of
+time slices (a single gate requires a single time slice).
+\textbf{Width/space} = number of bits/wires.
+
+\subsection{Linear Algebra (KLM 1.4)}
+
+A single bit is 0 with probability $p_0$ and 1 with probability $p_1$:
+$$\begin{pmatrix}p_0\\p_1\end{pmatrix},\qquad
+\text{if deterministic } p_0=1,\ p_1=0\ \to\ \begin{pmatrix}1\\0\end{pmatrix}.$$
+State of wires = vectors, gates = operators (matrices):
+$$\mathrm{NOT}\begin{pmatrix}1\\0\end{pmatrix}=\begin{pmatrix}0\\1\end{pmatrix},\qquad
+\mathrm{NOT}\begin{pmatrix}0\\1\end{pmatrix}=\begin{pmatrix}1\\0\end{pmatrix},\qquad
+\begin{pmatrix}0&1\\1&0\end{pmatrix}\begin{pmatrix}1\\0\end{pmatrix}=\begin{pmatrix}0\\1\end{pmatrix}.$$
+For 2 wires, $\{00,01,10,11\}$ with $\mathrm{prob}(ij)=p_iq_j$, a
+4-dimensional vector of probabilities. This is the tensor product of
+the 2-dim vectors for the first and second wires separately:
+$$\begin{pmatrix}p_0q_0\\p_0q_1\\p_1q_0\\p_1q_1\end{pmatrix}
+=\begin{pmatrix}p_0\\p_1\end{pmatrix}\otimes\begin{pmatrix}q_0\\q_1\end{pmatrix}.$$
+Tensor products arise when probabilistic systems are composed of 2 or
+more subsystems.
+
+\paragraph{Controlled-NOT gate (CNOT).} $t\oplus c$, reversible. Acts
+on 2 bits, a control bit and a target bit. Applies NOT to $t$ if
+$c=1$, nothing otherwise:
+
+\begin{center}
+\begin{tabular}{c c}
+input $ct$ & output $ct$ \\ \hline
+00 & 00 \\ 01 & 01 \\ 10 & 11 \\ 11 & 10
+\end{tabular}
+\end{center}
+
+With columns as inputs $00,01,10,11$ and rows as outputs,
+$$\mathrm{CNOT}=\begin{pmatrix}1&0&0&0\\0&1&0&0\\0&0&0&1\\0&0&1&0\end{pmatrix}.$$
+One 1 per row and per column, so it is a permutation and reversible.
+Example, $c=1$, $t=0$:
+$$\begin{pmatrix}1&0&0&0\\0&1&0&0\\0&0&0&1\\0&0&1&0\end{pmatrix}
+\begin{pmatrix}0\\0\\1\\0\end{pmatrix}=\begin{pmatrix}0\\0\\0\\1\end{pmatrix},
+\qquad 10\to11.$$
+
+% Figure: CNOT circuit (add later)
+
+\subsection{Reversible Computation (KLM 1.5)}
+
+A computation is \textbf{reversible} if we can recover the input given
+the output. NOT is reversible. AND is not reversible: given output 1
+we know $a=b=1$, but if 0 we don't know. Reversible = one to one.
+
+\begin{center}
+\begin{tabular}{c c c}
+$a$ & $b$ & $a\wedge b$ \\ \hline
+0 & 0 & 0 \\ 0 & 1 & 0 \\ 1 & 0 & 0 \\ 1 & 1 & 1
+\end{tabular}
+\end{center}
+
+Any irreversible computation can be transformed to be reversible!
+Reversible AND needs another input:
+$$(x_0,x_1,x_2)\to(x_0,x_1,x_2\oplus(x_0\wedge x_1)).$$
+If we fix $x_2=0$, the output is the AND of $x_0$ and $x_1$.
+
+Given an irreversible circuit with depth $T$ and space $S$, the
+reversible version uses $O(S+ST)$ space (more space/number of bits)
+and depth $O(T)$.
+
+\paragraph{How to reverse then clean up.} $(x,c)\to(x,c\oplus f(x))$:
+XOR the answer onto a separate $c$ register, set $c=0$. Run $C_f$,
+copy the output onto the copy register with CNOTs, then run $C_f^{-1}$
+to reverse $C_f$. In quantum, we cannot just discard information
+correlated to kept bits.
+
+% Figure: C_f, CNOT copy, C_f^{-1} circuit (add later)
+
+\subsection{Quantum Physics (KLM 1.6)}
+
+% Figure: photon source, beam splitter, detectors 1 and 2 (add later)
+
+Each photon is 50\% reflection or transmission: 50\% $D_1$, 50\% $D_2$
+(coin flip).
+
+% Figure: modified setup, two beam splitters and mirrors M1, M2 (add later)
+
+In the modified setup, classical predicts 50/50, but actually 100\% at
+only one detector ($D_2$). Quantum says that the BS causes a
+\textbf{superposition} of taking both the 0 and 1 paths! The general
+path state is
+$$\alpha_0\begin{pmatrix}1\\0\end{pmatrix}+\alpha_1\begin{pmatrix}0\\1\end{pmatrix}
+=\begin{pmatrix}\alpha_0\\\alpha_1\end{pmatrix}.$$
+The probability of path 0 is $|\alpha_0|^2$ and of path 1 is
+$|\alpha_1|^2$, so $|\alpha_0|^2+|\alpha_1|^2=1$.
+
+\paragraph{After the 1st BS.} When the photon passes through a BS,
+multiply the state vector by
+$$\frac{1}{\sqrt2}\begin{pmatrix}1&i\\i&1\end{pmatrix},$$
+so path 0 is
+$$\frac{1}{\sqrt2}\begin{pmatrix}1&i\\i&1\end{pmatrix}\begin{pmatrix}1\\0\end{pmatrix}
+=\frac{1}{\sqrt2}\begin{pmatrix}1\\i\end{pmatrix}
+=\frac{1}{\sqrt2}\begin{pmatrix}1\\0\end{pmatrix}+\frac{i}{\sqrt2}\begin{pmatrix}0\\1\end{pmatrix}.$$
+If we measure, the probability of 0 after the first BS is
+$|1/\sqrt2|^2=1/2$ and of 1 is $|i/\sqrt2|^2=1/2$. If we don't measure
+which path immediately after the 1st BS, the state is still
+$\frac{1}{\sqrt2}(1,i)^T$.
+
+\paragraph{After the 2nd BS.}
+$$\frac{1}{\sqrt2}\begin{pmatrix}1&i\\i&1\end{pmatrix}\frac{1}{\sqrt2}\begin{pmatrix}1\\i\end{pmatrix}
+=\frac{1}{\sqrt2}\begin{pmatrix}0\\2i/\sqrt2\end{pmatrix}=\begin{pmatrix}0\\i\end{pmatrix}.$$
+Now we see the photon at path 1 with probability $|i|^2=1$. The 2nd
+BS causes the 2 paths (in superposition) to \textbf{interfere}.
+
+\subsection{Quantum Physics and Computation (KLM 1.7)}
+
+Information must be stored in some physical medium and processed by a
+physical process to be useful, so the laws of physics dictate the
+information-processing machine. Quantum physics matters at smaller
+scales.
+
+Classical machines take up exponential overhead in resources for
+simulating quantum-physical systems. David Deutsch was the first to
+propose the quantum Turing machine and the quantum circuit model. A QC
+can solve some problems that have no known efficient solution on a
+probabilistic Turing machine!
+
+\section{KLM Chapter 2: Linear Algebra and the Dirac Notation}
+
+\noindent\textit{Source: Kaye, Laflamme and Mosca, An Introduction
+to Quantum Computing (2007), Chapter 2.}
+
+\subsection{Hilbert Spaces (KLM 2.1)}
+
+Hilbert spaces are finite dimensional; for computation we use
+dimension $2^n$ for positive integer $n$. Example:
+$$\sqrt{\tfrac23}\ket{01}+\tfrac{i}{\sqrt3}\ket{11}
+=\sqrt{\tfrac23}\ket0\otimes\ket1+\tfrac{i}{\sqrt3}\ket1\otimes\ket1
+\ \to\ \begin{pmatrix}0\\\sqrt{2/3}\\0\\i/\sqrt3\end{pmatrix}\ \text{(column matrix)}.$$
+
+\subsection{Dual Vectors (KLM 2.2)}
+
+The inner product takes two vectors from the same space and evaluates
+to a single complex number ($c=a+bi$, $c^*=a-bi$). $\langle v,w\rangle$
+has the properties:
+\begin{enumerate}
+\item Linearity: $\langle v,\sum_i\lambda_iw_i\rangle=\sum_i\lambda_i\langle v,w_i\rangle$.
+\item Conjugate commutativity: $\langle v,w\rangle=\langle w,v\rangle^*$.
+\item Non-negativity: $\langle v,v\rangle\ge0$, with equality iff $v=0$.
+\end{enumerate}
+An inner product example is the dot product for column vectors:
+$$v\cdot w=(v_1^*\ \cdots\ v_n^*)\begin{pmatrix}w_1\\\vdots\\w_n\end{pmatrix}=\sum_{i}^{n}v_i^*w_i.$$
+
+\paragraph{Dual vector space $\mathcal{H}^*$.} $\mathcal{H}$ is a
+Hilbert space. $\mathcal{H}^*$ is the set of linear maps
+$\mathcal{H}\to\mathbb{C}$. It has elements $\bra{x}$ (dual of
+$\ket{x}$), obtained from $\ket{x}$ by taking the row matrix, then the
+complex conjugate. $\braket{x|\psi}$ is the inner product. Example,
+$$\ket\psi=\sqrt{\tfrac23}\ket{01}+\tfrac{i}{\sqrt3}\ket{11},\qquad
+\ket\varphi=\sqrt{\tfrac12}\ket{10}+\sqrt{\tfrac12}\ket{11},$$
+$$\braket{\psi|\varphi}=\left(0,\sqrt{\tfrac23},0,\tfrac{-i}{\sqrt3}\right)
+\begin{pmatrix}0\\0\\1/\sqrt2\\1/\sqrt2\end{pmatrix}
+=0+0+0+\frac{-i}{\sqrt3}\cdot\frac{1}{\sqrt2}=\frac{-i}{\sqrt6}.$$
+
+\paragraph{Definitions.} Two vectors are \textbf{orthogonal} if their
+inner product is zero. The \textbf{norm} of a vector is
+$\|\ket\psi\|=\sqrt{\braket{\psi|\psi}}$ (square root of the inner
+product with itself). A \textbf{unit vector} has $\|\ket\psi\|=1$. A
+set of unit vectors that are mutually orthogonal is an
+\textbf{orthonormal set}. Kronecker delta: $\delta_{i,j}=1$ if $i=j$,
+0 otherwise.
+
+\paragraph{Orthonormal basis.} A set of mutually orthogonal,
+unit-length vectors that is big enough to build every state in the
+space; the inner product finds how much of each basis vector is in the
+state. For a Hilbert space $\mathcal{H}$ of dim $2^n$, a set of $2^n$
+vectors $B=\{\ket{b_m}\}\subseteq\mathcal{H}$ is an orthonormal basis
+if $\braket{b_n|b_m}=\delta_{n,m}$ for all $b_n,b_m\in B$ and every
+$\ket\psi\in\mathcal{H}$ can be written as
+$$\ket\psi=\sum_{b_n\in B}\psi_n\ket{b_n},\qquad\psi_n\in\mathbb{C}.$$
+The values $\psi_n=\braket{b_n|\psi}$ are the coefficients of
+$\ket\psi$ with respect to the basis $\{\ket{b_n}\}$.
+
+Example: the basis vectors $\ket{00},\ket{01},\ket{10},\ket{11}$ are
+represented by the column vectors
+$$(1,0,0,0)^T,\quad(0,1,0,0)^T,\quad(0,0,1,0)^T,\quad(0,0,0,1)^T.$$
+The inner product of any 2 is 0 and the norm is 1, so
+$\braket{b_n|b_m}=\delta_{n,m}$.
+
+\paragraph{Hadamard basis.} 2-dimensional, with basis vectors
+$\ket{\pm}=\frac{1}{\sqrt2}(\ket0\pm\ket1)$.
+$$\braket{+|-}=\tfrac12(\bra0+\bra1)(\ket0-\ket1)
+=\tfrac12\begin{pmatrix}1\\1\end{pmatrix}\cdot\begin{pmatrix}1\\-1\end{pmatrix}
+=\tfrac12(1-1)=0,$$
+$$\|\ket+\|^2=\braket{+|+}=\tfrac12(\bra0+\bra1)(\ket0+\ket1)
+=\tfrac12\begin{pmatrix}1\\1\end{pmatrix}\cdot\begin{pmatrix}1\\1\end{pmatrix}
+=\tfrac12\cdot2=1.$$
+
+If we express $\ket\psi=\sum_i\alpha_i\ket{\phi_i}$ with respect to
+any orthonormal basis $\{\ket{\phi_i}\}$, then
+$\|\ket\psi\|^2=\sum_i|\alpha_i|^2$ (length$^2$ = sum of
+coefficients$^2$), so the length of $\ket\psi$ is
+$\sqrt{|\alpha_1|^2+|\alpha_2|^2+\cdots}$. The set $\{\bra{b_n}\}$ is
+an orthonormal basis for $\mathcal{H}^*$, called the dual basis.
+
+\subsection{Operators (KLM 2.3)}
+
+A linear operator (lin.\ alg.) is a linear transformation
+$T:\mathcal{H}\to\mathcal{H}$ of the vector space to itself.
+
+\paragraph{Outer product.} $\ket\psi\bra\varphi$ (ket, bra) is an
+operator that eats a vector and spits out a vector:
+$$(\ket\psi\bra\varphi)\ket\gamma=\ket\psi\braket{\varphi|\gamma}
+=(\braket{\varphi|\gamma})\ket\psi.$$
+It projects $\gamma$ onto $\varphi$, and the scalar
+$\braket{\varphi|\gamma}$ scales $\ket\psi$.
+
+The outer product of the same vector, $\ket\psi\bra\psi$:
+$$(\ket\psi\bra\psi)\ket\varphi=\ket\psi\braket{\psi|\varphi}=\braket{\psi|\varphi}\ket\psi$$
+projects $\varphi$ in $\mathcal{H}$ onto the 1-dim subspace of
+$\mathcal{H}$ spanned by $\ket\psi$; $\braket{\psi|\varphi}$ is how
+much $\varphi$ overlaps with $\psi$, pointing in the $\ket\psi$
+direction. If $\braket{\psi|\varphi}=0$, $\varphi$ is perpendicular to
+$\psi$.
+
+\paragraph{Building an operator from a basis.}
+$$T=\sum_{b_n,b_m\in B}T_{n,m}\ket{b_n}\bra{b_m},\qquad
+T_{n,m}=\bra{b_n}T\ket{b_m}.$$
+We sum terms for all basis vector pairs ($n\times n$ pairs). Each
+term takes whatever is along $b_m$ and projects it along $b_n$.
+$T_{n,m}$ is a scalar: $T$ acts on $\ket{b_m}$, then the inner product
+gives how much it points along $b_n$. When $T$ acts on a state,
+$$T\ket\psi=\sum_{b_n,b_m\in B}T_{n,m}\ket{b_n}\braket{b_m|\psi}
+=\sum_{b_n,b_m\in B}T_{n,m}\braket{b_m|\psi}\ket{b_n}:$$
+how much $\psi$ is along $b_m$, reported to the $\ket{b_n}$ direction.
+As a matrix, $T_{n,m}$ is the entry in the $n$th row, $m$th column.
+
+Example: $Z$ maps $\ket0\to\ket0$, $\ket1\to-\ket1$. With
+$B=\{\ket0,\ket1\}$ there are $2\times2=4$ entries:
+$T_{0,0}=\bra0Z\ket0=1$, $T_{0,1}=\bra0Z\ket1=0$,
+$T_{1,0}=\bra1Z\ket0=0$, $T_{1,1}=\bra1Z\ket1=-1$, so
+$$Z=\sum_{n,m}T_{n,m}\ket{b_n}\bra{b_m}=\ket0\bra0-\ket1\bra1
+=\begin{pmatrix}1&0\\0&-1\end{pmatrix}.$$
+
+\paragraph{Identity operator.}
+$$\mathbb{I}=\sum_{b_n\in B}\ket{b_n}\bra{b_n},$$
+the resolution of the identity in basis $B$ (basically takes
+projections onto every basis direction and sums; does nothing to the
+vectors). It lets you break a vector into basis pieces by inserting it
+in the middle:
+$$\braket{\varphi|\psi}=\bra\varphi\mathbb{1}\ket\psi
+=\bra\varphi\Big(\sum_n\ket{b_n}\bra{b_n}\Big)\ket\psi
+=\sum_n\braket{\varphi|b_n}\braket{b_n|\psi}\quad\text{(sum of numbers)}.$$
+
+\paragraph{Adjoint.} If $T$ is on $\mathcal{H}$ and
+$\ket\varphi\in\mathcal{H}$, the map
+$\ket\psi\to\bra\varphi(T\ket\psi)$ maps $\mathcal{H}\to\mathbb{C}$,
+so it belongs to $\mathcal{H}^*$ and corresponds to some vector
+$\bra{\varphi'}$. The adjoint of $T$ is the linear map
+$\ket\varphi\to\ket{\varphi'}$, with
+$\bra\varphi(T\ket\psi)=\braket{\varphi'|\psi}$.
+$T^\dagger$ = adjoint of $T$ = the linear operator that satisfies
+$$(\bra\psi T^\dagger\ket\varphi)^*=\bra\varphi T\ket\psi
+\qquad\forall\ket\psi,\ket\varphi\in\mathcal{H}$$
+(for every pair of vectors, as long as they live inside the space
+$\mathcal{H}$). $T^\dagger$ is the complex conjugate transpose of $T$:
+$$T=\begin{pmatrix}1&2i\\3&4\end{pmatrix},\qquad
+T^\dagger=\begin{pmatrix}1&3\\-2i&4\end{pmatrix}.$$
+
+\paragraph{Unitary.} $U^\dagger=U^{-1}$, so $U^\dagger U=\mathbb{1}$.
+Unitary operators preserve inner products between vectors and
+preserve the norm of vectors:
+$$\bra\psi U^\dagger U\ket\psi=\braket{\psi|\psi},\qquad
+\bra\varphi U^\dagger U\ket\psi=\braket{\varphi|\psi}.$$
+The length of $U\ket\psi$ equals the length of $\ket\psi$. It's like
+rotating vectors in 3D space; $U$ never creates/destroys probability
+of states.
+
+\paragraph{Hermitian.} $T^\dagger=T$.
+
+\paragraph{Projector.} A projector on vector space $\mathcal{H}$ is a
+linear operator $P$ that satisfies $P^2=P$. An orthogonal projector
+also satisfies $P^\dagger=P$.
+
+\paragraph{Eigenvector.} $\ket\psi$ is an eigenvector of operator $T$
+if $T\ket\psi=c\ket\psi$, where the constant $c$ is the eigenvalue of
+$T$ corresponding to $\ket\psi$.
+
+Eigenvalues of Hermitian operators are real: if $T=T^\dagger$ and
+$T\ket\psi=\lambda\ket\psi$, then $\lambda\in\mathbb{R}$, since
+$$\bra\psi T\ket\psi=(\bra\psi T^\dagger\ket\psi)^*
+\ \Rightarrow\ \lambda\braket{\psi|\psi}=\lambda^*\braket{\psi|\psi}.$$
+This is why Hermitian operators are used to represent observables.
+
+\paragraph{Trace.} The trace of an operator $A$ acting on
+$\mathcal{H}$, with $\{\ket{b_n}\}$ an orthonormal basis, is
+$$\mathrm{Tr}(A)=\sum_{b_n}\bra{b_n}A\ket{b_n}:$$
+pick the diagonal entries of $A$, then sum them. The trace is cyclic:
+$\mathrm{Tr}(ABC)=\mathrm{Tr}(CAB)=\mathrm{Tr}(BCA)$. Trace in a new
+basis: $\mathrm{Tr}(U^\dagger AU)=\mathrm{Tr}(UU^\dagger A)=\mathrm{Tr}(A)$,
+so $\mathrm{Tr}(A)$ is independent of the basis in which it is
+expressed.
+
+\subsection{Spectral Theorem (KLM 2.4)}
+
+\textbf{Normal operator}: $A$ satisfies $AA^\dagger=A^\dagger A$. Both
+unitary and Hermitian operators are normal.
+
+For every finite-dim normal matrix $T$, there is an orthonormal basis
+consisting of eigenvectors $\ket{T_i}$ of $T$. $T$ is diagonal in its
+own eigenbasis,
+$$T=\sum_iT_i\ket{T_i}\bra{T_i},$$
+with eigenvalues $T_i$. The set of eigenvalues of $T$ is the spectrum
+of $T$.
+
+\textbf{Spectral theorem:} for every finite-dim normal matrix $T$,
+there is a unitary matrix $P$ s.t.
+$$T=P\Lambda P^\dagger,$$
+where $\Lambda$ is the diagonal matrix of eigenvalues of $T$ and the
+columns of $P$ encode the eigenvectors of $T$. We can find some basis
+built of its own eigenvectors where the matrix is diagonal:
+$P^\dagger$ rotates to the eigenvectors, $\Lambda$ is diagonal with
+$T$'s eigenvalues, and $P$ (columns are $T$'s eigenvectors) rotates
+back to the original basis.
+
+Example: $X\ket0=\ket1$, $X\ket1=\ket0$,
+$$X=\begin{pmatrix}0&1\\1&0\end{pmatrix}
+=\begin{pmatrix}\frac{1}{\sqrt2}&\frac{1}{\sqrt2}\\\frac{1}{\sqrt2}&-\frac{1}{\sqrt2}\end{pmatrix}
+\begin{pmatrix}1&0\\0&-1\end{pmatrix}
+\begin{pmatrix}\frac{1}{\sqrt2}&\frac{1}{\sqrt2}\\\frac{1}{\sqrt2}&-\frac{1}{\sqrt2}\end{pmatrix},$$
+$$P=\frac{1}{\sqrt2}\begin{pmatrix}1&1\\1&-1\end{pmatrix},\qquad
+\Lambda=\begin{pmatrix}1&0\\0&-1\end{pmatrix},$$
+with eigenvalues $1,-1$ and eigenvectors
+$\ket+=\frac{1}{\sqrt2}(1,1)^T=\frac{1}{\sqrt2}\ket0+\frac{1}{\sqrt2}\ket1$,
+$\ket-=\frac{1}{\sqrt2}(1,-1)^T=\frac{1}{\sqrt2}\ket0-\frac{1}{\sqrt2}\ket1$.
+In outer products, $\Lambda=\ket0\bra0-\ket1\bra1$,
+$X=\ket0\bra1+\ket1\bra0$, $P\ket0=\ket+$, $P\ket1=\ket-$, and
+$$P=\ket+\bra0+\ket-\bra1
+=\tfrac{1}{\sqrt2}\ket0\bra0+\tfrac{1}{\sqrt2}\ket1\bra0
++\tfrac{1}{\sqrt2}\ket0\bra1-\tfrac{1}{\sqrt2}\ket1\bra1.$$
+
+\subsection{Functions of Operators (KLM 2.5)}
+
+$$T=\sum_iT_i\ket{T_i}\bra{T_i}.$$
+$\ket{T_i}\bra{T_i}$ is a projector, so
+$(\ket{T_i}\bra{T_i})^m=\ket{T_i}\bra{T_i}$, and
+$\braket{T_i|T_j}=\delta_{i,j}$ (1 if $i=j$). Then
+$$f(T)=\sum_ma_mT^m=\sum_if(T_i)\ket{T_i}\bra{T_i}.$$
+When $T$ is in diagonal form, $f(T)$ is computed by applying $f$ to
+the diagonal entries.
+
+\subsection{Tensor Products (KLM 2.6)}
+
+The tensor product combines spaces, vectors or operators together.
+$\mathcal{H}_1\otimes\mathcal{H}_2$ is the tensor product space of the
+Hilbert spaces $\mathcal{H}_1$ (dim $n$) and $\mathcal{H}_2$ (dim $m$),
+with dim $nm$. If $\{\ket{b_i}\}_{i\in\{1,\dots,n\}}$ is an orthonormal
+basis for $\mathcal{H}_1$ and $\{\ket{c_j}\}_{j\in\{1,\dots,m\}}$ for
+$\mathcal{H}_2$, then $\{\ket{b_i}\otimes\ket{c_j}\}$ is an orthonormal
+basis for $\mathcal{H}_1\otimes\mathcal{H}_2$. For $\ket{\psi_1}$ from
+$\mathcal{H}_1$ and $\ket{\psi_2}$ from $\mathcal{H}_2$,
+$\ket{\psi_1}\otimes\ket{\psi_2}$ is a vector from
+$\mathcal{H}_1\otimes\mathcal{H}_2$.
+
+\paragraph{Tensor product axioms.}
+\begin{enumerate}
+\item For any $c\in\mathbb{C}$, $\ket{\psi_1}\in\mathcal{H}_1$,
+$\ket{\psi_2}\in\mathcal{H}_2$:
+$c(\ket{\psi_1}\otimes\ket{\psi_2})=(c\ket{\psi_1})\otimes\ket{\psi_2}=\ket{\psi_1}\otimes(c\ket{\psi_2})$.
+\item For any $\ket{\psi_1},\ket{\varphi_1}\in\mathcal{H}_1$ and
+$\ket{\psi_2}\in\mathcal{H}_2$:
+$(\ket{\psi_1}+\ket{\varphi_1})\otimes\ket{\psi_2}=\ket{\psi_1}\otimes\ket{\psi_2}+\ket{\varphi_1}\otimes\ket{\psi_2}$.
+\item For any $\ket{\psi_1}\in\mathcal{H}_1$ and
+$\ket{\psi_2},\ket{\varphi_2}\in\mathcal{H}_2$:
+$\ket{\psi_1}\otimes(\ket{\psi_2}+\ket{\varphi_2})=\ket{\psi_1}\otimes\ket{\psi_2}+\ket{\psi_1}\otimes\ket{\varphi_2}$.
+\end{enumerate}
+If $A,B$ are linear operators on $\mathcal{H}_1,\mathcal{H}_2$ resp.,
+$A\otimes B$ is a linear operator on $\mathcal{H}_1\otimes\mathcal{H}_2$:
+$$(A\otimes B)(\ket{\psi_1}\otimes\ket{\psi_2})\equiv A\ket{\psi_1}\otimes B\ket{\psi_2},$$
+with linear extension
+$$(A\otimes B)\Big(\sum_{ij}\lambda_{ij}\ket{b_i}\otimes\ket{c_j}\Big)
+\equiv\sum_{ij}\lambda_{ij}A\ket{b_i}\otimes B\ket{c_j}.$$
+
+\paragraph{Matrix representation.} If $A$ is $m\times n$ and $B$ is
+$p\times q$, the left Kronecker product is $mp\times nq$. In block
+form,
+$$A\otimes B=\begin{pmatrix}A_{11}B&A_{12}B&\cdots&A_{1n}B\\
+\vdots&&&\vdots\\A_{m1}B&A_{m2}B&\cdots&A_{mn}B\end{pmatrix},$$
+where each block $A_{ij}B$ is a $p\times q$ submatrix with entries
+$A_{ij}B_{11}$ through $A_{ij}B_{pq}$. The left Kronecker product of
+the matrix representations of 2 vectors:
+$$(\alpha_0\ket0+\alpha_1\ket1)\otimes(\beta_0\ket0+\beta_1\ket1)
+=\begin{pmatrix}\alpha_0\\\alpha_1\end{pmatrix}\otimes\begin{pmatrix}\beta_0\\\beta_1\end{pmatrix}
+=\begin{pmatrix}\alpha_0\beta_0\\\alpha_0\beta_1\\\alpha_1\beta_0\\\alpha_1\beta_1\end{pmatrix}.$$
+$\ket\psi\otimes\ket\varphi$ can be written $\ket{\psi\varphi}$ or
+$\ket\psi\ket\varphi$.
+
+\section{Quantum Zeno Effect}
+
+\noindent\textit{Sources: video lectures,
+``The Quantum Zeno Effect: From the Arrow Paradox to Freezing Qubits'' (Qiskit), \url{https://youtu.be/vfUn8cR-eXw}, and
+``
+How to Freeze a Quantum State? | Quantum Zeno Effect'' (Pretty Much Physics), \url{https://youtu.be/kb5MOnQQ7TE}.}
+
+\vspace{0.1 in}
+Zeno's paradox: ``a watched pot never boils.'' Since an arrow in
+flight is not moving in any single instant in time, it cannot be
+moving at all, so observing the arrow should freeze it?
+
+\paragraph{QZE (Alan Turing).} Frequent observation of a system
+prevents it from evolving naturally: we ``freeze'' the evolution of
+the system (if left alone) by frequent measurement in a known initial
+state.
+
+Example: $\ket{\psi(t=0)}=\ket{\psi_0}$; measuring $A$ with outcome
+$\lambda$ gives $\ket{\psi_\lambda}$, where
+$A\ket{\psi_\lambda}=\lambda\ket{\psi_\lambda}$. Left alone,
+$\ket{\psi(t)}$ changes according to the time-dependent SE, and a later
+measurement of $A$ could give another outcome $\lambda_2$
+($\ket{\psi_{\lambda_2}}$). But what if we don't let $\psi$ do the
+time evolution and measure again at $t=\epsilon$? Then measuring $A$
+on $\ket{\psi(t=\epsilon)}$ gives $\lambda$ and $\ket{\psi_\lambda}$
+(freeze at the initial state again).
+
+\paragraph{Derivation.} At $t=0$, $\ket{\psi(t=0)}=\ket{\psi_\lambda}$.
+The probability to find the quantum system in state $\psi_\lambda$
+again at time $t$ is
+$$P_\lambda(t)=|\braket{\psi_\lambda|\psi(t)}|^2$$
+(project the state at the later time onto the state we want to end up
+in). What does $\psi(t)$ look like then? Taylor expansion around
+$t=0$:
+$$\ket{\psi(t)}=\ket{\psi(0)}+t\frac{d}{dt}\ket{\psi(t)}\Big|_{t=0}
++\frac12t^2\frac{d^2}{dt^2}\ket{\psi(t)}\Big|_{t=0}+O(t^3).$$
+From the SE,
+$$\frac{d}{dt}\psi=-\frac{i}{\hbar}H\psi,\qquad
+\frac{d^2}{dt^2}\psi=\Big(-\frac{i}{\hbar}\Big)^2H^2\psi,\qquad
+\frac{d^n}{dt^n}\psi=\Big(-\frac{i}{\hbar}\Big)^nH^n\psi,$$
+so the Taylor expansion simplifies to
+$$\ket{\psi(t)}=\ket{\psi_\lambda}-\frac{it}{\hbar}H\ket{\psi_\lambda}
+-\frac{t^2}{2\hbar^2}H^2\ket{\psi_\lambda}+O(t^3)$$
+(probably still in the initial state $\psi_\lambda$). Then
+$$\begin{aligned}
+P_\lambda(t=\epsilon)&=\Big|\bra{\psi_\lambda}\Big(\ket{\psi_\lambda}-\frac{i\epsilon}{\hbar}H\ket{\psi_\lambda}
+-\frac{\epsilon^2}{2\hbar^2}H^2\ket{\psi_\lambda}\Big)\Big|^2+O(\epsilon^3)\\
+&=\Big|1-\frac{i\epsilon}{\hbar}\langle H\rangle-\frac{\epsilon^2}{2\hbar^2}\langle H^2\rangle\Big|^2+O(\epsilon^3)\\
+&=\Big[1+\frac{i\epsilon}{\hbar}\langle H\rangle-\frac{\epsilon^2}{2\hbar^2}\langle H^2\rangle\Big]
+\Big[1-\frac{i\epsilon}{\hbar}\langle H\rangle-\frac{\epsilon^2}{2\hbar^2}\langle H^2\rangle\Big]+O(\epsilon^3)\\
+&=1+\frac{\epsilon^2}{\hbar^2}\langle H\rangle^2-\frac{\epsilon^2}{\hbar^2}\langle H^2\rangle+O(\epsilon^3)
+=1-\frac{\epsilon^2}{\hbar^2}\sigma_H^2+O(\epsilon^3),
+\end{aligned}$$
+where $\sigma_H^2$ is the variance of the energy of the system, and
+the higher-order terms are in $O(\epsilon^3)$.
+
+\paragraph{Repeated measurement.} For continued/repeated same
+measurement of the system, after finite time $T=n\epsilon$ ($n$ = number
+of times the measurement is performed):
+$$P_\lambda(T)=(P_\lambda(\epsilon))^n
+=\Big[1-\frac{\epsilon^2}{\hbar^2}\sigma_H^2+O(\epsilon^3)\Big]^n
+\approx1-\frac{n\epsilon^2}{\hbar^2}\sigma_H^2=1-\frac{\epsilon T}{\hbar^2}\sigma_H^2,$$
+since for small $\epsilon$ we can approximate the power $n$. If
+performing more measurements in the same time $T$:
+$$\lim_{n\to\infty}\lim_{\epsilon\to0}P_\lambda(T)=1.$$
+We can keep the system in the initial state $\psi_\lambda$ for any
+finite time we choose, as long as enough measurements are performed.
+
+Verified by experiment: the quantum Zeno effect in magnetoreception
+(birds sensing $\vec{B}$ fields).
+
+\paragraph{How many measurements?}
+$$\ket{S_z^+}=\ket0,\qquad\hat H=\frac{X+Y}{\sqrt2},\qquad
+U_{\mathrm{ext}}=e^{-i\frac{X+Y}{\sqrt2}t},\qquad U=e^{-iHt},$$
+$$e^{-i\hat n\cdot\vec\sigma\,t}=\cos(t)\mathbb{1}-i\sin(t)(\hat n\cdot\vec\sigma).$$
+Coherent errors: error mitigation strategy according to some symmetry;
+keeping samples according to rate.
+
+\section{Nielsen and Chuang Notes}
+
+\noindent\textit{Source: M.~A.~Nielsen and I.~L.~Chuang, Quantum
+Computation and Quantum Information (Cambridge University Press).}
+
+\subsection{Tensor Products (N\&C 2.1.7)}
+
+Simply, the tensor product is ``putting vector spaces together to form
+larger vector spaces.''
+
+\subsection{Projective Measurements (N\&C 2.2.5)}
+
+A projective measurement is described by an \textbf{observable} $M$
+(Hermitian operator) on the state space of the system being observed.
+The observable has a spectral decomposition (in terms of possible
+measurement values and projectors):
+$$M=\sum_mmP_m,$$
+where $P_m$ is the projector onto the eigenspace of $M$ with
+eigenvalue $m$. The probability of getting $m$ when measuring state
+$\psi$ is
+$$p(m)=\bra\psi P_m\ket\psi,$$
+and the state of the quantum system immediately after the measurement
+is
+$$\frac{P_m\ket\psi}{\sqrt{p(m)}}.$$
+
+\paragraph{Average value} for a projective measurement:
+$$E(M)=\sum_mm\,p(m)=\sum_mm\bra\psi P_m\ket\psi
+=\bra\psi\Big(\sum_mmP_m\Big)\ket\psi=\bra\psi M\ket\psi=\langle M\rangle,$$
+$$[\Delta(M)]^2=\langle(M-\langle M\rangle)^2\rangle=\langle M^2\rangle-\langle M\rangle^2.$$
+The standard deviation (spread of observed values upon measuring $M$)
+is
+$$\Delta M=\sqrt{\langle M^2\rangle-\langle M\rangle^2}.$$
+
+\paragraph{Example: single qubit.} Measurement of the observable $Z$,
+which has eigenvalues $1$ and $-1$ corresponding to $\ket0$ and
+$\ket1$. Measuring $Z$ on the state $\ket\psi=(\ket0+\ket1)/\sqrt2$:
+$$Z\ket\psi=(\ket0\bra0-\ket1\bra1)\frac{\ket0+\ket1}{\sqrt2}=\frac{\ket0-\ket1}{\sqrt2},$$
+so $|1/\sqrt2|^2=1/2$ for $+1$ and $|{-1/\sqrt2}|^2=1/2$ for $-1$.
+
+\subsection{POVM Measurements (N\&C 2.2.6)}
+
+The POVM formalism is for experiments where the system is measured
+only once. POVM: Positive Operator-Valued Measure. With measurement
+operators $M_m$ on a quantum system in state $\ket\psi$, the
+probability of outcome $m$ is given by
+$$p(m)=\bra\psi M_m^\dagger M_m\ket\psi,\qquad E_m=M_m^\dagger M_m\ \text{(positive)},$$
+$$\sum_mE_m=I,\qquad p(m)=\bra\psi E_m\ket\psi.$$
+The operators $E_m$ are POVM elements, and the complete set $\{E_m\}$
+is a POVM. For projective measurements,
+$$P_mP_{m'}=\delta_{mm'}P_m,\qquad\sum_mP_m=I,$$
+so all projectors cover the entire state space, and for the same
+projector $P_m^2=P_m$.
+
+\paragraph{POVM application.} Bob receives a qubit prepared either as
+$\ket{\psi_1}=\ket0$ or $\ket{\psi_2}=(\ket0+\ket1)/\sqrt2=\ket+$. Bob
+can create $E_m$ (perform a measurement which can distinguish which one
+some of the time and never misidentify): a POVM containing 3 elements
+(a collection of matrices),
+$$E_1=\frac{\sqrt2}{1+\sqrt2}\ket1\bra1,\qquad
+E_2=\frac{\sqrt2}{1+\sqrt2}\frac{(\ket0-\ket1)(\bra0-\bra1)}{2},\qquad
+E_3=I-E_1-E_2,$$
+where $E_2\propto\ket-\bra-$. Taking the measurement: for $E_1$,
+$\bra0E_1\ket0=0$, zero probability. $E_1$ has the projector
+$\ket1\bra1$, so if $\ket+$ was sent it will detect it. For $E_2$,
+$\ket+$ is impossible since it is orthogonal to $\ket-$, so we know it
+is $\ket0$. These are 3 outcomes of \textbf{one} measurement.
+
+\section{Quantum Teleportation}
+
+\noindent\textit{Source: Kaye, Laflamme and Mosca, An Introduction
+to Quantum Computing (2007), Sections 5.2--5.3.}
+
+\subsection{Building Blocks}
+
+\paragraph{Pauli gates.}
+$$X(\alpha\ket{0}+\beta\ket{1})=\alpha\ket{1}+\beta\ket{0}, \qquad
+Z(\alpha\ket{0}+\beta\ket{1})=\alpha\ket{0}-\beta\ket{1}.$$
+Both square to $\mathbb{I}$ and they anticommute, $XZ=-ZX$, so their
+order only matters up to a global phase. $X^m$ means apply $X$ if the
+classical bit $m=1$ (same for $Z^m$).
+
+\paragraph{CNOT.} $\mathrm{CNOT}\ket{a,b}=\ket{a,a\oplus b}$.
+
+\paragraph{Bell states.}
+$H$ on the first qubit then a CNOT turns $\ket{00}$ into
+$$\ket{00}\to\frac{\ket{00}+\ket{10}}{\sqrt2}\to\frac{\ket{00}+\ket{11}}{\sqrt2}=\ket{\Phi^+}.$$
+The $H$ makes a superposition and the CNOT correlates the qubits.
+The other inputs give
+$$\ket{01}\to\ket{\Psi^+}=\frac{\ket{01}+\ket{10}}{\sqrt2},\quad
+\ket{10}\to\ket{\Phi^-}=\frac{\ket{00}-\ket{11}}{\sqrt2},\quad
+\ket{11}\to\ket{\Psi^-}=\frac{\ket{01}-\ket{10}}{\sqrt2}.$$
+A Bell measurement runs this backwards (CNOT, $H$, measure) and
+returns $m_1m_2$. The parity bit $m_2$ is 1 when the qubits differ
+($\Psi$), and the phase bit $m_1$ is 1 for the minus sign.
+
+\subsection{Teleportation (KLM 5.2)}
+
+% Circuit: teleportation (add later)
+
+To send $\ket{\psi}=\alpha_0\ket{0}+\alpha_1\ket{1}$ from qubit 1 to
+qubit 3, qubits 2 and 3 share $\ket{\Phi^+}$. Rewriting qubits 1 and 2
+in the Bell basis,
+$$\begin{aligned}
+\ket{\psi}_1\ket{\Phi^+}_{23}=\tfrac12\big[
+&\ket{\Phi^+}(\alpha_0\ket{0}+\alpha_1\ket{1})
++\ket{\Psi^+}(\alpha_0\ket{1}+\alpha_1\ket{0})\\
++&\ket{\Phi^-}(\alpha_0\ket{0}-\alpha_1\ket{1})
++\ket{\Psi^-}(\alpha_0\ket{1}-\alpha_1\ket{0})\big].
+\end{aligned}$$
+Every outcome has probability $1/4$, so the measurement tells us
+nothing about $\ket{\psi}$, only which Pauli error is on qubit 3:
+
+\begin{center}
+\begin{tabular}{c c c}
+$m_1m_2$ & Qubit 3 & Fix \\ \hline
+00 & $\alpha_0\ket{0}+\alpha_1\ket{1}$ & $\mathbb{I}$ \\
+01 & $\alpha_0\ket{1}+\alpha_1\ket{0}$ & $X$ \\
+10 & $\alpha_0\ket{0}-\alpha_1\ket{1}$ & $Z$ \\
+11 & $\alpha_0\ket{1}-\alpha_1\ket{0}$ & $ZX$
+\end{tabular}
+\end{center}
+
+So the correction is always $Z^{m_1}X^{m_2}$. Only two classical
+bits are sent, and the original is destroyed, so no-cloning holds.
+KLM 5.3 uses this to build a fail-safe CNOT, worked out in
+Exercise III.D.2.
+
+\newpage
 \part{Exercises}
 
-% Match the exercise set: I, II, III, ...
 \setcounter{section}{0}
 \renewcommand{\thesection}{\Roman{section}}
 \renewcommand{\thesubsection}{\Alph{subsection}}
-\renewcommand{\thesubsubsection}
-    {\thesection.\thesubsection.\arabic{subsubsection}}
+\renewcommand{\thesubsubsection}{\thesection.\thesubsection.\arabic{subsubsection}}
+% Unique link targets, since section numbers restart here.
+\renewcommand{\theHsection}{ex.\thesection}
+\renewcommand{\theHsubsection}{ex.\thesection.\thesubsection}
+\renewcommand{\theHsubsubsection}{ex.\thesubsubsection}
 
 \section{Warm-Up and Preliminaries}
-
 \subsection{Tensor Products}
 
 \subsubsection{Parameters Needed to Specify a Quantum State}
-\label{ex:state-parameters}
 
-We count the independent real parameters needed to specify a
-pure physical state. Normalization constrains the amplitudes,
-and an overall phase does not distinguish physical states.
+We count the real parameters needed to specify a pure state.
 
-\paragraph{Starting with one qubit.}
-A single qubit belongs to a two-dimensional Hilbert space and
-can be written as
-\[
-\ket{\psi}=a\ket{0}+b\ket{1},
-\qquad a,b\in\mathbb{C}.
-\]
-Each complex amplitude contains two real numbers, so we begin
-with four real parameters. Normalization requires
-\[
-|a|^2+|b|^2=1,
-\]
-which removes one independent real parameter because the total
-measurement probability must equal one.
+\paragraph{One qubit.} $\ket{\psi}=a\ket{0}+b\ket{1}$ has two complex
+amplitudes, so 4 real numbers. Normalization $|a|^2+|b|^2=1$ removes
+one. A global phase removes another, since
+$|\bra{u}e^{i\gamma}\ket{\psi}|^2=|\braket{u|\psi}|^2$ for any
+measurement. (The relative phase between $a$ and $b$ does matter.)
+That leaves $4-1-1=2$.
 
-An overall phase removes one more parameter. To see why,
-multiplying the entire state by $e^{i\gamma}$ leaves the
-probability of any projective measurement outcome unchanged:
-\[
-\left|\bra{u}e^{i\gamma}\ket{\psi}\right|^2
-=
-\left|e^{i\gamma}\braket{u|\psi}\right|^2
-=
-\left|\braket{u|\psi}\right|^2.
-\]
-This freedom applies to the global phase; the relative phase
-between $a$ and $b$ can affect interference and must be retained.
-Therefore, one qubit requires
-\[
-4-1-1=2
-\]
-independent real parameters.
+\paragraph{$n$ qubits.} A separable state is specified one qubit at a
+time, so
+$$N_{\mathrm{sep}}=2n.$$
+The individual phases combine into one global phase, so nothing extra
+is needed. A general state has $2^n$ complex amplitudes; removing
+normalization and global phase gives
+$$N_{\mathrm{gen}}=2^{n+1}-2.$$
+Separable states grow linearly because the amplitudes factor; general
+(entangled) states need the whole joint basis, so they grow
+exponentially.
 
-\paragraph{A separable state of $n$ qubits.}
-For a fully separable pure state,
-\[
-\ket{\Psi}
-=
-\ket{\psi_1}\otimes\ket{\psi_2}\otimes\cdots
-\otimes\ket{\psi_n},
-\]
-we can specify each qubit individually. Since each qubit
-requires two real parameters, the total is
-\[
-\boxed{N_{\mathrm{separable}}=2n.}
-\]
-There are no additional physical parameters associated with
-the individual global phases: multiplying each factor by
-$e^{i\gamma_j}$ only multiplies the full product by the
-unobservable global phase $e^{i\sum_j\gamma_j}$.
-
-\paragraph{A general state of $n$ qubits.}
-The combined Hilbert space has dimension $2^n$. A general
-pure state can therefore be expanded as
-\[
-\ket{\Psi}
-=
-\sum_{x=0}^{2^n-1}c_x\ket{x},
-\]
-where $\ket{x}$ labels a computational basis state using
-the $n$-bit binary representation of $x$.
-
-There are $2^n$ complex amplitudes, giving $2\cdot 2^n$
-real parameters before imposing physical constraints.
-The normalization condition
-\[
-\sum_{x=0}^{2^n-1}|c_x|^2=1
-\]
-removes one parameter, and the global phase removes another.
-Thus,
-\[
-\boxed{N_{\mathrm{general}}=2^{n+1}-2.}
-\]
-This is the parameter count for an unrestricted pure state,
-including a generic entangled state. 
-
-\paragraph{}The difference in scaling comes from whether the joint
-amplitudes factor into individual qubit amplitudes.
-A separable state can be described one qubit at a time,
-so its parameter count grows linearly with $n$.
-A general state requires amplitudes for the full joint basis,
-so its parameter count grows exponentially.
-
-\paragraph{$d$-level quantum degrees of freedom}
-A single $d$-level system has $d$ complex amplitudes.
-After removing normalization and global phase, it requires
-$2d-2$ independent real parameters. For $n$ fully separable
-$d$-level systems,
-\[
-\boxed{N_{\mathrm{separable}}=n(2d-2)=2n(d-1).}
-\]
-
-For a general joint pure state, the Hilbert space has
-dimension $d^n$. Applying the same counting argument gives
-\[
-\boxed{N_{\mathrm{general}}=2d^n-2.}
-\]
-
-As a consistency check, setting $d=2$ recovers the qubit
-results. Setting $n=1$ makes both counts equal to $2d-2$,
-as expected: with only one subsystem, there is no distinction
-between a product state and a general state arising from
-entanglement between subsystems.
-
-% Add subsequent exercises here as we work through them.
+\paragraph{$d$-level systems.} One qudit needs $2d-2$, so
+$$N_{\mathrm{sep}}=2n(d-1),\qquad N_{\mathrm{gen}}=2d^n-2.$$
+Check: $d=2$ gives the qubit results, and $n=1$ makes both equal
+$2d-2$, as it should since one system can't be entangled.
 
 \subsubsection{Tensor Product of Three Identical Qubit States}
-\label{ex:three-qubit-product}
 
-The notation $\ket{\psi}^{\otimes 3}$ means taking the tensor
-product of $\ket{\psi}$ with itself three times. For
-\[
-\ket{\psi}
-=
-\frac{\ket{0}+\sqrt{2}\ket{1}}{\sqrt{3}},
-\]
-the joint state is
-\[
-\ket{\psi}^{\otimes 3}
-=
-\frac{1}{3\sqrt{3}}
-\left(\ket{0}+\sqrt{2}\ket{1}\right)
-\otimes
-\left(\ket{0}+\sqrt{2}\ket{1}\right)
-\otimes
-\left(\ket{0}+\sqrt{2}\ket{1}\right).
-\]
-
-The tensor product distributes over addition. Starting with
-the first two factors gives
-\[
-\ket{\psi}^{\otimes 2}
-=
-\frac{1}{3}
-\left(
-\ket{00}
-+\sqrt{2}\ket{01}
-+\sqrt{2}\ket{10}
-+2\ket{11}
-\right).
-\]
-Taking the tensor product with the third qubit then gives
-\[
-\begin{aligned}
-\ket{\psi}^{\otimes 3}
-=
-\frac{1}{3\sqrt{3}}\Big(
-&\ket{000}
-+\sqrt{2}\ket{001}
-+\sqrt{2}\ket{010}
-+2\ket{011}\\
-&+\sqrt{2}\ket{100}
-+2\ket{101}
-+2\ket{110}
-+2\sqrt{2}\ket{111}
-\Big).
-\end{aligned}
-\]
-Each coefficient is the product of the three individual
-qubit amplitudes. Thus, each occurrence of a $1$ contributes
-a factor of $\sqrt{2}$ inside the parentheses. For example,
-$\ket{101}$ has two ones, giving a coefficient of
-$(\sqrt{2})^2=2$.
-
-Using the computational basis in binary order,
-\[
-\left(
-\ket{000},\ket{001},\ket{010},\ket{011},
-\ket{100},\ket{101},\ket{110},\ket{111}
-\right),
-\]
-we obtain the column vector
-\[
-\boxed{
-\ket{\psi}^{\otimes 3}
-=
-\frac{1}{3\sqrt{3}}
-\begin{pmatrix}
-1\\
-\sqrt{2}\\
-\sqrt{2}\\
-2\\
-\sqrt{2}\\
-2\\
-2\\
-2\sqrt{2}
-\end{pmatrix}
-}
-\]
-
-There are eight entries because the three-qubit Hilbert
-space has dimension $2^3=8$. As a normalization check,
-the squared amplitudes sum to
-\[
-\frac{1}{27}
-\left(1+2+2+4+2+4+4+8\right)=1.
-\]
-Although the expansion contains all eight computational
-basis states, the state is separable since it was constructed
-as a tensor product of three individual qubit states.
-A superposition of computational basis states does not,
-by itself, imply entanglement.
+For $\ket{\psi}=(\ket{0}+\sqrt2\ket{1})/\sqrt3$, distributing the
+tensor product gives each basis state the product of its three
+amplitudes, so every 1 contributes a factor of $\sqrt2$:
+$$\ket{\psi}^{\otimes3}=\frac{1}{3\sqrt3}\big(\ket{000}+\sqrt2\ket{001}
++\sqrt2\ket{010}+2\ket{011}+\sqrt2\ket{100}+2\ket{101}+2\ket{110}
++2\sqrt2\ket{111}\big),$$
+or as a vector in binary order,
+$$\ket{\psi}^{\otimes3}=\frac{1}{3\sqrt3}
+\begin{pmatrix}1 & \sqrt2 & \sqrt2 & 2 & \sqrt2 & 2 & 2 & 2\sqrt2\end{pmatrix}^T.$$
+Check: $\frac{1}{27}(1+2+2+4+2+4+4+8)=1$. All 8 basis states appear,
+but the state is still separable; superposition alone isn't
+entanglement.
 
 \subsubsection{Tensor Products and Reordering Subsystems}
-\label{ex:tensor-product-algorithm}
 
-The tensor product creates a larger vector space by combining
-the vector spaces of the individual systems. We can start
-with two vectors:
-\[
-\ket{a}=
-\begin{pmatrix}a_0\\a_1\end{pmatrix},
-\qquad
-\ket{b}=
-\begin{pmatrix}b_0\\b_1\end{pmatrix}.
-\]
-To take their tensor product, we multiply each entry of
-$\ket{a}$ by the entire vector $\ket{b}$:
-\[
-\ket{a}\otimes\ket{b}
-=
-\begin{pmatrix}
-a_0\ket{b}\\
-a_1\ket{b}
-\end{pmatrix}
-=
-\begin{pmatrix}
-a_0b_0\\
-a_0b_1\\
-a_1b_0\\
-a_1b_1
-\end{pmatrix}.
-\]
-So two vectors with two entries each give a joint vector
-with four entries.
+\paragraph{Tensor product.} Multiply each entry of the first object
+by the whole second one:
+$$\begin{pmatrix}a_0\\a_1\end{pmatrix}\otimes\begin{pmatrix}b_0\\b_1\end{pmatrix}
+=\begin{pmatrix}a_0b_0\\a_0b_1\\a_1b_0\\a_1b_1\end{pmatrix},\qquad
+c_{id_2+j}=a_ib_j.$$
+For matrices, $(A\otimes B)_{ip+k,\,jq+\ell}=A_{ij}B_{k\ell}$, where
+$B$ is $p\times q$. The rightmost index changes fastest, which is just
+counting in binary, so $\ket{i}\ket{j}$ has index $id_2+j$.
 
-\paragraph{Implementing the tensor product.}
-For vectors of lengths $d_1$ and $d_2$, we first create
-an output vector with $d_1d_2$ entries. Then we go through
-each entry of the first vector and multiply it by each
-entry of the second vector, keeping that order.
+\paragraph{Reordering matrices.} If basis state $x$ goes to $f(x)$,
+then $U=\sum_x\ket{f(x)}\bra{x}$: put a 1 in row $f(x)$, column $x$.
 
-Using indices starting at zero, this is
-\[
-c_{i d_2+j}=a_i b_j,
-\qquad
-0\leq i<d_1,\quad 0\leq j<d_2.
-\]
-The index $i$ stays fixed while $j$ goes through the second
-vector. Then we move to the next value of $i$.
+\textbf{Reverse three qubits}, $\ket{abc}\to\ket{cba}$: index
+$4a+2b+c\to4c+2b+a$ (e.g.\ $\ket{001}\to\ket{100}$, column 1 has its
+1 in row 4):
+$$U_{\mathrm{rev}}=\begin{pmatrix}
+1&0&0&0&0&0&0&0\\ 0&0&0&0&1&0&0&0\\ 0&0&1&0&0&0&0&0\\ 0&0&0&0&0&0&1&0\\
+0&1&0&0&0&0&0&0\\ 0&0&0&0&0&1&0&0\\ 0&0&0&1&0&0&0&0\\ 0&0&0&0&0&0&0&1
+\end{pmatrix}.$$
 
-For matrices, we do the same thing: replace each entry
-of $A$ with that entry times the entire matrix $B$:
-\[
-A\otimes B=
-\begin{pmatrix}
-A_{00}B & \cdots & A_{0,n-1}B\\
-\vdots & \ddots & \vdots\\
-A_{m-1,0}B & \cdots & A_{m-1,n-1}B
-\end{pmatrix}.
-\]
-If $A$ is $m\times n$ and $B$ is $p\times q$, the result
-is an $mp\times nq$ matrix. Its entries are
-\[
-(A\otimes B)_{ip+k,\;jq+\ell}=A_{ij}B_{k\ell}.
-\]
+\textbf{Four qubits} $(1,2,3,4)\to(2,3,1,4)$, $\ket{abcd}\to\ket{bcad}$:
+index $8a+4b+2c+d\to8b+4c+2a+d$. The last bit is untouched, so in
+$2\times2$ blocks ($I=\mathbb{I}_2$, $0=0_{2\times2}$):
+$$U_{\mathrm{cycle}}=\begin{pmatrix}
+I&0&0&0&0&0&0&0\\ 0&0&0&0&I&0&0&0\\ 0&I&0&0&0&0&0&0\\ 0&0&0&0&0&I&0&0\\
+0&0&I&0&0&0&0&0\\ 0&0&0&0&0&0&I&0\\ 0&0&0&I&0&0&0&0\\ 0&0&0&0&0&0&0&I
+\end{pmatrix}.$$
 
-\paragraph{How the basis is ordered.}
-For the two-qubit example, the entries correspond to
-\[
-(\ket{00},\ket{01},\ket{10},\ket{11}).
-\]
-The rightmost bit changes first. This is the same as
-counting in binary from $0$ to $3$.
+\textbf{Swap two qutrits}, $\ket{ab}\to\ket{ba}$: index $3a+b\to3b+a$:
+$$U_{\mathrm{swap}}=\begin{pmatrix}
+1&0&0&0&0&0&0&0&0\\ 0&0&0&1&0&0&0&0&0\\ 0&0&0&0&0&0&1&0&0\\
+0&1&0&0&0&0&0&0&0\\ 0&0&0&0&1&0&0&0&0\\ 0&0&0&0&0&0&0&1&0\\
+0&0&1&0&0&0&0&0&0\\ 0&0&0&0&0&1&0&0&0\\ 0&0&0&0&0&0&0&0&1
+\end{pmatrix}.$$
 
-More generally, the basis state
-$\ket{i}_1\otimes\ket{j}_2$ has index
-\[
-x=i d_2+j.
-\]
-We go through every state of the second space before
-moving to the next state of the first space. If both
-spaces use binary ordering, we join their bit strings
-to label the joint state.
-
-\paragraph{Building the reordering matrices.}
-To build each matrix, we look at where every input
-basis state goes. The input determines the column,
-and the output determines the row. We put a $1$ at
-that position and zeros everywhere else.
-
-If the input index $x$ goes to $f(x)$, then
-\[
-U=\sum_x\ket{f(x)}\bra{x}.
-\]
-Below, all row and column indices start at zero.
-A listed pair $(r,c)$ means $U_{r,c}=1$, so it also
-specifies the outer-product term $\ket{r}\bra{c}$.
-
-\paragraph{Reversing three qubits.}
-For the order $(1,2,3)\rightarrow(3,2,1)$, we swap
-the first and third bits:
-\[
-U_{\mathrm{rev}}\ket{abc}=\ket{cba}.
-\]
-The input index is $4a+2b+c$, and the output index
-is $4c+2b+a$. For example,
-\[
-\ket{001}\rightarrow\ket{100},
-\]
-so column $1$ has its $1$ in row $4$.
-
-Applying this to all eight basis states gives
-\[
-U_{\mathrm{rev}}=
-\begin{pmatrix}
-1&0&0&0&0&0&0&0\\
-0&0&0&0&1&0&0&0\\
-0&0&1&0&0&0&0&0\\
-0&0&0&0&0&0&1&0\\
-0&1&0&0&0&0&0&0\\
-0&0&0&0&0&1&0&0\\
-0&0&0&1&0&0&0&0\\
-0&0&0&0&0&0&0&1
-\end{pmatrix}.
-\]
-The eight nonzero entries are
-\[
-\begin{aligned}
-(r,c)\in\{&
-(0,0),(4,1),(2,2),(6,3),\\
-&(1,4),(5,5),(3,6),(7,7)\}.
-\end{aligned}
-\]
-
-\paragraph{Reordering four qubits.}
-For the order $(1,2,3,4)\rightarrow(2,3,1,4)$,
-the basis states change as
-\[
-U_{\mathrm{cycle}}\ket{abcd}=\ket{bcad}.
-\]
-The input and output indices are
-\[
-x_{\mathrm{in}}=8a+4b+2c+d,
-\qquad
-x_{\mathrm{out}}=8b+4c+2a+d.
-\]
-For example,
-\[
-\ket{1010}\rightarrow\ket{0110},
-\]
-which gives a $1$ in row $6$, column $10$.
-
-Since the fourth bit stays the same, we can write
-the $16\times16$ matrix using $2\times2$ blocks:
-\[
-U_{\mathrm{cycle}}=
-\begin{pmatrix}
-I&0&0&0&0&0&0&0\\
-0&0&0&0&I&0&0&0\\
-0&I&0&0&0&0&0&0\\
-0&0&0&0&0&I&0&0\\
-0&0&I&0&0&0&0&0\\
-0&0&0&0&0&0&I&0\\
-0&0&0&I&0&0&0&0\\
-0&0&0&0&0&0&0&I
-\end{pmatrix},
-\qquad
-I=\mathbb{I}_2,\quad 0=0_{2\times2}.
-\]
-Each identity block keeps the fourth bit unchanged.
-The sixteen nonzero entries are
-\[
-\begin{aligned}
-(r,c)\in\{&
-(0,0),(1,1),(4,2),(5,3),\\
-&(8,4),(9,5),(12,6),(13,7),\\
-&(2,8),(3,9),(6,10),(7,11),\\
-&(10,12),(11,13),(14,14),(15,15)\}.
-\end{aligned}
-\]
-
-\paragraph{Swapping two three-level systems.}
-Now each subsystem has three basis states, labeled
-$0$, $1$, and $2$. The joint basis is
-\[
-(\ket{00},\ket{01},\ket{02},
- \ket{10},\ket{11},\ket{12},
- \ket{20},\ket{21},\ket{22}).
-\]
-We want
-\[
-U_{\mathrm{swap}}\ket{ab}=\ket{ba}.
-\]
-The input index is $3a+b$, and the output index is
-$3b+a$. This gives
-\[
-U_{\mathrm{swap}}=
-\begin{pmatrix}
-1&0&0&0&0&0&0&0&0\\
-0&0&0&1&0&0&0&0&0\\
-0&0&0&0&0&0&1&0&0\\
-0&1&0&0&0&0&0&0&0\\
-0&0&0&0&1&0&0&0&0\\
-0&0&0&0&0&0&0&1&0\\
-0&0&1&0&0&0&0&0&0\\
-0&0&0&0&0&1&0&0&0\\
-0&0&0&0&0&0&0&0&1
-\end{pmatrix}.
-\]
-The nine nonzero entries are
-\[
-\begin{aligned}
-(r,c)\in\{&
-(0,0),(3,1),(6,2),\\
-&(1,3),(4,4),(7,5),\\
-&(2,6),(5,7),(8,8)\}.
-\end{aligned}
-\]
-
-\paragraph{Checking the results.}
-Each matrix has exactly one $1$ in every row and column.
-This means its columns are normalized and orthogonal,
-so
-\[
-U^\dagger U=\mathbb{I}.
-\]
-Thus, all three transformations are unitary. They
-rearrange the amplitudes while preserving the total
-probability.
-
-We can also check how many times we must apply each
-transformation to get back to the original state.
-Reversing three qubits twice or swapping two qutrits
-twice restores the original order:
-\[
-U_{\mathrm{rev}}^2=\mathbb{I}_8,
-\qquad
-U_{\mathrm{swap}}^2=\mathbb{I}_9.
-\]
-The four-qubit transformation cycles the first three
-positions, so it takes three applications:
-\[
-U_{\mathrm{cycle}}^3=\mathbb{I}_{16}.
-\]
+\paragraph{Checks.} Each matrix has exactly one 1 per row and column,
+so $U^\dagger U=\mathbb{I}$: they only shuffle amplitudes. Also
+$U_{\mathrm{rev}}^2=\mathbb{I}$, $U_{\mathrm{swap}}^2=\mathbb{I}$, and
+$U_{\mathrm{cycle}}^3=\mathbb{I}$ since it cycles three positions.
 
 \setcounter{subsection}{2}
 \subsection{Hermitian and Unitary Matrices}
@@ -502,760 +813,1121 @@ U_{\mathrm{cycle}}^3=\mathbb{I}_{16}.
 \setcounter{subsubsection}{1}
 \subsubsection{Time Evolution for a Time-Independent Hamiltonian}
 
-We start with the Schr\"odinger equation,
-\[
-i\hbar\frac{\partial}{\partial t}\ket{\psi(t)}
-=
-\hat{H}\ket{\psi(t)},
-\]
-where $\hat{H}$ does not depend on time. We want to find
-the operator that takes an initial state at time $t_0$
-to its state at time $t$:
-\[
-\ket{\psi(t)}=U(t,t_0)\ket{\psi(t_0)}.
-\]
+We want $U(t,t_0)$ with $\ket{\psi(t)}=U(t,t_0)\ket{\psi(t_0)}$.
+Plugging into $i\hbar\,\partial_t\ket{\psi}=\hat H\ket{\psi}$, and
+since this holds for any initial state,
+$$\frac{\partial U}{\partial t}=-\frac{i}{\hbar}\hat HU,\qquad U(t_0,t_0)=\mathbb{I}.$$
+This is $f'=af$ with constant $a=-i\hat H/\hbar$ (constant because
+$\hat H$ doesn't depend on time), so
+$$U(t,t_0)=e^{-i\hat H(t-t_0)/\hbar},\qquad
+\ket{\psi(t)}=e^{-i\hat H(t-t_0)/\hbar}\ket{\psi(t_0)}.$$
+Check: differentiating gives back the equation, $U(t_0,t_0)=\mathbb{I}$,
+and for small $\Delta t$, $U\approx\mathbb{I}-\frac{i}{\hbar}\hat H\Delta t$.
 
-Substituting this into the Schr\"odinger equation gives
-\[
-i\hbar\frac{\partial U(t,t_0)}{\partial t}
-\ket{\psi(t_0)}
-=
-\hat{H}U(t,t_0)\ket{\psi(t_0)}.
-\]
-The initial state $\ket{\psi(t_0)}$ is fixed, so the
-time derivative acts only on $U(t,t_0)$. Since this
-equation must hold for any initial state, the operators
-must satisfy
-\[
-\frac{\partial U(t,t_0)}{\partial t}
-=
--\frac{i}{\hbar}\hat{H}U(t,t_0).
-\]
-
-This has the same form as the differential equation
-$\frac{df}{dt}=af$ with constant $a$, whose solution
-is an exponential. Here, the constant is the operator
-$-i\hat{H}/\hbar$. We also need
-\[
-U(t_0,t_0)=\mathbb{I},
-\]
-because evolving through zero time must leave the
-state unchanged. Together, these give
-\[
-\boxed{
-U(t,t_0)=
-e^{-\frac{i}{\hbar}\hat{H}(t-t_0)}.
-}
-\]
-Therefore, the state at time $t$ is
-\[
-\boxed{
-\ket{\psi(t)}
-=
-e^{-\frac{i}{\hbar}\hat{H}(t-t_0)}
-\ket{\psi(t_0)}.
-}
-\]
-
-\paragraph{Checking the solution.}
-Since $\hat{H}$ is time independent, differentiating
-the matrix exponential gives
-\[
-\frac{\partial U}{\partial t}
-=
--\frac{i}{\hbar}\hat{H}
-e^{-\frac{i}{\hbar}\hat{H}(t-t_0)}
-=
--\frac{i}{\hbar}\hat{H}U,
-\]
-which is the equation we needed to solve. At $t=t_0$,
-the exponent is zero, so $U(t_0,t_0)=\mathbb{I}$.
-
-For a short time interval $\Delta t$, the expansion is
-\[
-U(t_0+\Delta t,t_0)
-=
-\mathbb{I}
--\frac{i}{\hbar}\hat{H}\Delta t
-+\mathcal{O}(\Delta t^2).
-\]
-This shows directly how the Hamiltonian determines
-the change in the state over a small amount of time.
-
-\paragraph{What this means physically.}
-If the initial state is an energy eigenstate,
-$\hat{H}\ket{E_n}=E_n\ket{E_n}$, then
-\[
-U(t,t_0)\ket{E_n}
-=
-e^{-\frac{i}{\hbar}E_n(t-t_0)}\ket{E_n}.
-\]
-It only gains a global phase, so its measurement
-probabilities do not change.
-
-For a superposition of energy eigenstates,
-\[
-\ket{\psi(t_0)}=\sum_n c_n\ket{E_n},
-\]
-each component gains its own phase:
-\[
-\ket{\psi(t)}
-=
-\sum_n c_n
-e^{-\frac{i}{\hbar}E_n(t-t_0)}\ket{E_n}.
-\]
-The energy probabilities $|c_n|^2$ stay the same,
-but the relative phases between components with
-different energies change. These relative phases
-can change interference and the probabilities of
-measurements in other bases.
-
-Finally, because $\hat{H}$ is Hermitian, the
-time-evolution operator is unitary:
-\[
-U^\dagger(t,t_0)U(t,t_0)=\mathbb{I}.
-\]
-Thus, the evolution preserves normalization and
-the total measurement probability remains one.
+Physically, an energy eigenstate only picks up a phase
+$e^{-iE_n(t-t_0)/\hbar}$, so nothing measurable changes. In a
+superposition $\sum_nc_n\ket{E_n}$ the $|c_n|^2$ stay fixed but the
+relative phases change, which changes interference and measurements
+in other bases.
 
 \setcounter{subsubsection}{2}
 \subsubsection{The Exponential of a Hermitian Matrix}
 
-We are given that $A$ is Hermitian, so $A^\dagger=A$.
-To show that $e^{iA}$ is unitary, we need to show
-\[
-(e^{iA})^\dagger e^{iA}=\mathbb{I}.
-\]
+We show $(e^{iA})^\dagger e^{iA}=\mathbb{I}$ when $A^\dagger=A$.
+Taking the dagger of the power series term by term, $(iA)^\dagger=-iA$,
+so $((iA)^n)^\dagger=(-iA)^n$ (order reversal doesn't matter since all
+factors are the same). So $(e^{iA})^\dagger=e^{-iA}$, and since $iA$
+and $-iA$ commute,
+$$(e^{iA})^\dagger e^{iA}=e^{-iA}e^{iA}=e^0=\mathbb{I},$$
+and the same in the other order. So $e^{iA}$ is unitary.
 
-First, we write the exponential as a power series:
-\[
-e^{iA}
-=
-\mathbb{I}+iA+\frac{(iA)^2}{2!}
-+\frac{(iA)^3}{3!}+\cdots.
-\]
-Taking the Hermitian conjugate conjugates the scalar
-coefficients and transposes and conjugates the matrices.
-Since $i^*=-i$ and $A^\dagger=A$, we have
-\[
-(iA)^\dagger=-iA.
-\]
-For powers of the same matrix,
-\[
-\big((iA)^n\big)^\dagger
-=
-\big((iA)^\dagger\big)^n
-=
-(-iA)^n.
-\]
-Although taking the Hermitian conjugate reverses the
-order of a product, all the factors here are identical.
+This is why Hermitian Hamiltonians give unitary evolution:
+$U(t)=e^{-iHt/\hbar}$ has $A=-Ht/\hbar$, so
+$\braket{\psi(t)|\psi(t)}=\braket{\psi(0)|\psi(0)}$ and probabilities
+stay normalized.
 
-Applying this to the series gives
-\[
-\begin{aligned}
-(e^{iA})^\dagger
-&=
-\mathbb{I}-iA+\frac{(-iA)^2}{2!}
-+\frac{(-iA)^3}{3!}+\cdots\\
-&=e^{-iA}.
-\end{aligned}
-\]
+\setcounter{subsection}{4}
+\subsection{Connecting Finite and Infinite Dimensions}
 
-Now we substitute this into the unitarity condition:
-\[
-(e^{iA})^\dagger e^{iA}=e^{-iA}e^{iA}.
-\]
-The matrices $-iA$ and $iA$ commute because they are
-scalar multiples of the same matrix. Therefore, we
-can combine their exponentials:
-\[
-e^{-iA}e^{iA}
-=
-e^{-iA+iA}
-=
-e^0
-=
-\mathbb{I}.
-\]
-The reverse product gives the identity as well, so
-\[
-\boxed{
-(e^{iA})^\dagger e^{iA}
-=
-e^{iA}(e^{iA})^\dagger
-=
-\mathbb{I}.
-}
-\]
-Thus, $e^{iA}$ is unitary for every Hermitian matrix $A$.
+The harmonic oscillator is the standard example of an
+infinite-dimensional quantum system, and it shows up everywhere: a
+cavity mode, a phonon in an ion trap, a superconducting resonator. It
+is also the physical setting of the harmonic oscillator quantum
+computer in N\&C 7.3. With $\bar p=\hat p/\sqrt{\hbar m\omega}$ and
+$\bar x=\sqrt{m\omega/\hbar}\,\hat x$,
+$$\hat H=\frac{\hbar\omega}{2}\left(\bar p^2+\bar x^2\right).$$
+We find the ground state energy in several ways. Here we do the
+first two: the ladder-operator algebra, then a truncated (qudit)
+matrix version, where we see what is lost by going to finite
+dimensions.
 
-Physically, this connects Hermitian Hamiltonians with
-unitary time evolution. For a time-independent
-Hamiltonian $H$, the operator
-\[
-U(t)=e^{-iHt/\hbar}
-\]
-has this form with $A=-Ht/\hbar$, which is Hermitian
-for real $t$. Its unitarity preserves the norm:
-\[
-\braket{\psi(t)|\psi(t)}
-=
-\bra{\psi(0)}U^\dagger(t)U(t)\ket{\psi(0)}
-=
-\braket{\psi(0)|\psi(0)}.
-\]
-So a normalized initial state stays normalized, as
-required for the total measurement probability to
-remain one.
+\setcounter{subsubsection}{0}
+\subsubsection{Ladder Operators}
 
-% Match the numbering of the exercise set.
+\paragraph{Commutators.} Start from $[\hat x,\hat p]=i\hbar$. The
+rescaling multiplies the commutator by
+$\sqrt{m\omega/\hbar}\cdot1/\sqrt{\hbar m\omega}=1/\hbar$, so
+$$[\bar x,\bar p]=i.$$
+The dimensionless variables just remove $\hbar$ from the commutator.
+With $\hat a=(\bar x+i\bar p)/\sqrt2$ and
+$\hat a^\dagger=(\bar x-i\bar p)/\sqrt2$, using $[\bar x,\bar x]=[\bar p,\bar p]=0$,
+$$[\hat a,\hat a^\dagger]=\tfrac12\big(-i[\bar x,\bar p]+i[\bar p,\bar x]\big)
+=\tfrac12\big(-i\cdot i+i\cdot(-i)\big)=1.$$
+
+\paragraph{Hamiltonian.} Inverting,
+$\bar x=(\hat a+\hat a^\dagger)/\sqrt2$ and
+$\bar p=(\hat a-\hat a^\dagger)/(i\sqrt2)$. Then
+$$\bar x^2+\bar p^2=\tfrac12(\hat a+\hat a^\dagger)^2-\tfrac12(\hat a-\hat a^\dagger)^2
+=\hat a\hat a^\dagger+\hat a^\dagger\hat a=2\hat a^\dagger\hat a+1,$$
+where the $\hat a^2$ and $\hat a^{\dagger2}$ terms cancel and the last
+step uses $[\hat a,\hat a^\dagger]=1$. So
+$$\hat H=\hbar\omega\left(\hat N+\tfrac12\right),\qquad\hat N=\hat a^\dagger\hat a.$$
+
+\paragraph{Ground state.} $\hat N$ can't be negative, since
+$\bra\psi\hat a^\dagger\hat a\ket\psi=\|\hat a\ket\psi\|^2\ge0$. And
+$[\hat N,\hat a]=-\hat a$, so $\hat a$ lowers the eigenvalue of
+$\hat N$ by one. Lowering can't go on forever, so it has to stop at a
+state with $\hat a\ket0=0$. That state has $\hat N\ket0=0$ and
+$$\bra0\hat H\ket0=\hbar\omega\left(0+\tfrac12\right)=\frac{\hbar\omega}{2}.$$
+
+\paragraph{Check.} In the ground state
+$\langle\bar x^2\rangle=\langle\bar p^2\rangle=\tfrac12$ (each is half
+of $\bra0 2\hat N+1\ket0=1$ by symmetry), so
+$\Delta\bar x\,\Delta\bar p=\tfrac12$, exactly the minimum allowed by
+$[\bar x,\bar p]=i$. The energy can't be zero because the particle
+can't sit still at $x=0$: that would need $\Delta\bar x=\Delta\bar p=0$.
+The zero-point energy is the price of the uncertainty principle. It is
+measured directly in trapped ions cooled to $\ket0$, where the
+red sideband (which needs to remove a phonon) disappears while the
+blue sideband stays.
+
+\subsubsection{Finite Truncation in the Number Basis (Qudit)}
+
+\paragraph{Matrices.} In the basis $\{\ket0,\ket1,\ket2,\dots\}$ of
+$\hat N$ eigenstates, $\hat a\ket n=\sqrt n\ket{n-1}$ and
+$\hat a^\dagger\ket n=\sqrt{n+1}\ket{n+1}$. Using the recipe from KLM 2.3,
+$T_{m,n}=\bra mT\ket n$:
+$$\hat N=\begin{pmatrix}0&&&\\&1&&\\&&2&\\&&&\ddots\end{pmatrix},\qquad
+\hat a=\begin{pmatrix}0&\sqrt1&0&0&\cdots\\0&0&\sqrt2&0&\cdots\\0&0&0&\sqrt3&\cdots\\
+\vdots&&&&\ddots\end{pmatrix},\qquad
+\hat a^\dagger=\hat a^T.$$
+$\hat a$ has $\sqrt1,\sqrt2,\dots$ on the superdiagonal (it moves
+amplitude down one level), and $\hat a^\dagger$ has them on the
+subdiagonal. The ground state is the first basis vector,
+$$\ket0=(1,0,0,\dots)^T.$$
+Truncating at dimension $\Lambda$ keeps levels $0,\dots,\Lambda-1$, so
+the system becomes a qudit with $d=\Lambda$.
+
+\paragraph{Convergence of $\bra0\hat H\ket0$.} From part 1,
+$\hat H=\frac{\hbar\omega}{2}(\hat a\hat a^\dagger+\hat a^\dagger\hat a)$,
+written without using $[\hat a,\hat a^\dagger]=1$, since that is exactly
+what truncation might break. Multiplying the truncated matrices, both
+products are diagonal:
+$$(\hat a^\dagger\hat a)_\Lambda=\mathrm{diag}(0,1,2,\dots,\Lambda-1),\qquad
+(\hat a\hat a^\dagger)_\Lambda=\mathrm{diag}(1,2,\dots,\Lambda-1,\,0).$$
+The last entry of $\hat a\hat a^\dagger$ is 0 because $\hat a^\dagger$
+has nowhere to send the top level. For example, at $\Lambda=3$,
+$$\hat a=\begin{pmatrix}0&1&0\\0&0&\sqrt2\\0&0&0\end{pmatrix},\qquad
+\hat a\hat a^\dagger=\begin{pmatrix}1&&\\&2&\\&&0\end{pmatrix},\qquad
+\hat a^\dagger\hat a=\begin{pmatrix}0&&\\&1&\\&&2\end{pmatrix}.$$
+So, in units of $\hbar\omega$,
+$$\hat H_\Lambda=\mathrm{diag}\Big(\tfrac12,\tfrac32,\dots,\Lambda-\tfrac32,\ \tfrac{\Lambda-1}{2}\Big),\qquad
+\bra0\hat H_\Lambda\ket0=\begin{cases}0,&\Lambda=1,\\[2pt]\tfrac12\ (\text{exact}),&\Lambda\ge2.\end{cases}$$
+It converges immediately. Physically, $\bar x\ket0=\ket1/\sqrt2$, so the
+zero-point fluctuations only need level 1 to exist. With $\Lambda=1$
+there is nowhere for $\bar x$ to send $\ket0$, the fluctuations vanish,
+and so does the energy. In general $\bar x$ and $\bar p$ connect
+$\ket n$ only to $\ket{n\pm1}$, so $\bra n\hat H\ket n$ is exact as long
+as level $n+1$ is kept, $n\le\Lambda-2$. All the error lands on the top
+level, which comes out as $\frac{\Lambda-1}{2}$ instead of
+$\Lambda-\frac12$.
+
+\paragraph{The commutator in finite truncations.} The same
+missing entry shows up in the commutator. Subtracting the two diagonals
+above,
+$$[\hat a,\hat a^\dagger]_\Lambda=\mathrm{diag}\big(1,1,\dots,1,\,-(\Lambda-1)\big),\qquad
+[\bar x,\bar p]_\Lambda=i\,[\hat a,\hat a^\dagger]_\Lambda,$$
+(the second from expanding $[\hat a+\hat a^\dagger,\hat a-\hat a^\dagger]$).
+So the canonical commutation relation holds on every level except the
+top one, which carries $-(\Lambda-1)$ so the trace comes out to zero.
+
+\paragraph{Stone--von Neumann.} That zero isn't an accident. For any
+finite matrices, the trace is cyclic (KLM 2.3), so
+$$\mathrm{Tr}[\bar x,\bar p]=\mathrm{Tr}(\bar x\bar p)-\mathrm{Tr}(\bar p\bar x)=0,
+\qquad\text{but}\qquad\mathrm{Tr}(i\mathbb{I}_\Lambda)=i\Lambda\ne0.$$
+So $[\bar x,\bar p]=i$ has \emph{no} solution in any finite dimension.
+Truncation can satisfy it on $\Lambda-1$ levels, but the trace has to
+be paid back somewhere, and it all lands on the top level. The
+Stone--von Neumann theorem says more: every irreducible representation
+of the canonical commutation relations (in the bounded, exponentiated
+Weyl form $e^{is\bar x}e^{it\bar p}=e^{-ist}e^{it\bar p}e^{is\bar x}$)
+is unitarily equivalent to the usual one on wavefunctions $\psi(x)$.
+That space is infinite dimensional, and $\bar x$, $\bar p$ are
+unbounded there, so the trace argument doesn't apply to them. The
+oscillator is unique, and it can't be a qudit.
+
+\paragraph{What this means in practice.} A truncated oscillator is a
+qudit that agrees with the real oscillator on its low-energy subspace.
+That is fine as long as the state never puts weight on the top level.
+This is how bosonic modes are put on qubit hardware: a cutoff
+$\Lambda$ is chosen, and the check is the population of level
+$\Lambda-1$. It is also how a transmon works: it is really an
+oscillator made slightly anharmonic, and we only use its lowest two
+levels as a qubit.
+
+
+\setcounter{section}{2}
+\section{Quantum Information Phenomena}
+\setcounter{subsection}{3}
+\subsection{Quantum Gate Teleportation and Compilation}
+\setcounter{subsubsection}{1}
+\subsubsection{Fail-Safe CNOT (KLM 5.3 and Exercise 5.3.1)}
+
+If a CNOT may fail, we can't risk it on the data, and no-cloning
+rules out a backup. The fix is to apply the CNOT to an entangled
+helper state with no data in it, retry until it works, then teleport
+the data through it. We fill in KLM 5.3 and find the classical logic.
+
+\paragraph{Step 1: teleport, then CNOT.} Teleport the control (wire 1)
+to wire 3 (outcomes $m_1m_2$) and the target (wire 6) to wire 4
+(outcomes $m_3m_4$, phase then parity), using Bell pairs on wires 2--3
+and 4--5. After corrections, $\mathrm{CNOT}_{34}$ gives
+$$\alpha_0\beta_0\ket{00}+\alpha_0\beta_1\ket{01}+\alpha_1\beta_0\ket{11}+\alpha_1\beta_1\ket{10},$$
+the right answer, but the CNOT still acts on the data.
+
+% Circuit: Step 1 (add later)
+
+\paragraph{Step 2: move the CNOT onto the helper.} Insert
+$\mathrm{CNOT}\,\mathrm{CNOT}=\mathbb{I}$ on wires 3--4 just before the
+corrections. Wires 3 and 4 are idle until then, so the first inserted
+CNOT can move back onto the Bell pairs. Ordering wires 2,3,4,5,
+$$\ket{\Phi^+}\ket{\Phi^+}=\tfrac12(\ket{0000}+\ket{0011}+\ket{1100}+\ket{1111})$$
+and $\mathrm{CNOT}_{34}$ gives the helper state
+$$\ket{\chi}=\tfrac12(\ket{0000}+\ket{0011}+\ket{1110}+\ket{1101}).$$
+If this CNOT fails we just remake $\ket{\chi}$; the data is untouched.
+What's left is the corrections sandwiched between two CNOTs, which
+we now show is just another set of Pauli corrections.
+
+% Circuit: final fail-safe CNOT (add later)
+
+\paragraph{Step 3: classical logic (Exercise 5.3.1).} With control 3
+and target 4, we need
+$$U=\mathrm{CNOT}(Z_3^{m_1}X_3^{m_2}Z_4^{m_3}X_4^{m_4})\mathrm{CNOT}
+=Z_3^{m_1'}X_3^{m_2'}Z_4^{m_3'}X_4^{m_4'}.$$
+The first CNOT sends $\ket{a,b}\to\ket{a,a\oplus b}$, the Pauli acts,
+and the second CNOT adds the (new) control back to the target:
+$$\begin{aligned}
+Z\otimes\mathbb{I}&:\ \ket{a,b}\to(-1)^a\ket{a,b} &&= Z\otimes\mathbb{I}\\
+\mathbb{I}\otimes Z&:\ \ket{a,b}\to(-1)^{a\oplus b}\ket{a,b} &&= Z\otimes Z\\
+X\otimes\mathbb{I}&:\ \ket{a,b}\to\ket{a\oplus1,b\oplus1} &&= X\otimes X\\
+\mathbb{I}\otimes X&:\ \ket{a,b}\to\ket{a,b\oplus1} &&= \mathbb{I}\otimes X
+\end{aligned}$$
+(For $X\otimes\mathbb{I}$, the second CNOT adds $a\oplus1$ to
+$a\oplus b$, giving $b\oplus1$.) A bit flip on the control spreads to
+the target, and a phase flip on the target kicks back to the control.
+So
+$$U=Z_3^{m_1}(X_3X_4)^{m_2}(Z_3Z_4)^{m_3}X_4^{m_4}
+=Z_3^{m_1\oplus m_3}X_3^{m_2}\,Z_4^{m_3}X_4^{m_2\oplus m_4},$$
+where reordering $Z$ and $X$ gives a $(-1)^{m_2m_3}$ on each wire that
+cancels. Therefore
+$$m_1'=m_1\oplus m_3,\quad m_2'=m_2,\quad m_3'=m_3,\quad m_4'=m_2\oplus m_4.$$
+
+\paragraph{Check.} $0010\to1010$: a $Z$ on the target becomes $Z$ on
+both wires. Directly, the sandwich maps
+$\ket{00},\ket{01},\ket{10},\ket{11}$ to
+$+\ket{00},-\ket{01},-\ket{10},+\ket{11}$, which is
+$\mathrm{diag}(1,-1,-1,1)=Z\otimes Z$.
+
+So the hard two-qubit gate becomes the easier task of preparing and
+verifying $\ket{\chi}$, which can be retried freely. The data only
+ever sees Bell measurements, Pauli gates and XOR logic.
+
 \setcounter{section}{3}
 \section{Toward Quantum Simulation}
+\subsection{Measuring Purity}
+
+The purity $\mathrm{Tr}\,\rho^2$ is 1 for a pure state and $1/2^n$
+for the maximally mixed state of $n$ qubits, so it tells us how much
+noise (or entanglement with something else) a state has. It is
+quadratic in $\rho$, so no single expectation value $\mathrm{Tr}(\rho O)$
+gives it. We need either all of $\rho$ or two copies of it.
+
+\subsubsection{Pauli Decomposition and Tomography}
+
+The $4^n$ Pauli strings $\hat P_{\mathbf v}$ are orthogonal under the
+trace, $\mathrm{Tr}(\hat P_{\mathbf v}\hat P_{\mathbf w})=2^n\delta_{\mathbf v\mathbf w}$,
+since each single-qubit factor has $\mathrm{Tr}(\sigma_a\sigma_b)=2\delta_{ab}$.
+So they form a basis, and taking $\mathrm{Tr}(\hat P_{\mathbf w}\,\cdot)$
+of $\rho=\sum_{\mathbf v}c_{\mathbf v}\hat P_{\mathbf v}$ picks out
+$c_{\mathbf w}=\mathrm{Tr}(\rho\hat P_{\mathbf w})/2^n$:
+$$\rho=\frac{1}{2^n}\sum_{\mathbf v}\langle\hat P_{\mathbf v}\rangle\hat P_{\mathbf v}.$$
+The coefficients are expectation values, real because the Paulis are
+Hermitian. $\langle\mathbb{I}^{\otimes n}\rangle=1$ is fixed by
+normalization, so there are $4^n-1$ unknowns.
+
+We don't need $4^n-1$ separate experiments. A setting measures every
+qubit in one of $X$, $Y$, $Z$, and from the same shots we get every
+string that has that Pauli or $\mathbb{I}$ on each qubit (for
+$\mathbb{I}$ we just ignore that qubit's result). E.g.\ measuring
+$ZZ$ also gives $\langle Z\mathbb{I}\rangle$ and $\langle\mathbb{I}Z\rangle$.
+So the number of distinct measurement ensembles is
+$$N_{\mathrm{settings}}=3^n.$$
+Check: $n=1$ gives 3 settings, $\langle X\rangle,\langle Y\rangle,\langle Z\rangle$,
+which is the Bloch vector. Either way the cost grows exponentially.
+
+\subsubsection{Two Copies and the Singlet}
+
+For one qubit, $\rho=\frac12(\mathbb{I}+\vec r\cdot\vec\sigma)$ and
+$\mathrm{Tr}\,\rho^2=\frac12(1+|\vec r|^2)$, using
+$\mathrm{Tr}(\sigma_i\sigma_j)=2\delta_{ij}$. Then
+$$\rho\otimes\rho=\frac14\Big(\mathbb{I}\otimes\mathbb{I}+\vec r\cdot\vec\sigma\otimes\mathbb{I}
++\mathbb{I}\otimes\vec r\cdot\vec\sigma+\sum_{ij}r_ir_j\,\sigma_i\otimes\sigma_j\Big).$$
+The singlet has zero net spin, so
+$\bra{\Psi^-}\sigma_i\otimes\mathbb{I}\ket{\Psi^-}=0$, and its spins are
+perfectly anti-aligned along every axis,
+$\bra{\Psi^-}\sigma_i\otimes\sigma_j\ket{\Psi^-}=-\delta_{ij}$
+(e.g.\ $Z\otimes Z\ket{\Psi^-}=-\ket{\Psi^-}$). So
+$$\bra{\Psi^-}\rho\otimes\rho\ket{\Psi^-}=\frac14\big(1-|\vec r|^2\big)
+=\frac{1-\mathrm{Tr}\,\rho^2}{2}.$$
+
+Physically, two identical pure copies form a symmetric state, and
+the singlet is antisymmetric (IV.B.1), so they never land in it:
+probability 0. Mixing makes the copies differ, so some weight goes to
+the singlet, up to $1/4$ for the maximally mixed state, where all four
+Bell states are equally likely. So
+$\mathrm{Tr}\,\rho^2=1-2\,P(\Psi^-)$: do a Bell measurement on two
+copies (CNOT, $H$, measure as in teleportation) and count the 11
+outcomes. With photons this is the Hong--Ou--Mandel dip: identical
+photons bunch and never leave in the antisymmetric mode.
+
+\subsubsection{Purity from SWAP and the Hadamard Test}
+
+\paragraph{Why SWAP.} With $\hat S\ket{i}\ket{j}=\ket{j}\ket{i}$,
+taking the trace in the product basis,
+$$\mathrm{Tr}[(\rho\otimes\rho)\hat S]=\sum_{ij}\bra{i}\bra{j}(\rho\otimes\rho)\ket{j}\ket{i}
+=\sum_{ij}\rho_{ij}\,\rho_{ji}=\mathrm{Tr}\,\rho^2.$$
+Without $\hat S$ the trace factorizes into
+$\mathrm{Tr}\,\rho\cdot\mathrm{Tr}\,\rho=1$. SWAP crosses the indices
+so the two copies multiply into one matrix product. Nothing here
+depends on the dimension, so it works for $n$ qubits with $\hat S$
+swapping the two $n$-qubit registers (a product of $n$ qubit-wise
+swaps). It also explains 2: for one qubit
+$P_-=\ket{\Psi^-}\bra{\Psi^-}=(\mathbb{I}-\hat S)/2$, so
+$\bra{\Psi^-}\rho\otimes\rho\ket{\Psi^-}=(1-\mathrm{Tr}\,\rho^2)/2$ again.
+
+\paragraph{Hadamard test.} This is the circuit from IV.B.3 with the
+system replaced by two copies of $\rho$:
+\begin{center}
+\begin{quantikz}
+\lstick{$\ket{0}$} & \gate{H} & \ctrl{1} & \gate{H} & \meter{} \\
+\lstick{$\rho$} & \qwbundle{n} & \swap{1} & \qw & \qw \\
+\lstick{$\rho$} & \qwbundle{n} & \targX{} & \qw & \qw
+\end{quantikz}
+\end{center}
+From IV.B.3, outcome 0 has $\hat E_0=(\mathbb{I}+\hat S)/2$, which
+works the same for a mixed input, so
+$$P(0)=\mathrm{Tr}\Big[\frac{\mathbb{I}+\hat S}{2}\,\rho\otimes\rho\Big]=\frac{1+\mathrm{Tr}\,\rho^2}{2},
+\qquad\mathrm{Tr}\,\rho^2=2P(0)-1=\langle Z_{\mathrm{anc}}\rangle.$$
+One qubit's statistics give the purity, and the controlled-SWAP is
+just $n$ Fredkin gates, one per qubit pair. The statistical error on
+$\langle Z_{\mathrm{anc}}\rangle$ after $M$ shots is at most $1/\sqrt M$,
+independent of $n$, compared with $3^n$ settings for tomography.
+
+Checks: a pure state gives $P(0)=1$; the maximally mixed state gives
+$P(0)=\frac12(1+2^{-n})\to\frac12$, so the ancilla becomes a coin flip.
+Numerically, for random mixed states with $n=1,2,3$ (code below), $\mathrm{Tr}\,\rho^2$,
+$\mathrm{Tr}[(\rho\otimes\rho)\hat S]$ and $2P(0)-1$ agree to machine
+precision (e.g.\ 0.6510, 0.4327, 0.2420), and for $n=1$
+$\bra{\Psi^-}\rho\otimes\rho\ket{\Psi^-}=(1-\mathrm{Tr}\,\rho^2)/2=0.1745$.
+
+This is how purity and R\'enyi entropy are measured in practice:
+interfering two copies of a many-body state (as with cold atoms in
+optical lattices) turns a quadratic quantity into a single expectation
+value.
+
+Code:
+\begin{verbatim}
+import numpy as np
+
+np.random.seed(1)
+
+def random_rho(n):
+    # Random mixed state: rho = A A^dag / Tr(A A^dag)
+    d = 2**n
+    A = np.random.randn(d, d) + 1j * np.random.randn(d, d)
+    rho = A @ A.conj().T
+    return rho / np.trace(rho)
+
+def swap(n):
+    # SWAP between two n-qubit registers: |i>|j> -> |j>|i>
+    d = 2**n
+    S = np.zeros((d*d, d*d))
+    for i in range(d):
+        for j in range(d):
+            S[j*d + i, i*d + j] = 1
+    return S
+
+H = np.array([[1, 1], [1, -1]]) / np.sqrt(2)
+singlet = np.array([0, 1, -1, 0]) / np.sqrt(2)
+
+for n in [1, 2, 3]:
+    rho = random_rho(n)
+    d = 2**n
+    S = swap(n)
+    purity = np.real(np.trace(rho @ rho))
+    swap_trace = np.real(np.trace(np.kron(rho, rho) @ S))
+
+    # Hadamard test: ancilla |0>, H, controlled-SWAP, H, measure
+    I = np.eye(d*d)
+    CS = np.kron(np.diag([1, 0]), I) + np.kron(np.diag([0, 1]), S)
+    U = np.kron(H, I) @ CS @ np.kron(H, I)
+    anc0 = np.diag([1, 0])
+    state = U @ np.kron(anc0, np.kron(rho, rho)) @ U.conj().T
+    p0 = np.real(np.trace(np.kron(anc0, I) @ state))
+
+    print("n =", n, " Tr rho^2 =", round(purity, 6),
+          " Tr[(rho x rho) SWAP] =", round(swap_trace, 6),
+          " 2 P(0) - 1 =", round(2*p0 - 1, 6))
+
+    if n == 1:
+        s = np.real(singlet.conj() @ np.kron(rho, rho) @ singlet)
+        print("      <Psi-|rho x rho|Psi-> =", round(s, 6),
+              " (1 - Tr rho^2)/2 =", round((1 - purity)/2, 6))
+\end{verbatim}
 \setcounter{subsection}{1}
 \subsection{Projecting Spatial Parity}
 
-\paragraph{Swapping the two qubits.}
-Interchanging the two Hilbert spaces means swapping the
-states occupying the first and second qubit positions.
-We represent this with the SWAP operator:
-\[
-\hat{S}\ket{ab}=\ket{ba}.
-\]
-On the computational basis states, this gives
-\[
-\hat{S}\ket{00}=\ket{00},\qquad
-\hat{S}\ket{01}=\ket{10},\qquad
-\hat{S}\ket{10}=\ket{01},\qquad
-\hat{S}\ket{11}=\ket{11}.
-\]
-Since the operator is linear, we can apply it separately
-to each term in a Bell state.
+\subsubsection{Symmetry Under Exchange}
 
-\paragraph{The three triplet states.}
-For the first state,
-\[
-\begin{aligned}
-\hat{S}\ket{\psi_{t,1}}
-&=\hat{S}\frac{\ket{00}+\ket{11}}{\sqrt{2}}\\
-&=\frac{\ket{00}+\ket{11}}{\sqrt{2}}
-=\ket{\psi_{t,1}}.
-\end{aligned}
-\]
-Both terms stay the same under the swap.
+Swapping the two Hilbert spaces is the SWAP operator,
+$\hat S\ket{ab}=\ket{ba}$, which only exchanges $\ket{01}$ and
+$\ket{10}$. Applying it term by term:
+$$\hat S\frac{\ket{00}\pm\ket{11}}{\sqrt2}=\frac{\ket{00}\pm\ket{11}}{\sqrt2},\qquad
+\hat S\frac{\ket{01}+\ket{10}}{\sqrt2}=\frac{\ket{10}+\ket{01}}{\sqrt2},\qquad
+\hat S\frac{\ket{01}-\ket{10}}{\sqrt2}=-\frac{\ket{01}-\ket{10}}{\sqrt2}.$$
+So the three triplet states have $\hat S=+1$ (symmetric, positive
+parity). For $\ket{\psi_{t,3}}=(\ket{00}-\ket{11})/\sqrt2$ the minus
+sign doesn't matter because SWAP doesn't exchange those terms. The
+singlet has $\hat S=-1$ (antisymmetric, negative parity). Three $+1$
+states and one $-1$ state account for all four dimensions.
 
-For the second state,
-\[
-\begin{aligned}
-\hat{S}\ket{\psi_{t,2}}
-&=\hat{S}\frac{\ket{01}+\ket{10}}{\sqrt{2}}\\
-&=\frac{\ket{10}+\ket{01}}{\sqrt{2}}
-=\ket{\psi_{t,2}}.
-\end{aligned}
-\]
-The terms exchange places, but their sum is unchanged.
+\subsubsection{Parity Projectors}
 
-For the third state,
-\[
-\begin{aligned}
-\hat{S}\ket{\psi_{t,3}}
-&=\hat{S}\frac{\ket{00}-\ket{11}}{\sqrt{2}}\\
-&=\frac{\ket{00}-\ket{11}}{\sqrt{2}}
-=\ket{\psi_{t,3}}.
-\end{aligned}
-\]
-Again, each basis state stays in place. The minus sign
-between the terms does not make this state antisymmetric,
-because swapping the qubits does not exchange these two terms.
+Since $\hat S^2=\mathbb{I}$, its only eigenvalues are $\pm1$, and we
+can build the projectors the same way as $P_\pm=(\mathbb{I}\pm Z)/2$
+for a single qubit:
+$$P_\pm=\frac{\mathbb{I}\pm\hat S}{2}.$$
+On a $+1$ state, $P_+$ gives $(1+1)/2=1$ and $P_-$ gives $(1-1)/2=0$,
+and the other way around on a $-1$ state. So $P_+$ keeps the triplets
+and $P_-$ keeps the singlet:
+$$P_+=\sum_{i=1}^3\ket{\psi_{t,i}}\bra{\psi_{t,i}}=\begin{pmatrix}
+1&0&0&0\\0&\tfrac12&\tfrac12&0\\0&\tfrac12&\tfrac12&0\\0&0&0&1\end{pmatrix},\qquad
+P_-=\ket{\psi_s}\bra{\psi_s}=\begin{pmatrix}
+0&0&0&0\\0&\tfrac12&-\tfrac12&0\\0&-\tfrac12&\tfrac12&0\\0&0&0&0\end{pmatrix}.$$
 
-Therefore, all three triplet states satisfy
-\[
-\boxed{\hat{S}\ket{\psi_{t,j}}=+\ket{\psi_{t,j}},
-\qquad j=1,2,3.}
-\]
-They are symmetric under exchange and have positive
-spatial parity.
+\paragraph{Checks.} Using $\hat S^2=\mathbb{I}$ and $\hat S^\dagger=\hat S$:
+$$P_\pm^2=\frac{\mathbb{I}\pm2\hat S+\hat S^2}{4}=P_\pm,\qquad
+P_+P_-=\frac{\mathbb{I}-\hat S^2}{4}=0,\qquad P_++P_-=\mathbb{I},\qquad P_\pm^\dagger=P_\pm.$$
+So they are orthogonal projectors that cover the whole space. Also
+$\mathrm{Tr}\,P_+=3$ and $\mathrm{Tr}\,P_-=1$, matching the triplet
+and singlet dimensions.
 
-\paragraph{The singlet state.}
-For the remaining Bell state,
-\[
-\begin{aligned}
-\hat{S}\ket{\psi_s}
-&=\hat{S}\frac{\ket{01}-\ket{10}}{\sqrt{2}}\\
-&=\frac{\ket{10}-\ket{01}}{\sqrt{2}}\\
-&=-\frac{\ket{01}-\ket{10}}{\sqrt{2}}
-=-\ket{\psi_s}.
-\end{aligned}
-\]
-Here, exchanging the two terms introduces an overall
-minus sign. Thus,
-\[
-\boxed{\hat{S}\ket{\psi_s}=-\ket{\psi_s}.}
-\]
-The singlet is antisymmetric under exchange and has
-negative spatial parity.
+\subsubsection{Parity Circuit $U_p$}
 
-These results give three independent states with SWAP
-eigenvalue $+1$ and one with eigenvalue $-1$, accounting
-for all four dimensions of the two-qubit Hilbert space.
-Here, parity refers to symmetry under exchanging the
-qubits. 
+For bit-wise parity, CNOTs wrote $a\oplus b$ onto the ancilla. Spatial
+parity isn't a function of the bits ($\ket{01}$ and $\ket{10}$ have
+no definite parity on their own), so instead we use phase kickback,
+like the interferometer on Day 1. The circuit is
+$$U_p=(H\otimes\mathbb{I})\,\mathrm{C\text{-}SWAP}\,(H\otimes\mathbb{I}),\qquad
+\mathrm{C\text{-}SWAP}=\ket0\bra0\otimes\mathbb{I}+\ket1\bra1\otimes\hat S,$$
+with the ancilla (first) starting in $\ket0$: Hadamard, controlled-SWAP
+on the system, Hadamard, measure.
 
+\begin{center}
+\begin{quantikz}
+\lstick{ $\ket{0}$} & \gate{H} & \ctrl{1} & \gate{H} & \meter{} \\
+\lstick[2]{$\ket{\psi}$} & \qw & \swap{1} & \qw & \qw \\
+ & \qw & \targX{} & \qw & \qw
+\end{quantikz}
 
+$U_p$: Hadamard, controlled-SWAP, Hadamard. Outcome 0 projects with $P_+$, outcome 1 with $P_-$.
+\end{center}
+
+\paragraph{Working through it.} Starting from $\ket0\ket\psi$:
+$$\ket0\ket\psi\xrightarrow{H}\frac{\ket0\ket\psi+\ket1\ket\psi}{\sqrt2}
+\xrightarrow{\mathrm{C\text{-}SWAP}}\frac{\ket0\ket\psi+\ket1\hat S\ket\psi}{\sqrt2}
+\xrightarrow{H}\ket0\frac{\mathbb{I}+\hat S}{2}\ket\psi+\ket1\frac{\mathbb{I}-\hat S}{2}\ket\psi.$$
+Reading off the ancilla components,
+$$\hat E_0=\bra0U_p\ket0=\frac{\mathbb{I}+\hat S}{2}=P_+,\qquad
+\hat E_1=\bra1U_p\ket0=\frac{\mathbb{I}-\hat S}{2}=P_-.$$
+Measuring 0 leaves the system in $P_+\ket\psi/\|P_+\ket\psi\|$ with
+probability $\bra\psi P_+\ket\psi$, and the same for 1 with $P_-$.
+Check: $\hat E_0^\dagger\hat E_0+\hat E_1^\dagger\hat E_1=P_++P_-=\mathbb{I}$,
+so probabilities add to 1.
+
+\paragraph{Phase kickback.} If $\ket\psi$ is a SWAP eigenstate with
+eigenvalue $e^{i\phi}=\pm1$, the controlled-SWAP leaves the system
+alone and kicks the phase back onto the ancilla:
+$\frac{\ket0+\ket1}{\sqrt2}\to\frac{\ket0+e^{i\phi}\ket1}{\sqrt2}$,
+i.e.\ $\ket+$ for $\phi=0$ and $\ket-$ for $\phi=\pi$. The last $H$
+turns these into $\ket0$ and $\ket1$, so one measurement tells
+$\phi=0$ from $\phi=\pi$ for certain. This is the same as the
+two-beam-splitter interferometer (and Deutsch's algorithm): the
+Hadamards are the beam splitters and the controlled-SWAP is the phase
+in one arm. Here, triplets always give 0 and the singlet always gives 1.
+
+\paragraph{Gates.} SWAP is three CNOTs, and only the middle one needs
+to be controlled, so C-SWAP (a Fredkin gate) is CNOT$_{b\to a}$,
+Toffoli(anc, $a\to b$), CNOT$_{b\to a}$. This measurement is what
+picks out singlets in experiments, e.g.\ the SWAP test for state
+overlap, and singlet-triplet readout in spin qubits.
 
 \setcounter{subsection}{2}
 \subsection{Time Evolution and Error Mitigation}
 \setcounter{subsubsection}{0}
 \subsubsection{Quantum Zeno Effect}
 
-Our initial state is $\ket{\psi(0)}=\ket{0}$, and the
-Hamiltonian is
-\[
-\hat{H}=\frac{X+Y}{\sqrt{2}}.
-\]
-Using the units in the question, the time-evolution
-operator is
-\[
-U_{\mathrm{ext}}(t)=e^{-i\hat{H}t}.
-\]
-We want to find how frequently we need to measure in
-the $Z$ basis to keep the state near $\ket{0}$ over
-one unit of time.
+Starting in $\ket{0}$ with $\hat H=(X+Y)/\sqrt2$, how often do we
+measure $Z$ to keep the state at $\ket{0}$ with 99\% probability over
+$t=1$?
 
-\paragraph{Evolution between measurements.}
-First, we calculate the square of the Hamiltonian:
-\[
-\hat{H}^2
-=
-\frac{(X+Y)(X+Y)}{2}
-=
-\frac{X^2+XY+YX+Y^2}{2}.
-\]
-Since $X^2=Y^2=\mathbb{I}$ and $XY+YX=0$, we get
-\[
-\hat{H}^2=\mathbb{I}.
-\]
-Therefore, the even powers in the exponential series
-give the cosine terms, while the odd powers give the
-sine terms:
-\[
-e^{-i\hat{H}t}
-=
-\mathbb{I}\cos t-i\hat{H}\sin t.
-\]
+\paragraph{Evolution.} $\hat H^2=(X^2+Y^2+XY+YX)/2=\mathbb{I}$, so
+$e^{-i\hat Ht}=\mathbb{I}\cos t-i\hat H\sin t$. Using $X\ket0=\ket1$,
+$Y\ket0=i\ket1$,
+$$\ket{\psi(\Delta t)}=\cos\Delta t\ket{0}+\frac{1-i}{\sqrt2}\sin\Delta t\ket{1},
+\qquad p_0=\cos^2\Delta t.$$
 
-After a time interval $\Delta t$, the state becomes
-\[
-\begin{aligned}
-\ket{\psi(\Delta t)}
-&=U_{\mathrm{ext}}(\Delta t)\ket{0}\\
-&=\cos(\Delta t)\ket{0}
--i\frac{X+Y}{\sqrt{2}}\sin(\Delta t)\ket{0}.
-\end{aligned}
-\]
-Using $X\ket{0}=\ket{1}$ and $Y\ket{0}=i\ket{1}$,
-\[
-\begin{aligned}
-\ket{\psi(\Delta t)}
-&=\cos(\Delta t)\ket{0}
--i\frac{1+i}{\sqrt{2}}\sin(\Delta t)\ket{1}\\
-&=\cos(\Delta t)\ket{0}
-+\frac{1-i}{\sqrt{2}}\sin(\Delta t)\ket{1}.
-\end{aligned}
-\]
+\paragraph{Survival.} Each zero result resets the state to $\ket0$, so
+with $N$ measurements at spacing $\Delta t=1/N$,
+$$P(N)=\left[\cos^2(1/N)\right]^N.$$
+For large $N$, $P\approx(1-1/N^2)^N\approx1-1/N$, so $N\approx100$.
+Checking exactly: $P(99)\approx0.98995<0.99$ and
+$P(100)\approx0.99005>0.99$, so
+$$N_{\min}=100,\qquad\Delta t=0.01.$$
 
-\paragraph{Probability of measuring zero.}
-Measuring in the $Z$ basis gives either $\ket{0}$ or
-$\ket{1}$. The probability of getting $\ket{0}$ is
-\[
-p_0(\Delta t)
-=
-\left|\braket{0|\psi(\Delta t)}\right|^2
-=
-\cos^2(\Delta t).
-\]
-If the result is zero, the measurement projects the
-state back to $\ket{0}$. The next interval then starts
-from the same state as the previous one.
-
-For $N$ equally spaced measurements over a total time
-$T=1$, the interval is
-\[
-\Delta t=\frac{T}{N}=\frac{1}{N}.
-\]
-Here, the measurements occur at $\Delta t,2\Delta t,
-\ldots,N\Delta t=1$; the initial preparation is not
-counted as a measurement.
-
-To get zero at every measurement, we multiply the
-conditional probability for each interval:
-\[
-\boxed{
-P_{\mathrm{survival}}(N)
-=
-\left[\cos^2\left(\frac{1}{N}\right)\right]^N.
-}
-\]
-This counts runs in which every result is zero,
-rather than runs that might leave $\ket{0}$ and
-return to it before the final measurement.
-
-\paragraph{Finding the number of measurements.}
-We need
-\[
-\left[\cos^2\left(\frac{1}{N}\right)\right]^N
-\geq 0.99.
-\]
-For large $N$, we can use the small-angle approximation
-$\cos^2 x\approx 1-x^2$:
-\[
-P_{\mathrm{survival}}(N)
-\approx
-\left(1-\frac{1}{N^2}\right)^N
-\approx
-1-\frac{1}{N}.
-\]
-The second approximation keeps the leading correction
-in the binomial expansion. This gives
-\[
-1-\frac{1}{N}\gtrsim 0.99,
-\]
-so we expect to need about $100$ measurements.
-
-Checking the exact expression at the two nearby
-integers gives
-\[
-P_{\mathrm{survival}}(99)
-\approx 0.98994966<0.99,
-\]
-whereas
-\[
-P_{\mathrm{survival}}(100)
-\approx 0.99004967>0.99.
-\]
-The survival probability increases with $N$ for this
-equally spaced protocol. Thus, the minimum is
-\[
-\boxed{N_{\min}=100,\qquad \Delta t=0.01.}
-\]
-
-\paragraph{Why repeated measurements help.}
-For a short interval, the probability of leaving
-$\ket{0}$ is
-\[
-1-p_0(\Delta t)=\sin^2(\Delta t)
-\approx(\Delta t)^2.
-\]
-Making the intervals shorter reduces this probability
-quadratically. Even though we perform more measurements,
-the total failure probability scales approximately as
-\[
-N(\Delta t)^2
-=
-N\left(\frac{1}{N}\right)^2
-=
-\frac{1}{N}.
-\]
-It therefore approaches zero as $N$ increases. This
-is the quantum Zeno effect: frequent measurements
-suppress transitions away from the initial state.
-
-The state still evolves slightly between measurements.
-For $N=100$, along a run with all zero outcomes, its
-overlap probability with $\ket{0}$ stays at least
-$\cos^2(0.01)\approx0.999900$ during each interval.
-The measurements repeatedly return it to $\ket{0}$,
-keeping it in that state's vicinity.
+The leak per interval is $\sin^2\Delta t\approx\Delta t^2$, so the total
+is about $N\Delta t^2=1/N\to0$. Measuring more often suppresses the
+transition; that's the Zeno effect.
 
 \setcounter{subsubsection}{1}
 \subsubsection{Symmetry Identification}
 
-Our initial state is
-\[
-\ket{\psi(0)}
-=
-\frac{\ket{00}+\ket{11}}{\sqrt{2}}
-=
-\ket{\Phi^+},
-\]
-and the time-evolution operator is
-\[
-U_{\mathrm{noiseless}}(t)=e^{-i(X\otimes Y)t}.
-\]
-We use the Bell states
-\[
-\ket{\Phi^\pm}
-=
-\frac{\ket{00}\pm\ket{11}}{\sqrt{2}},
-\qquad
-\ket{\Psi^\pm}
-=
-\frac{\ket{01}\pm\ket{10}}{\sqrt{2}}.
-\]
+Start in $\ket{\Phi^+}$ with $U(t)=e^{-i(X\otimes Y)t}$.
 
-\paragraph{(a) Evolution in the Bell basis.}
-Since
-\[
-(X\otimes Y)^2=X^2\otimes Y^2=\mathbb{I}_4,
-\]
-we can rewrite the evolution operator as
-\[
-U_{\mathrm{noiseless}}(t)
-=
-\mathbb{I}_4\cos t-i(X\otimes Y)\sin t.
-\]
-First, we apply the Hamiltonian to the computational
-basis states in $\ket{\Phi^+}$:
-\[
-(X\otimes Y)\ket{00}=i\ket{11},
-\qquad
-(X\otimes Y)\ket{11}=-i\ket{00}.
-\]
-Therefore,
-\[
-\begin{aligned}
-(X\otimes Y)\ket{\Phi^+}
-&=
-\frac{i\ket{11}-i\ket{00}}{\sqrt{2}}\\
-&=
--i\frac{\ket{00}-\ket{11}}{\sqrt{2}}\\
-&=-i\ket{\Phi^-}.
-\end{aligned}
-\]
-
-The state after time $t$ is then
-\[
-\begin{aligned}
-\ket{\psi(t)}
-&=U_{\mathrm{noiseless}}(t)\ket{\Phi^+}\\
-&=\cos t\ket{\Phi^+}
--i(-i)\sin t\ket{\Phi^-}\\
-&=\cos t\ket{\Phi^+}-\sin t\ket{\Phi^-}.
-\end{aligned}
-\]
-Since the Bell basis is orthonormal, the measurement
-probabilities are
-\[
-\boxed{
-\begin{aligned}
-P_{\Phi^+}(t)&=\cos^2 t,\\
-P_{\Phi^-}(t)&=\sin^2 t,\\
-P_{\Psi^+}(t)&=0,\\
-P_{\Psi^-}(t)&=0.
-\end{aligned}
-}
-\]
-The probabilities sum to
-\[
-\cos^2 t+\sin^2 t=1.
-\]
-The state evolves between the two $\Phi$ Bell states,
-while the two $\Psi$ Bell states remain unpopulated.
-
-% Insert the probability plot and code here later.
-
-\paragraph{(b) Identifying the symmetry operator.}
-We need to find what the populated states have in
-common. Both $\ket{\Phi^+}$ and $\ket{\Phi^-}$ contain
-only $\ket{00}$ and $\ket{11}$, so the operator
-$Z\otimes Z$ works.
-
-Using $Z\ket{0}=\ket{0}$ and $Z\ket{1}=-\ket{1}$,
-\[
-\begin{aligned}
-(Z\otimes Z)\ket{\Phi^+}
-&=
-\frac{\ket{00}+\ket{11}}{\sqrt{2}}
-=+\ket{\Phi^+},\\
-(Z\otimes Z)\ket{\Phi^-}
-&=
-\frac{\ket{00}-\ket{11}}{\sqrt{2}}
-=+\ket{\Phi^-}.
-\end{aligned}
-\]
-For $\ket{11}$, the two minus signs cancel.
-Thus, both populated states have eigenvalue $+1$.
-
-For the other two Bell states,
-\[
-\begin{aligned}
-(Z\otimes Z)\ket{\Psi^+}
-&=
-\frac{-\ket{01}-\ket{10}}{\sqrt{2}}
-=-\ket{\Psi^+},\\
-(Z\otimes Z)\ket{\Psi^-}
-&=
-\frac{-\ket{01}+\ket{10}}{\sqrt{2}}
-=-\ket{\Psi^-}.
-\end{aligned}
-\]
-These states have eigenvalue $-1$. Therefore,
-$Z\otimes Z$ distinguishes the populated states
-from those that remain unpopulated:
-\[
-\boxed{
-\langle Z\otimes Z\rangle_{\Phi^\pm}=+1,
-\qquad
-\langle Z\otimes Z\rangle_{\Psi^\pm}=-1.
-}
-\]
-Here, parity refers to whether the two computational
-basis bits are equal or different.
-
-\paragraph{(c) Showing that parity is conserved.}
-With $\hat{H}=X\otimes Y$, the commutator is
-\[
-\begin{aligned}
-[Z\otimes Z,\hat{H}]
-&=(Z\otimes Z)(X\otimes Y)
- -(X\otimes Y)(Z\otimes Z)\\
-&=ZX\otimes ZY-XZ\otimes YZ.
-\end{aligned}
-\]
-Since $ZX=-XZ$ and $ZY=-YZ$,
-\[
-\begin{aligned}
-[Z\otimes Z,\hat{H}]
-&=(-XZ)\otimes(-YZ)-XZ\otimes YZ\\
-&=(-1)(-1)(XZ\otimes YZ)-XZ\otimes YZ\\
-&=0.
-\end{aligned}
-\]
-Therefore,
-\[
-\boxed{[Z\otimes Z,\hat{H}]=0.}
-\]
-
-For a time-independent observable, with $\hbar=1$,
-\[
-\frac{d}{dt}\langle A\rangle
-=
-i\langle[\hat{H},A]\rangle.
-\]
-Applying this to $Z\otimes Z$ gives
-\[
-\frac{d}{dt}\langle Z\otimes Z\rangle
-=
--i\langle[Z\otimes Z,\hat{H}]\rangle
-=0.
-\]
-The initial state has parity $+1$, so
-\[
-\boxed{\langle Z\otimes Z\rangle_t=+1
-\quad\text{for all }t.}
-\]
-The state can change between $\ket{\Phi^+}$ and
-$\ket{\Phi^-}$, but its parity stays the same.
-This is the conserved symmetry under the time evolution.
+\paragraph{(a)} $(X\otimes Y)^2=\mathbb{I}$, so
+$U=\mathbb{I}\cos t-i(X\otimes Y)\sin t$. Since
+$(X\otimes Y)\ket{00}=i\ket{11}$ and $(X\otimes Y)\ket{11}=-i\ket{00}$,
+we get $(X\otimes Y)\ket{\Phi^+}=-i\ket{\Phi^-}$ and
+$$\ket{\psi(t)}=\cos t\ket{\Phi^+}-\sin t\ket{\Phi^-},$$
+$$P_{\Phi^+}=\cos^2t,\quad P_{\Phi^-}=\sin^2t,\quad P_{\Psi^\pm}=0,$$
+which sum to 1. The state oscillates between the two $\Phi$ states.
 
 
+\begin{center}
+\includegraphics[width=0.8\textwidth]{symetry_identification.png}
+Evolution of probabilities up to time t=2. 
+\end{center}
+
+Code:
+\begin{verbatim}
+import numpy as np
+import matplotlib.pyplot as plt
+
+t = np.linspace(0, 2, 500)
+
+plt.plot(t, np.cos(t)**2, color="blue", label=r"$\Phi^+$")
+plt.plot(t, np.sin(t)**2, color="red", label=r"$\Phi^-$")
+plt.plot(t, np.zeros_like(t), label=r"$\Psi^+$")
+plt.plot(t, np.zeros_like(t), "--", label=r"$\Psi^-$")
+
+plt.xlabel("Time t")
+plt.ylabel("Probability")
+plt.ylim(-0.05, 1.05)
+plt.legend()
+plt.grid(alpha=0.3)
+plt.show()
+\end{verbatim}
+
+
+\paragraph{(b)} Both $\Phi$ states only contain $\ket{00}$ and
+$\ket{11}$, so try $Z\otimes Z$: it gives $+1$ on $\ket{00}$ and
+$\ket{11}$ and $-1$ on $\ket{01}$ and $\ket{10}$. So
+$$Z\otimes Z\ket{\Phi^\pm}=+\ket{\Phi^\pm},\qquad Z\otimes Z\ket{\Psi^\pm}=-\ket{\Psi^\pm}.$$
+It separates populated from unpopulated states. Here parity means
+whether the two bits match.
+
+\paragraph{(c)} Using $ZX=-XZ$ and $ZY=-YZ$,
+$$[Z\otimes Z,X\otimes Y]=ZX\otimes ZY-XZ\otimes YZ=(-1)^2XZ\otimes YZ-XZ\otimes YZ=0.$$
+Then $\frac{d}{dt}\langle Z\otimes Z\rangle=i\langle[\hat H,Z\otimes Z]\rangle=0$,
+so $\langle Z\otimes Z\rangle=+1$ for all $t$. The state moves between
+$\ket{\Phi^+}$ and $\ket{\Phi^-}$, but parity is conserved.
 
 \setcounter{subsubsection}{2}
 \subsubsection{Coherent Errors: Zeno and Basis Randomization}
 
-Now there is presence of single-qubit errors such that the time evolution becomes:
-\[
-U_{\mathrm{noisy}}(t)
-=
-e^{-iH_{\mathrm{noisy}}t},
-\qquad
-H_{\mathrm{noisy}}
-=
-X\otimes Y
-+
-I\otimes\frac{X+Y}{\sqrt{2}}
-+
-\frac{X+Y}{\sqrt{2}}\otimes I.
-\]
+Now single-qubit errors are added:
+$$H_{\mathrm{noisy}}=X\otimes Y+I\otimes\frac{X+Y}{\sqrt2}+\frac{X+Y}{\sqrt2}\otimes I.$$
 
-\paragraph{(a) Plotting Evolution of Probabilities}
+\paragraph{(a)} In the Bell basis $\{\Phi^+,\Phi^-,\Psi^+,\Psi^-\}$,
+$$H_{\mathrm{noisy}}=\begin{pmatrix}
+0 & i & \sqrt2 & 0\\ -i & 0 & -i\sqrt2 & 0\\ \sqrt2 & i\sqrt2 & 0 & -i\\ 0 & 0 & i & 0
+\end{pmatrix}.$$
+Starting from $\psi(0)=(1,0,0,0)^T$, we compute
+$\psi(t)=e^{-iH_{\mathrm{noisy}}t}\psi(0)$ with \texttt{scipy.linalg.expm}
+and take $P_j=|\psi_j(t)|^2$. We compare to the ideal $\cos^2t$,
+$\sin^2t$, 0, 0, treating $\pm1\%$ as an absolute difference of 0.01:
+$$\epsilon(t)=\max_j|P_j^{\mathrm{noisy}}-P_j^{\mathrm{ideal}}|\le0.01.$$
+On a grid with $\Delta t=0.0001$, the first crossing is between 0.0710
+and 0.0711, so the probabilities stay within tolerance until
+$$t_{\mathrm{limit}}\approx0.0710.$$
 
-We use the ordered Bell basis
-\[
-\left\{
-|\Phi^+\rangle,\,
-|\Phi^-\rangle,\,
-|\Psi^+\rangle,\,
-|\Psi^-\rangle
-\right\}.
-\]
-In this basis, the noisy Hamiltonian is
-\[
-H_{\mathrm{noisy}}
-=
-\begin{pmatrix}
-0 & i & \sqrt{2} & 0 \\
--i & 0 & -i\sqrt{2} & 0 \\
-\sqrt{2} & i\sqrt{2} & 0 & -i \\
-0 & 0 & i & 0
-\end{pmatrix}.
-\]
+The single-qubit error terms don't commute with $Z\otimes Z$, so they leak population into the $\Psi$ states and break the parity symmetry. That's why the noisy run drifts from the ideal one so quickly.
 
-Starting in $|\Phi^+\rangle$, the initial state vector is
-\[
-\psi(0)=
-\begin{pmatrix}
-1\\0\\0\\0
-\end{pmatrix}.
-\]
-For each sampled time $t$, we numerically calculate the full
-matrix exponential using Python's
-\texttt{scipy.linalg.expm}, then evolve the state:
-\[
-\psi(t)=e^{-iH_{\mathrm{noisy}}t}\psi(0).
-\]
-The entries of $\psi(t)$ are the Bell-state amplitudes, so
-their squared magnitudes give the measurement probabilities:
-\[
-P_j^{\mathrm{noisy}}(t)=|\psi_j(t)|^2.
-\]
+\begin{center}
+\includegraphics[width=0.8\textwidth]{3a_plots.png}
 
-For comparison, the noiseless evolution found prior gives
-\[
-P_{\Phi^+}^{\mathrm{ideal}}(t)=\cos^2 t,
-\qquad
-P_{\Phi^-}^{\mathrm{ideal}}(t)=\sin^2 t,
-\qquad
-P_{\Psi^\pm}^{\mathrm{ideal}}(t)=0.
-\]
-
-Interpreting the $\pm1\%$ tolerance as an absolute probability
-difference of $0.01$, we calculate
-\[
-\epsilon(t)
-=
-\max_j
-\left|
-P_j^{\mathrm{noisy}}(t)-P_j^{\mathrm{ideal}}(t)
-\right|.
-\]
-All four probabilities remain within tolerance while
-$\epsilon(t)\leq0.01$.
-
-Using a time grid with spacing $\Delta t=0.0001$, the first
-crossing of this tolerance occurs between $t=0.0710$ and
-$t=0.0711$. Thus, the probabilities remain within tolerance
-from $t=0$ until approximately
-\[
-\boxed{t_{\mathrm{limit}}\approx0.0710.}
-\]
+Bell-state probabilities, noisy (solid) vs.\ ideal (dashed).
+\end{center}
 
 
+Below is the code used for our numerical calculation and the plots:
+
+\begin{verbatim}
+import numpy as np
+import matplotlib.pyplot as plt
+from scipy.linalg import expm
+
+# Bell-basis order: Phi+, Phi-, Psi+, Psi-
+r = np.sqrt(2)
+
+H = np.array([
+    [0,   1j,    r,      0],
+    [-1j, 0,    -1j*r,   0],
+    [r,   1j*r,  0,     -1j],
+    [0,   0,     1j,     0]
+], dtype=complex)
+
+# Start in Phi+
+psi0 = np.array([1, 0, 0, 0], dtype=complex)
+
+times = np.linspace(0, 1.5, 15001)
+
+noisy = []
+ideal = []
+
+for t in times:
+    # Evolve the state with the noisy Hamiltonian
+    psi = expm(-1j * H * t) @ psi0
+
+    # Square each amplitude to get its probability
+    noisy.append(np.abs(psi)**2)
+
+    # Probabilities without noise
+    ideal.append([np.cos(t)**2, np.sin(t)**2, 0, 0])
+
+noisy = np.array(noisy)
+ideal = np.array(ideal)
+
+# Find the first time any probability differs by more than 0.01
+for i in range(len(times)):
+    differences = np.abs(noisy[i] - ideal[i])
+
+    if np.max(differences) > 0.01:
+        print("First sampled time outside tolerance:", times[i])
+        print("Last sampled time inside tolerance:", times[i-1])
+        break
+
+# Plot probabilities
+labels = ["Phi+", "Phi-", "Psi+", "Psi-"]
+
+fig, axes = plt.subplots(2, 2, figsize=(9, 6))
+
+for j, ax in enumerate(axes.flat):
+    ax.plot(times, noisy[:, j], label="Noisy")
+    ax.plot(times, ideal[:, j], "--", label="Ideal")
+    ax.set_title(labels[j])
+    ax.set_xlabel("Time")
+    ax.set_ylabel("Probability")
+    ax.legend()
+    ax.grid(alpha=0.3)
+
+plt.tight_layout()
+plt.show()
+\end{verbatim}
+
+
+\paragraph{(b)} The ideal evolution stays in the positive-parity
+subspace $\{\Phi^+,\Phi^-\}$ (part 2(c)), so any population in
+$\Psi^\pm$ is error. We measure parity often and throw away the runs
+that fail. This is the Zeno effect again, but freezing a subspace
+instead of a state.
+
+\paragraph{Measurement.} We measure $Z\otimes Z$, with projector
+$$P_+=\frac{\mathbb{I}+Z\otimes Z}{2}=\ket{\Phi^+}\bra{\Phi^+}+\ket{\Phi^-}\bra{\Phi^-}.$$
+Measuring each qubit in $Z$ would collapse $\alpha\ket{00}+\beta\ket{11}$,
+so we use an ancilla instead: prepare it in $\ket0$, apply CNOTs from
+qubit 1 and qubit 2 onto it, so $\ket{ab}\ket0\to\ket{ab}\ket{a\oplus b}$,
+then measure the ancilla. Outcome 0 means even parity (keep), 1 means
+odd parity (discard). Both $\ket{00}$ and $\ket{11}$ give 0, so the
+ancilla can't tell them apart and the superposition survives; the data
+is left in $P_+\ket\psi/\|P_+\ket\psi\|$. This is the same stabilizer
+measurement used in the surface code, done on superconducting or
+trapped-ion qubits with mid-circuit readout and reset.
+
+\paragraph{Why it helps.} In the Bell-basis matrix from (a), the
+$\Phi$ block is $\begin{pmatrix}0&i\\-i&0\end{pmatrix}$, which is just
+the noiseless $X\otimes Y$. All the noise is in the off-diagonal blocks,
+which move population from $\Phi^\pm$ to $\Psi^+$ with matrix elements
+$\sqrt2$ and $i\sqrt2$. Over a short interval $\Delta t$, on the ideal
+state $\cos t\ket{\Phi^+}-\sin t\ket{\Phi^-}$, the leaked population is
+$$p_{\mathrm{leak}}\approx\Delta t^2|\sqrt2\cos t-i\sqrt2\sin t|^2=2\Delta t^2.$$
+Each measurement removes it. With $N$ measurements, $\Delta t=T/N$,
+$$P_{\mathrm{kept}}\approx(1-2\Delta t^2)^N\approx1-\frac{2T^2}{N},$$
+so the lost statistics go as $1/N$ and the leftover error as
+$\Delta t^2\sim1/N^2$. Measuring more often helps both.
+
+\paragraph{Simulation.} Same as (a), but every $\Delta t=1.5/N$ we
+compute $p_+=\bra\psi P_+\ket\psi$, multiply it into the fraction
+kept, and set $\ket\psi\to P_+\ket\psi/\sqrt{p_+}$. We check the
+$\pm0.01$ tolerance at every time step, including just before each
+measurement where the leak is largest. The smallest $N$ that works is
+$$N=30,\qquad\Delta t=0.05,\qquad\text{max error }0.0096,\qquad\text{fraction kept }0.87,$$
+so we lose 13\% of the statistics, under the 20\% limit. Without
+post-selection the same simulation fails at $t\approx0.071$.
+
+Check: the estimate $2T^2/N=0.15$ at $N=30$ is close to the simulated
+0.13. If we only check right after each measurement, $N=22$ is enough.
+
+\begin{center}
+\includegraphics[width=0.8\textwidth]{3b_plots.png}
+
+Bell-state probabilities with 30 parity post-selections (solid) vs.\ ideal (dashed).
+\end{center}
+
+We never correct the error, we only detect it and discard the run.
+That works because the noise has to pass through odd parity, which we
+can see, before it does lasting damage.
+
+Code:
+\begin{verbatim}
+import numpy as np
+import matplotlib.pyplot as plt
+from scipy.linalg import expm
+
+# Bell-basis order: Phi+, Phi-, Psi+, Psi-
+r = np.sqrt(2)
+
+H = np.array([
+    [0,   1j,    r,      0],
+    [-1j, 0,    -1j*r,   0],
+    [r,   1j*r,  0,     -1j],
+    [0,   0,     1j,     0]
+], dtype=complex)
+
+# Projector onto positive parity (keep Phi+ and Phi-)
+P = np.diag([1, 1, 0, 0])
+
+T = 1.5
+steps = 100  # time steps between measurements
+
+def simulate(N):
+    dt = T / N
+    U = expm(-1j * H * dt / steps)
+    psi = np.array([1, 0, 0, 0], dtype=complex)
+    kept = 1
+    worst = 0
+    times = []
+    probs = []
+
+    for k in range(N):
+        for s in range(steps):
+            psi = U @ psi
+            t = (k * steps + s + 1) * dt / steps
+            p = np.abs(psi)**2
+            ideal = [np.cos(t)**2, np.sin(t)**2, 0, 0]
+            worst = max(worst, np.max(np.abs(p - ideal)))
+            times.append(t)
+            probs.append(p)
+
+        # Measure parity, keep the +1 runs and renormalize
+        p_plus = np.sum(np.abs(P @ psi)**2)
+        kept = kept * p_plus
+        psi = P @ psi / np.sqrt(p_plus)
+
+    return worst, kept, np.array(times), np.array(probs)
+
+# Find the fewest measurements that meet both goals
+for N in range(1, 61):
+    worst, kept, times, probs = simulate(N)
+    if worst <= 0.01 and kept >= 0.8:
+        print("N =", N, " max error =", worst, " fraction kept =", kept)
+        break
+
+# Plot probabilities
+labels = ["Phi+", "Phi-", "Psi+", "Psi-"]
+
+fig, axes = plt.subplots(2, 2, figsize=(9, 6))
+
+for j, ax in enumerate(axes.flat):
+    ideal = [np.cos(times)**2, np.sin(times)**2, 0*times, 0*times][j]
+    ax.plot(times, probs[:, j], label="Post-selected")
+    ax.plot(times, ideal, "--", label="Ideal")
+    ax.set_title(labels[j])
+    ax.set_xlabel("Time")
+    ax.set_ylabel("Probability")
+    ax.legend()
+    ax.grid(alpha=0.3)
+
+plt.tight_layout()
+plt.savefig("3b_plots.png", dpi=200)
+\end{verbatim}
+
+\paragraph{(c)} Twirling doesn't throw anything away. Instead it
+randomly changes the Pauli frame between layers of the evolution, so
+the coherent error points a different way each layer and partly
+cancels on average.
+
+\paragraph{Invariant Paulis.} $P^\dagger e^{-i(X\otimes Y)t}P=e^{-i(X\otimes Y)t}$
+holds iff $P$ commutes with $X\otimes Y$. For $P=A\otimes B$, Paulis
+either commute or anticommute, so $P$ commutes when both factors
+commute or both anticommute. $A$ commutes with $X$ for $A\in\{I,X\}$
+and anticommutes for $A\in\{Y,Z\}$; $B$ commutes with $Y$ for
+$B\in\{I,Y\}$ and anticommutes for $B\in\{X,Z\}$. That gives
+$\{I,X\}\otimes\{I,Y\}$ and $\{Y,Z\}\otimes\{X,Z\}$:
+$$II,\ IY,\ XI,\ XY,\ YX,\ YZ,\ ZX,\ ZZ,$$
+8 of the 16, which the code below confirms numerically.
+
+\paragraph{Why it helps.} Write $H_{\mathrm{noisy}}=X\otimes Y+V$ with
+$V=I\otimes\frac{X+Y}{\sqrt2}+\frac{X+Y}{\sqrt2}\otimes I$. Conjugating
+by an invariant $P$ leaves $X\otimes Y$ alone but flips the sign of
+every Pauli in $V$ that anticommutes with $P$. $Z\otimes Z$
+anticommutes with all four of $X\otimes I$, $Y\otimes I$, $I\otimes X$,
+$I\otimes Y$, so
+$$(Z\otimes Z)H_{\mathrm{noisy}}(Z\otimes Z)=X\otimes Y-V.$$
+If each layer uses $\mathbb{I}$ or $Z\otimes Z$ with probability $1/2$,
+the average evolution is $\frac12(e^{-i(H_0+V)\Delta t}\rho\,e^{i(H_0+V)\Delta t}
++e^{-i(H_0-V)\Delta t}\rho\,e^{i(H_0-V)\Delta t})$, and the first-order
+terms in $V$ cancel. What's left is second order, about
+$\Delta t^2V^2$ per layer, and it no longer adds up coherently. So the
+total error goes as $N\Delta t^2=T^2/N$ instead of growing like the
+coherent error in (a). This connects to (b): $Z\otimes Z$ is the parity
+symmetry, and the noise is exactly the part of $H$ that breaks it.
+
+\paragraph{Simulation.} The random choice is handled with density
+matrices: each layer of length $\Delta t=1.5/N$ maps
+$$\rho\to\frac{1}{|G|}\sum_{P\in G}(P^\dagger U P)\rho(P^\dagger UP)^\dagger,\qquad U=e^{-iH_{\mathrm{noisy}}\Delta t},$$
+which is the average over all random sequences. We check the Bell
+probabilities against $\cos^2t$, $\sin^2t$, 0, 0 at 20 points inside
+each layer, with tolerance 0.1. The fewest layers are
+$$G=\{II,ZZ\}:\ N=40\ (\text{max error }0.0995),\qquad
+G=\text{all 8}:\ N=41\ (\text{max error }0.0995).$$
+Without twirling the error is far above 10\% (the $\Psi$ states reach
+about 0.38).
+
+\paragraph{Are all 8 needed?} No. $\{II,ZZ\}$ alone does as well as
+all 8, because $Z\otimes Z$ already flips every noise term. Any pair
+whose product is $Z\otimes Z$ up to a phase also works, e.g.\
+$\{XY,YX\}$, $\{IY,ZX\}$, $\{XI,YZ\}$ (all reach 0.1 by $N=41$). A set
+that never flips some noise term doesn't help: $\{II,IY,XI,XY\}$ all
+commute with $X\otimes I$ and $I\otimes Y$, so those errors stay
+coherent and the max error stays near 0.93.
+
+Check: the error should go as $1/N$. For $\{II,ZZ\}$ it is 0.179 at
+$N=20$, 0.0995 at $N=40$ and 0.0527 at $N=80$, roughly halving each
+time $N$ doubles.
+
+\begin{center}
+\includegraphics[width=0.8\textwidth]{3c_plots.png}
+
+Bell-state probabilities with 40 layers of $\{II,ZZ\}$ twirling, without twirling, and ideal (dashed).
+\end{center}
+
+Twirling turns the coherent error into incoherent noise, and averaging
+over the two frames cancels it to first order. Unlike (b) we keep every
+run, but the leftover error is much larger for a similar number of
+steps (0.0995 here vs.\ 0.0055 for 40 post-selections in (b)).
+
+Code:
+\begin{verbatim}
+import numpy as np
+import matplotlib.pyplot as plt
+from scipy.linalg import expm
+
+I = np.eye(2)
+X = np.array([[0, 1], [1, 0]], dtype=complex)
+Y = np.array([[0, -1j], [1j, 0]])
+Z = np.array([[1, 0], [0, -1]], dtype=complex)
+paulis = {"I": I, "X": X, "Y": Y, "Z": Z}
+
+# Noiseless and noisy Hamiltonians in the computational basis
+H0 = np.kron(X, Y)
+n = (X + Y) / np.sqrt(2)
+H = H0 + np.kron(I, n) + np.kron(n, I)
+
+# Bell states as columns: Phi+, Phi-, Psi+, Psi-
+s = 1 / np.sqrt(2)
+B = np.array([[s, 0, 0, s], [s, 0, 0, -s], [0, s, s, 0], [0, s, -s, 0]]).T
+
+# Find the Paulis that leave the noiseless evolution unchanged
+U0 = expm(-1j * H0 * 0.7)
+invariant = []
+for a in "IXYZ":
+    for b in "IXYZ":
+        P = np.kron(paulis[a], paulis[b])
+        if np.allclose(P.conj().T @ U0 @ P, U0):
+            invariant.append(a + b)
+print("Invariant Paulis:", invariant)
+
+T = 1.5
+steps = 20  # time steps inside each layer
+
+def simulate(group, N):
+    # Each layer: pick P from the group at random, evolve with P^dag U P.
+    # Averaging over the choices gives the density matrix.
+    Ps = [np.kron(paulis[g[0]], paulis[g[1]]) for g in group]
+    dt = T / N
+    rho = np.outer(B[:, 0], B[:, 0].conj())
+    worst = 0
+    times = []
+    probs = []
+
+    for k in range(N):
+        start = rho
+        for m in range(1, steps + 1):
+            t = k * dt + m * dt / steps
+            rho = 0
+            for P in Ps:
+                U = P.conj().T @ expm(-1j * H * m * dt / steps) @ P
+                rho = rho + U @ start @ U.conj().T / len(Ps)
+            p = np.real(np.diag(B.conj().T @ rho @ B))
+            ideal = [np.cos(t)**2, np.sin(t)**2, 0, 0]
+            worst = max(worst, np.max(np.abs(p - ideal)))
+            times.append(t)
+            probs.append(p)
+
+    return worst, np.array(times), np.array(probs)
+
+# Fewest layers that keep every probability within 0.1
+for group in [invariant, ["II", "ZZ"]]:
+    for N in range(1, 100):
+        worst, times, probs = simulate(group, N)
+        if worst <= 0.1:
+            print(group, " layers =", N, " max error =", worst)
+            break
+
+# No twirling, for comparison
+worst, times_free, probs_free = simulate(["II"], 40)
+
+# Plot probabilities
+worst, times, probs = simulate(["II", "ZZ"], 40)
+labels = ["Phi+", "Phi-", "Psi+", "Psi-"]
+
+fig, axes = plt.subplots(2, 2, figsize=(9, 6))
+
+for j, ax in enumerate(axes.flat):
+    ideal = [np.cos(times)**2, np.sin(times)**2, 0*times, 0*times][j]
+    ax.plot(times, probs[:, j], label="Twirled")
+    ax.plot(times_free, probs_free[:, j], alpha=0.4, label="No twirling")
+    ax.plot(times, ideal, "--", label="Ideal")
+    ax.set_title(labels[j])
+    ax.set_xlabel("Time")
+    ax.set_ylabel("Probability")
+    ax.legend()
+    ax.grid(alpha=0.3)
+
+plt.tight_layout()
+plt.savefig("3c_plots.png", dpi=200)
+\end{verbatim}
+
+\newpage
 \part{Glossary}
-
-% Unnumbered sections keep glossary entries separate
-% from the exercise numbering.
 
 \section*{Glossary Entries}
 \addcontentsline{toc}{section}{Glossary Entries}
 
-% Add definitions with mathematical and physical explanations.
+% Add definitions here.
+
+\subsection*{Pure vs.\ Mixed Quantum States}
+\addcontentsline{toc}{subsection}{Pure vs.\ Mixed Quantum States}
+
+\noindent\textit{Sources: KLM 3.5 (mixed states, partial trace, general
+quantum operations); N\&C 2.4 (the density operator), 2.5 (Schmidt
+decomposition and purification) and Chapter 8 (quantum noise).}
+
+\paragraph{Pure states.} A pure state is a single ket $\ket\psi$. It is
+the most we can know about a system: there is always a measurement
+whose outcome is certain, namely one in a basis that contains
+$\ket\psi$. Written as an operator it is a projector,
+$$\rho=\ket\psi\bra\psi,\qquad\rho^2=\rho.$$
+This form drops the global phase for free, since
+$e^{i\gamma}\ket\psi\bra\psi e^{-i\gamma}=\ket\psi\bra\psi$. That is
+the redundancy we removed by hand when counting parameters in I.A.1.
+
+\paragraph{Mixed states.} A mixed state is what we use when we don't
+know which pure state we have. If the system is in $\ket{\psi_i}$ with
+probability $p_i$, the density operator is (KLM 3.5.1, N\&C 2.4.1)
+$$\rho=\sum_ip_i\ket{\psi_i}\bra{\psi_i}.$$
+Every density operator has $\mathrm{Tr}\,\rho=1$ and is positive,
+$\bra\varphi\rho\ket\varphi\ge0$ (N\&C 2.4.2, Theorem 2.5). The rules
+from KLM 2 and N\&C 2.2 carry over by linearity:
+$$p(m)=\mathrm{Tr}(P_m\rho),\qquad\langle M\rangle=\mathrm{Tr}(M\rho),\qquad
+\rho\to U\rho U^\dagger,\qquad\rho\to\frac{P_m\rho P_m}{p(m)}.$$
+Each one is just the pure-state rule averaged over the $p_i$.
+
+\paragraph{Telling them apart.} The test is the purity (N\&C
+Exercise 2.71),
+$$\mathrm{Tr}\,\rho^2=\sum_{ij}p_ip_j|\braket{\psi_i|\psi_j}|^2\le\sum_{ij}p_ip_j=1,$$
+with equality only if every $\ket{\psi_i}$ is the same state, i.e.\
+$\rho$ is pure. For one qubit, $\rho=\frac12(\mathbb{I}+\vec r\cdot\vec\sigma)$
+and $\mathrm{Tr}\,\rho^2=\frac12(1+|\vec r|^2)$ (N\&C Exercise 2.72).
+So pure states sit on the surface of the Bloch ball ($|\vec r|=1$) and
+mixed states are inside it. The center, $\rho=\mathbb{I}/2$, is
+maximally mixed with $\mathrm{Tr}\,\rho^2=1/2$ (or $1/2^n$ for $n$
+qubits). This is the quantity we measured with two copies in IV.A.
+
+\paragraph{A superposition is not a mixture.} The clearest example is
+$$\ket+\bra+=\frac12\begin{pmatrix}1&1\\1&1\end{pmatrix}
+\qquad\text{vs.}\qquad
+\tfrac12\ket0\bra0+\tfrac12\ket1\bra1=\frac12\begin{pmatrix}1&0\\0&1\end{pmatrix}.$$
+Measured in $Z$, both give 50/50, so the diagonals agree. Measured in
+$X$, $\ket+$ gives $+1$ every time, while the mixture is still 50/50.
+The whole difference is in the off-diagonal entries, the
+\textbf{coherences}. Physically this is the interferometer from KLM 1.6.
+After the first beam splitter the photon is in a superposition of both
+paths, and the second beam splitter makes them interfere, so every
+photon reaches $D_2$. If we check which path it took in between, the
+coherences are gone, the state is a 50/50 mixture, and the detectors go
+back to a coin flip. A mixture is classical uncertainty about quantum
+states, and it can't interfere.
+
+\paragraph{The ensemble isn't physical, $\rho$ is.} Different
+ensembles can give the same $\rho$:
+$$\tfrac12\ket0\bra0+\tfrac12\ket1\bra1
+=\tfrac12\ket+\bra++\tfrac12\ket-\bra-=\frac{\mathbb{I}}{2}.$$
+Every prediction is $\mathrm{Tr}(M\rho)$, so no experiment can tell
+these two preparations apart. N\&C 2.4.2 (Theorem 2.6) gives the
+general rule: two ensembles give the same $\rho$ iff the vectors
+$\sqrt{p_i}\ket{\psi_i}$ are related by a unitary mixing. So $\rho$ is
+the state, and a particular ensemble is just one story about how it was
+made. This non-uniqueness is what makes mixed-state entanglement
+subtle (V.D).
+
+\paragraph{Mixed states and noise.} Real qubits are never isolated.
+The system $S$ interacts with an environment $E$, such as stray fields,
+phonons, the readout line, and the two evolve together unitarily. We
+can't keep track of $E$, since it has far too many degrees of freedom, and
+from I.A.1 a general state costs $\sim2^n$ parameters. So we evolve
+jointly and then trace $E$ out (KLM 3.5.2--3.5.3, N\&C 8.2.3):
+$$\mathcal E(\rho)=\mathrm{Tr}_E\big[U(\rho\otimes\ket{e_0}\bra{e_0})U^\dagger\big]
+=\sum_kE_k\rho E_k^\dagger,\qquad E_k=\bra{e_k}U\ket{e_0},\qquad
+\sum_kE_k^\dagger E_k=\mathbb{I}.$$
+This operator-sum form only needs the system's density matrix, and the
+condition on the $E_k$ keeps $\mathrm{Tr}\,\mathcal E(\rho)=1$. A pure
+input can come out mixed, which is the point: the information didn't
+disappear, it went into correlations with $E$ that we chose not to
+follow.
+
+\paragraph{Example: dephasing.} With $E_0=\sqrt{1-p}\,\mathbb{I}$ and
+$E_1=\sqrt p\,Z$ (phase flip channel, N\&C 8.3.3),
+$$\begin{pmatrix}\rho_{00}&\rho_{01}\\\rho_{10}&\rho_{11}\end{pmatrix}
+\ \to\ (1-p)\rho+pZ\rho Z=
+\begin{pmatrix}\rho_{00}&(1-2p)\rho_{01}\\(1-2p)\rho_{10}&\rho_{11}\end{pmatrix}.$$
+The populations stay and the coherences shrink. Starting from $\ket+$,
+the Bloch vector shrinks along $x$ to length $1-2p$, and
+$$\mathrm{Tr}\,\rho^2=\tfrac12\big(1+(1-2p)^2\big).$$
+Checks: $p=0$ gives 1 (nothing happened). $p=1/2$ gives $1/2$, the
+maximally mixed state, which is the which-path measurement above.
+$p=1$ is just a $Z$ gate, a unitary, so the purity is back to 1
+($\ket+\to\ket-$). Applied over and over, the coherence decays like
+$(1-2p)^k\approx e^{-t/T_2}$, the $T_2$ dephasing time quoted for real
+superconducting and trapped-ion qubits. Other channels deform the Bloch
+ball differently: depolarizing shrinks it toward the center (N\&C 8.3.4),
+and amplitude damping pulls it toward $\ket0$, which is $T_1$ energy
+loss (N\&C 8.3.5). In continuous time the same idea becomes the Lindblad
+master equation (N\&C 8.4.1).
+
+\paragraph{Mixed states in our simulations.} We already used this in
+IV.C.3(c). The random Pauli frame was a classical coin flip each layer,
+so instead of running many random sequences we averaged them into one
+density matrix,
+$$\rho\to\frac{1}{|G|}\sum_{P\in G}(P^\dagger UP)\rho(P^\dagger UP)^\dagger,$$
+which is a channel with Kraus operators $P^\dagger UP/\sqrt{|G|}$. The
+price is memory: $\rho$ has $4^n$ entries instead of $2^n$. The
+alternative is to simulate pure states with random jumps and average
+at the end (quantum trajectories). Both give the same $\rho$ by
+linearity, which is the non-uniqueness of ensembles again.
+
+\paragraph{Perfect isolation: what's left?} Suppose the whole system is
+isolated and every operation is an exact unitary. Then a pure state
+stays pure, since
+$$\mathrm{Tr}\big[(U\rho U^\dagger)^2\big]=\mathrm{Tr}(U\rho^2U^\dagger)=\mathrm{Tr}\,\rho^2.$$
+The density matrix is still needed, for three reasons.
+
+\textbf{1. Parts of an entangled whole.} We almost always look at only
+part of the system. For a joint state $\rho_{AB}$, the state of $A$ is
+the reduced density operator (KLM 3.5.2, N\&C 2.4.3)
+$$\rho_A=\mathrm{Tr}_B\,\rho_{AB}=\sum_j(\mathbb{I}\otimes\bra j)\rho_{AB}(\mathbb{I}\otimes\ket j),$$
+the unique operator that gives the right answer for every local
+observable, $\mathrm{Tr}[(M\otimes\mathbb{I})\rho_{AB}]=\mathrm{Tr}(M\rho_A)$.
+For $\ket{\Phi^+}=(\ket{00}+\ket{11})/\sqrt2$,
+$$\rho_{AB}=\tfrac12\big(\ket{00}\bra{00}+\ket{00}\bra{11}+\ket{11}\bra{00}+\ket{11}\bra{11}\big)
+\ \Rightarrow\ \rho_A=\tfrac12\big(\ket0\bra0+\ket1\bra1\big)=\frac{\mathbb{I}}{2}.$$
+The cross terms drop out because $\braket{0|1}=0$ on $B$. The global
+state is pure, but the local state is maximally mixed. And no pure
+state can stand in for it: for any $\ket\chi$, measuring
+$\ket\chi\bra\chi$ on $\ket\chi$ gives 1, while $\rho_A$ gives
+$\mathrm{Tr}(\ket\chi\bra\chi\,\mathbb{I}/2)=1/2$.
+
+\textbf{What local operators see.} Local operators in an entangled
+state see a mixed state. For $\ket{\Phi^+}$, any $M\otimes\mathbb{I}$
+gives $\langle M\rangle=\mathrm{Tr}\,M/2$, so
+$\langle X\rangle=\langle Y\rangle=\langle Z\rangle=0$ and every local
+measurement is a coin flip. All the information is in the correlations,
+$\langle Z\otimes Z\rangle=\langle X\otimes X\rangle=1$, which no local
+operator can reach. This is also why teleportation (KLM 5.2) can't
+signal faster than light: until the two classical bits arrive, Bob's
+qubit is $\mathbb{I}/2$ no matter what Alice sent, as N\&C 2.4.3 shows
+with the partial trace.
+
+More generally, the Schmidt decomposition (N\&C 2.5)
+$\ket\psi=\sum_i\lambda_i\ket{i_A}\ket{i_B}$ gives
+$\rho_A=\sum_i\lambda_i^2\ket{i_A}\bra{i_A}$, so $\rho_A$ is pure iff
+only one $\lambda_i$ is nonzero, i.e.\ iff $\ket\psi$ is a product
+state. For a pure global state, local mixedness \emph{is}
+entanglement. Example: $\cos\theta\ket{00}+\sin\theta\ket{11}$ gives
+$\rho_A=\mathrm{diag}(\cos^2\theta,\sin^2\theta)$ and
+$$\mathrm{Tr}\,\rho_A^2=\cos^4\theta+\sin^4\theta=1-\tfrac12\sin^22\theta.$$
+Check: $\theta=0$ is a product state with purity 1, and $\theta=\pi/4$
+is $\ket{\Phi^+}$ with purity $1/2$. Experimentally, this is how an
+isolated many-body system ``thermalizes'': the global state stays pure,
+but entanglement spreads and the purity of each small region drops.
+Cold-atom experiments see this directly with the two-copy interference
+from IV.A.
+
+\textbf{2. Purification.} It also works backwards. Any mixed state
+$\rho_A=\sum_ip_i\ket i\bra i$ is the reduced state of the pure state
+$\sum_i\sqrt{p_i}\ket i_A\ket i_R$ on a bigger system (N\&C 2.5). So
+noise from an environment and entanglement with a partner look exactly
+the same from inside $A$. A mixed state is what entanglement looks like
+locally.
+
+\textbf{3. Ignorance and bookkeeping.} Even with perfect unitaries we
+may not know everything: a source picks its settings at random, a
+measurement result isn't recorded ($\rho\to\sum_mP_m\rho P_m$), or we
+only know the temperature, $\rho=e^{-\beta H}/\mathrm{Tr}\,e^{-\beta H}$.
+One linear object handles all of these and drops the global phase
+automatically.
+
+\paragraph{Summary.} The pure/mixed split isn't really ``quantum vs.\
+classical.'' A pure state is complete knowledge of a closed system. A
+mixed state is what we get when part of the information is in classical
+uncertainty or in correlations with something we aren't looking at.
+Perfect isolation removes the first source of mixing, but as long as we
+look at pieces of entangled states, the second one is always there.
 
 \section*{Acknowledgments}
 \addcontentsline{toc}{section}{Acknowledgments}
 
-% Identify collaborators and their specific contributions,
-% where applicable.
-
+% List collaborators and their contributions.
 
 \end{document}
