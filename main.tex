@@ -24,11 +24,7 @@
 This portfolio collects reading notes, worked exercises and glossary
 entries for ECE 523 Quantum Computing, Fall 2026. The exercises come
 from the Exercise Set by Prof.~Natalie Klco, and their labels (for
-example, IV.C.3) follow that set. Each solution states the result, the
-steps that justify it and the physical picture behind it, and ends with
-a check against a limiting case or an independent calculation. Results
-obtained numerically are followed by the Python code that produced them.
-
+example, IV.C.3) follow that set. 
 
 
 \newpage
@@ -82,8 +78,6 @@ finite alphabet, and a transition function. Given the current state and
 the symbol under the head, the transition function sets the symbol to
 write, the direction in which the head moves and the next state.
 
-% Figure: Turing machine states s0 -> s1 (loop) -> stop (add later)
-
 \paragraph{Random access and probabilistic machines.} In the log-RAM
 model, an operation on $n$-bit numbers costs time proportional to $n$.
 A probabilistic Turing machine adds a fair coin: at each step it can
@@ -112,8 +106,6 @@ connected by wires. The network is acyclic: information moves forward
 in time, and no wire feeds back into an earlier gate. The circuit $C_n$
 acts on inputs of $n$ bits.
 
-% Figure: example circuit, inputs i1-i4, gates G1-G4, outputs o1-o4 (add later)
-
 A \emph{family} of circuits is the set $\{C_n\mid n\in\mathbb{Z}^+\}$,
 one circuit for each input size. The family has polynomial size when
 $|C_n|\in O(n^k)$ for some $k$, where $|C_n|$ is the number of gates in
@@ -126,8 +118,6 @@ function $f:\{0,1\}^n\to\{0,1\}^m$, a circuit computing $f$ can be
 built from gates in that set. The NAND gate on its own is universal.
 The Toffoli gate is a reversible 3-bit gate, the controlled-controlled
 NOT: $A'=A$, $B'=B$, $C'=C\oplus AB$.
-
-% Figure: Toffoli gate (add later)
 
 Three numbers measure the cost of a circuit. Its \emph{complexity}
 (size) is the number of gates. Its \emph{depth} is the number of time
@@ -171,12 +161,8 @@ With columns labeled by the inputs $00,01,10,11$ and rows by the
 outputs,
 $$\mathrm{CNOT}=\begin{pmatrix}1&0&0&0\\0&1&0&0\\0&0&0&1\\0&0&1&0\end{pmatrix}.$$
 Each row and each column contains exactly one 1, so CNOT permutes the
-basis states and is reversible. For $c=1$, $t=0$,
-$$\begin{pmatrix}1&0&0&0\\0&1&0&0\\0&0&0&1\\0&0&1&0\end{pmatrix}
-\begin{pmatrix}0\\0\\1\\0\end{pmatrix}=\begin{pmatrix}0\\0\\0\\1\end{pmatrix},
-\qquad 10\to11.$$
+basis states and is reversible.
 
-% Figure: CNOT circuit (add later)
 
 \subsection{Reversible Computation (KLM 1.5)}
 
@@ -211,21 +197,16 @@ correlated with the kept bits cannot simply be discarded: discarding
 one half of an entangled pair changes the state of the other half
 (see the glossary entry on mixed states).
 
-% Figure: C_f, CNOT copy, C_f^{-1} circuit (add later)
 
 \subsection{Quantum Physics (KLM 1.6)}
 
-% Figure: photon source, beam splitter, detectors 1 and 2 (add later)
-
-A photon sent onto a beam splitter (BS) is reflected or transmitted with
-probability $1/2$ each, so detectors $D_1$ and $D_2$ each register half
+A photon sent onto a beam splitter is reflected or transmitted with
+probability $1/2$ each, so a detector on each output path registers half
 of the photons, like a fair coin.
 
-% Figure: modified setup, two beam splitters and mirrors M1, M2 (add later)
-
-The modified setup adds mirrors $M_1$, $M_2$ and a second beam splitter
-that recombines the two paths. A coin-flip model predicts 50/50 at the
-detectors again. In the experiment every photon reaches $D_2$. Quantum
+If two mirrors send the two paths into a second beam splitter that
+recombines them, a coin-flip model again predicts 50/50 at the two
+detectors. In the experiment every photon reaches the same detector. Quantum
 mechanics accounts for this by describing the photon after the first
 beam splitter as a \emph{superposition} of both paths, with complex
 amplitudes $\alpha_0$ and $\alpha_1$:
@@ -251,7 +232,7 @@ $$\frac{1}{\sqrt2}\begin{pmatrix}1&i\\i&1\end{pmatrix}\frac{1}{\sqrt2}\begin{pma
 =\frac{1}{2}\begin{pmatrix}1+i^2\\2i\end{pmatrix}=\begin{pmatrix}0\\i\end{pmatrix}.$$
 The two contributions to path 0 cancel and those to path 1 add: the
 paths \emph{interfere}. The photon leaves on path 1 with probability
-$|i|^2=1$, which is the deterministic click at $D_2$. Interference of
+$|i|^2=1$, which is why every photon reaches the same detector. Interference of
 amplitudes, which probabilities alone cannot produce, is the resource
 that quantum algorithms exploit.
 
@@ -329,11 +310,8 @@ $$\ket\psi=\sum_{b_n\in B}\psi_n\ket{b_n},\qquad\psi_n\in\mathbb{C}.$$
 The coefficients are inner products, $\psi_n=\braket{b_n|\psi}$: each
 one measures how much of $\ket\psi$ lies along $\ket{b_n}$.
 
-The computational basis $\ket{00},\ket{01},\ket{10},\ket{11}$ is
-represented by the column vectors
-$$(1,0,0,0)^T,\quad(0,1,0,0)^T,\quad(0,0,1,0)^T,\quad(0,0,0,1)^T.$$
-The inner product of any two different vectors is 0 and each has norm
-1, so $\braket{b_n|b_m}=\delta_{n,m}$.
+The computational basis vectors $(1,0,0,0)^T$ through $(0,0,0,1)^T$ are
+the simplest example.
 
 \paragraph{Hadamard basis.} The Hadamard basis of a qubit consists of
 $\ket{\pm}=\frac{1}{\sqrt2}(\ket0\pm\ket1)$. Orthogonality and
@@ -493,27 +471,19 @@ diagonal entry.
 The tensor product combines spaces, vectors and operators.
 $\mathcal{H}_1\otimes\mathcal{H}_2$ is the tensor product of the Hilbert
 spaces $\mathcal{H}_1$ (dimension $n$) and $\mathcal{H}_2$ (dimension
-$m$), and has dimension $nm$. If $\{\ket{b_i}\}_{i\in\{1,\dots,n\}}$ is
-an orthonormal basis for $\mathcal{H}_1$ and
-$\{\ket{c_j}\}_{j\in\{1,\dots,m\}}$ one for $\mathcal{H}_2$, then
+$m$), and has dimension $nm$. If $\{\ket{b_i}\}$, with $i$ from 1 to $n$,
+is an orthonormal basis for $\mathcal{H}_1$ and $\{\ket{c_j}\}$, with $j$
+from 1 to $m$, is one for $\mathcal{H}_2$, then
 $\{\ket{b_i}\otimes\ket{c_j}\}$ is an orthonormal basis for
 $\mathcal{H}_1\otimes\mathcal{H}_2$. For $\ket{\psi_1}\in\mathcal{H}_1$
 and $\ket{\psi_2}\in\mathcal{H}_2$, the product
 $\ket{\psi_1}\otimes\ket{\psi_2}$ is a vector in
 $\mathcal{H}_1\otimes\mathcal{H}_2$.
 
-\paragraph{Tensor product axioms.}
-\begin{enumerate}
-\item For any $c\in\mathbb{C}$, $\ket{\psi_1}\in\mathcal{H}_1$ and
-$\ket{\psi_2}\in\mathcal{H}_2$:
-$c(\ket{\psi_1}\otimes\ket{\psi_2})=(c\ket{\psi_1})\otimes\ket{\psi_2}=\ket{\psi_1}\otimes(c\ket{\psi_2})$.
-\item For any $\ket{\psi_1},\ket{\varphi_1}\in\mathcal{H}_1$ and
-$\ket{\psi_2}\in\mathcal{H}_2$:
+\paragraph{Tensor product axioms.} The product is linear in each factor:
+scalars move freely, $c(\ket{\psi_1}\otimes\ket{\psi_2})=(c\ket{\psi_1})\otimes\ket{\psi_2}=\ket{\psi_1}\otimes(c\ket{\psi_2})$,
+and sums distribute over either factor, e.g.\
 $(\ket{\psi_1}+\ket{\varphi_1})\otimes\ket{\psi_2}=\ket{\psi_1}\otimes\ket{\psi_2}+\ket{\varphi_1}\otimes\ket{\psi_2}$.
-\item For any $\ket{\psi_1}\in\mathcal{H}_1$ and
-$\ket{\psi_2},\ket{\varphi_2}\in\mathcal{H}_2$:
-$\ket{\psi_1}\otimes(\ket{\psi_2}+\ket{\varphi_2})=\ket{\psi_1}\otimes\ket{\psi_2}+\ket{\psi_1}\otimes\ket{\varphi_2}$.
-\end{enumerate}
 If $A$ and $B$ are linear operators on $\mathcal{H}_1$ and
 $\mathcal{H}_2$, then $A\otimes B$ is the linear operator on
 $\mathcal{H}_1\otimes\mathcal{H}_2$ defined by
@@ -547,19 +517,14 @@ position at each instant, so at no instant is it moving, and therefore
 it never moves. The quantum Zeno effect is a quantum counterpart, often
 summarized by the proverb ``a watched pot never boils'': frequent
 measurement keeps a system from evolving away from its initial state.
-Alan Turing noted the effect in the 1950s, and Misra and Sudarshan gave
-it its name in 1977~\cite{misra1977}.
+Misra and Sudarshan gave it its name in 1977~\cite{misra1977}.
 
-Suppose the system starts in $\ket{\psi(0)}=\ket{\psi_0}$ and a
-measurement of the observable $A$ returns $\lambda$, leaving the system
-in the eigenstate $\ket{\psi_\lambda}$, with
-$A\ket{\psi_\lambda}=\lambda\ket{\psi_\lambda}$. Left alone, the state
-evolves under the time-dependent Schr\"odinger equation, and a later
-measurement of $A$ can return a different outcome $\lambda_2$. If
-instead we measure $A$ again after a short time $\epsilon$, the state has
-had almost no time to change, and the measurement returns $\lambda$ and
-$\ket{\psi_\lambda}$ with probability close to one. Each such
-measurement resets the state.
+Suppose a measurement of the observable $A$ returns $\lambda$ and
+leaves the system in the eigenstate $\ket{\psi_\lambda}$. Left alone, the
+state evolves and a later measurement can return a different outcome. If
+we measure again after a short time $\epsilon$, the state has barely
+changed, so we get $\lambda$ again with probability close to one, and
+the measurement resets the state.
 
 \paragraph{Derivation.} With $\ket{\psi(0)}=\ket{\psi_\lambda}$, the
 probability of finding the system in $\ket{\psi_\lambda}$ at time $t$ is
@@ -608,29 +573,15 @@ Itano and coworkers observed the effect in 1990 with trapped
 $^9$Be$^+$ ions~\cite{itano1990}. A radio-frequency drive transferred the
 ions between two hyperfine levels, and short optical measurement pulses
 applied during the drive suppressed the transition more strongly as
-their number increased. The effect has also been proposed as part of
-the mechanism of avian magnetoreception~\cite{kominis2009}, a
-hypothesis that remains under study.
+their number increased.
 
-\paragraph{Application to a qubit.} Exercise IV.C.1 applies this result
-to a qubit in $\ket{S_z^+}=\ket0$ evolving under $\hat H=(X+Y)/\sqrt2$,
-with $U=e^{-i\hat Ht}$. For any real unit vector $\hat n$,
-$(\hat n\cdot\vec\sigma)^2=\mathbb{I}$, so the exponential has the closed
-form
-$$e^{-i\hat n\cdot\vec\sigma\,t}=\cos(t)\,\mathbb{I}-i\sin(t)\,(\hat n\cdot\vec\sigma).$$
-Exercise IV.C.3 extends the idea from freezing a state to freezing a
-symmetry subspace, which mitigates coherent errors by post-selecting on
-the outcome of a symmetry measurement.
+Exercises IV.C.1 and IV.C.3 apply this to a single qubit and to a
+symmetry subspace.
 
 \section{Nielsen and Chuang Notes}
 
 \noindent\textit{Source: M.~A.~Nielsen and I.~L.~Chuang, Quantum
 Computation and Quantum Information (Cambridge University Press).}
-
-\subsection{Tensor Products (N\&C 2.1.7)}
-
-N\&C describe the tensor product as ``putting vector spaces together to
-form larger vector spaces.''
 
 \subsection{Projective Measurements (N\&C 2.2.5)}
 
@@ -694,8 +645,7 @@ Outcome $E_1$ has zero probability for $\ket0$, since $\bra0E_1\ket0=0$,
 so if it occurs Bob concludes that he received $\ket+$. Outcome $E_2$
 has zero probability for $\ket+$, since $\braket{-|+}=0$, so if it
 occurs he concludes $\ket0$. Outcome $E_3$ is consistent with both
-states and tells him nothing. All three are outcomes of a single
-measurement.
+states and tells him nothing.
 
 As a check, the probability of a conclusive result is the same for
 either state, for example
@@ -739,8 +689,6 @@ phase bit $m_1$ is 1 for the states with a minus sign.
 
 \subsection{Teleportation (KLM 5.2)}
 
-% Circuit: teleportation (add later)
-
 To send $\ket{\psi}=\alpha_0\ket{0}+\alpha_1\ket{1}$ from qubit 1 to
 qubit 3, qubits 2 and 3 first share the Bell pair $\ket{\Phi^+}$.
 Rewriting qubits 1 and 2 in the Bell basis gives
@@ -772,6 +720,99 @@ destroys the state on qubit 1, so no copy of $\ket\psi$ is ever made, in
 agreement with the no-cloning theorem. KLM 5.3 uses the same idea to
 build a fail-safe CNOT, worked out in Exercise III.D.2.
 
+
+\section{KLM Chapter 7: Algorithms with Superpolynomial Speed-Up}
+
+\noindent\textit{Source: Kaye, Laflamme and Mosca, An Introduction
+to Quantum Computing (2007), Chapter 7 (introduction and Section 7.1).}
+
+\subsection{Overview}
+
+Chapter 7 covers quantum algorithms that are superpolynomially faster
+than the best known classical algorithm for the same problem. All of
+them are built on the quantum Fourier transform (QFT). Phase estimation
+(7.1) leads to eigenvalue estimation (7.2), which is then applied to
+factoring (7.3) and the discrete logarithm (7.4). Section 7.5 places
+these problems inside the hidden subgroup problem.
+
+\subsection{Phases as a Carrier of Information (KLM 7.1)}
+
+The final Hadamard layer in the Deutsch and Deutsch--Jozsa algorithms
+reads out information stored in relative phases. Since $H$ is its own
+inverse, the same gate also writes that information. For one qubit,
+$$H\ket x=\frac{1}{\sqrt2}\sum_{y\in\{0,1\}}(-1)^{xy}\ket y,\qquad
+H\Big(\frac{\ket0+(-1)^x\ket1}{\sqrt2}\Big)=\ket x,$$
+and for $n$ qubits $H^{\otimes n}\ket x=2^{-n/2}\sum_y(-1)^{x\cdot y}\ket y$
+with $H^{\otimes n}H^{\otimes n}=\mathbb{I}$ (II.A.3). The value $x$ sits in
+the phases $(-1)^{x\cdot y}$, and a second $H^{\otimes n}$ decodes it.
+
+\paragraph{Bernstein--Vazirani (Exercise 7.1.1).} Given a black box
+$\ket x\ket b\to\ket x\ket{b\oplus x\cdot a}$, preparing the target in
+$\ket-$ kicks the phase $(-1)^{x\cdot a}$ back onto the register, so
+$H^{\otimes n}$, one query and $H^{\otimes n}$ again leave the register in
+$\ket a$. One query returns all $n$ bits of $a$, where a classical
+algorithm needs $n$ queries. The two-bit case is worked out in II.C.4.
+
+\subsection{The Phase Estimation Problem (KLM 7.1)}
+
+The phases $(-1)^{x\cdot y}$ are a special case: a general phase is
+$e^{2\pi i\omega}$ with $\omega\in(0,1)$, and $-1$ corresponds only to
+$\omega=\tfrac12$. The Hadamard transform cannot read out a general
+$\omega$. The phase estimation problem asks for a good estimate of
+$\omega$, given the state
+$$\frac{1}{\sqrt{2^n}}\sum_{y=0}^{2^n-1}e^{2\pi i\omega y}\ket y ,$$
+where $y$ is now read as an integer from $0$ to $2^n-1$.
+
+\paragraph{Binary fractions.} Write $\omega$ in base 2 with bits $x_1$,
+$x_2$, $x_3$ and so on, so $\omega=x_1/2+x_2/4+x_3/8+\ldots$. Multiplying
+by $2^k$ moves the binary point $k$ places, and the integer part drops
+out because $e^{2\pi i\cdot\text{integer}}=1$. So $e^{2\pi i(2^k\omega)}$
+only depends on the bits from $x_{k+1}$ on.
+
+\paragraph{Product form (Exercise 7.1.2).} Writing $y$ in binary and
+using the identity above, the state factors into single qubits,
+$$\frac{1}{\sqrt{2^n}}\sum_{y}e^{2\pi i\omega y}\ket y
+=\frac{\ket0+e^{2\pi i(2^{n-1}\omega)}\ket1}{\sqrt2}\otimes\cdots\otimes
+\frac{\ket0+e^{2\pi i(2\omega)}\ket1}{\sqrt2}\otimes\frac{\ket0+e^{2\pi i\omega}\ket1}{\sqrt2}.$$
+If $\omega$ has $n$ bits, $x_1$ to $x_n$, the first qubit only carries
+$0.x_n$ and the last one carries all $n$ bits. This is the product form
+from II.D.1, so the state has no entanglement and we can pull the bits of
+$\omega$ out one qubit at a time.
+
+\paragraph{One and two qubits.} For $n=1$ and $\omega=0.x_1$, the state
+is $(\ket0+(-1)^{x_1}\ket1)/\sqrt2$, and a Hadamard returns $\ket{x_1}$.
+For $n=2$ and $\omega=0.x_1x_2$, the state is
+$$\frac{\ket0+e^{2\pi i(0.x_2)}\ket1}{\sqrt2}\otimes\frac{\ket0+e^{2\pi i(0.x_1x_2)}\ket1}{\sqrt2}.$$
+A Hadamard on the first qubit gives $\ket{x_2}$. The second qubit carries
+the extra term $x_2/4$ in its phase, which has to be removed before a
+Hadamard can read $x_1$. The phase rotation
+$$R_2=\begin{pmatrix}1&0\\0&e^{2\pi i/2^2}\end{pmatrix},\qquad
+R_2^{-1}\,\frac{\ket0+e^{2\pi i(0.x_11)}\ket1}{\sqrt2}=\frac{\ket0+e^{2\pi i(0.x_1)}\ket1}{\sqrt2},$$
+does this when $x_2=1$, and nothing should be done when $x_2=0$. Since
+the first qubit already holds $\ket{x_2}$, a controlled-$R_2^{-1}$ with
+the first qubit as control applies the correction exactly when it is
+needed, and a final Hadamard on the second qubit gives $\ket{x_1}$:
+\begin{center}
+\begin{quantikz}
+\lstick{$\frac{\ket0+e^{2\pi i(0.x_2)}\ket1}{\sqrt2}$} & \gate{H} & \ctrl{1}            & \qw      & \qw \rstick{$\ket{x_2}$} \\
+\lstick{$\frac{\ket0+e^{2\pi i(0.x_1x_2)}\ket1}{\sqrt2}$} & \qw   & \gate{R_2^{-1}}     & \gate{H} & \qw \rstick{$\ket{x_1}$}
+\end{quantikz}
+\end{center}
+When $\omega$ has exactly two bits the estimate is exact. We checked all
+four cases numerically: each returns the correct bits, in reversed
+order, with probability 1. A controlled phase rotation only multiplies
+$\ket{11}$ by a phase, so it is symmetric in its two qubits, and either qubit can be called
+the control.
+
+\paragraph{Connection to the QFT.} Repeating this pattern for $n$ qubits,
+a Hadamard on each qubit preceded by controlled $R_k^{-1}$ gates from the
+qubits already decoded, is the inverse of the QFT circuit of II.D.2. The
+QFT writes an integer into phases, and its inverse reads a phase back as
+the bits of $\omega$. If $\omega$ has more than $n$ bits, the same
+circuit returns one of the two $n$-bit fractions closest to $\omega$ with
+probability at least $8/\pi^2\approx0.81$, which is the ``estimation'' in
+phase estimation.
+
 \newpage
 \part{Exercises}
 
@@ -789,9 +830,9 @@ build a fail-safe CNOT, worked out in Exercise III.D.2.
 
 \subsubsection{Parameters Needed to Specify a Quantum State}
 
-We count the real parameters needed to specify a pure state, first for a
-single qubit, then for $n$ qubits with and without entanglement, and
-finally for $d$-level systems.
+We count how many real numbers it takes to specify a pure state, starting
+with one qubit, then $n$ qubits with and without entanglement, then
+$d$-level systems.
 
 \paragraph{One qubit.} The state $\ket{\psi}=a\ket{0}+b\ket{1}$ has two
 complex amplitudes, or 4 real numbers. Normalization,
@@ -806,25 +847,23 @@ Bloch sphere.
 $\ket{\psi_1}\otimes\cdots\otimes\ket{\psi_n}$ is specified one qubit at a
 time, so
 $$N_{\mathrm{sep}}=2n.$$
-The global phases of the individual factors multiply into a single
-overall phase, which is already discarded, so no extra parameter is
-needed. A general state has $2^n$ complex amplitudes. Removing
-normalization and the global phase gives
+The phases of the individual factors combine into one global phase,
+which is already discarded. A general state has $2^n$ complex
+amplitudes, and removing normalization and the global phase gives
 $$N_{\mathrm{gen}}=2^{n+1}-2.$$
-The separable count grows linearly because the amplitudes factor into
-$n$ independent pieces. An entangled state has no such factorization,
-and its description needs an amplitude for every joint basis state, so
-the count grows exponentially.
+The separable count grows linearly because the state factors into $n$
+pieces. An entangled state does not factor, so it needs an amplitude for
+every joint basis state.
 
 \paragraph{$d$-level systems.} One qudit has $d$ complex amplitudes, and
 the same two constraints leave $2d-2$ real parameters. Hence
 $$N_{\mathrm{sep}}=2n(d-1),\qquad N_{\mathrm{gen}}=2d^n-2.$$
 
-\paragraph{Limiting cases.} For $d=2$ both expressions reduce to the
+\paragraph{Checks.} For $d=2$ both expressions reduce to the
 qubit results. For $n=1$ both equal $2d-2$, as they must, since a single
 system cannot be entangled.
 
-The exponential count sets the cost of classical simulation. Storing a
+This exponential count is why classical simulation gets expensive so fast. Storing a
 general state of 50 qubits as complex double-precision numbers takes
 $2^{50}\times16$ bytes, about 18 petabytes, while a product state of the
 same qubits takes 100 real numbers.
@@ -839,7 +878,7 @@ number of ones:
 $$\ket{\psi}^{\otimes3}=\frac{1}{3\sqrt3}\big(\ket{000}+\sqrt2\ket{001}
 +\sqrt2\ket{010}+2\ket{011}+\sqrt2\ket{100}+2\ket{101}+2\ket{110}
 +2\sqrt2\ket{111}\big).$$
-In the basis $\ket{000},\dots,\ket{111}$ in binary order, the vector is
+In the basis $\ket{000}$ to $\ket{111}$ (binary order), the vector is
 $$\ket{\psi}^{\otimes3}=\frac{1}{3\sqrt3}
 \begin{pmatrix}1 & \sqrt2 & \sqrt2 & 2 & \sqrt2 & 2 & 2 & 2\sqrt2\end{pmatrix}^T.$$
 
@@ -847,12 +886,11 @@ $$\ket{\psi}^{\otimes3}=\frac{1}{3\sqrt3}
 $\frac{1}{27}(1+2+2+4+2+4+4+8)=1$. They also follow a binomial pattern:
 a string with $w$ ones has probability $(1/3)^{3-w}(2/3)^w$, the
 probability of three independent measurements, each giving 1 with
-probability $2/3$. All eight basis states appear with nonzero amplitude,
-yet the state is separable by construction. A superposition over many
-basis states is therefore not, by itself, evidence of entanglement. In
-the laboratory this state needs no entangling gate: the same rotation
-$R_y(\theta)$ with $\cos(\theta/2)=1/\sqrt3$, i.e.\
-$\theta\approx109.5^\circ$, applied to each qubit in $\ket0$ prepares it.
+probability $2/3$. All eight amplitudes are nonzero, yet the state is a
+product by construction, so a superposition over many basis states is
+not by itself evidence of entanglement. No entangling gate is needed to
+prepare it: the rotation $R_y(\theta)$ with $\cos(\theta/2)=1/\sqrt3$
+($\theta\approx109.5^\circ$) on each qubit is enough.
 
 \subsubsection{Tensor Products and Reordering Subsystems}
 
@@ -864,10 +902,8 @@ $$\begin{pmatrix}a_0\\a_1\end{pmatrix}\otimes\begin{pmatrix}b_0\\b_1\end{pmatrix
 c_{id_2+j}=a_ib_j.$$
 For matrices, with $B$ of size $p\times q$,
 $(A\otimes B)_{ip+k,\,jq+\ell}=A_{ij}B_{k\ell}$. The index of the right
-factor changes fastest. With $d_1=d_2=2$ this is counting in binary: the
-basis state $\ket{i}\ket{j}$ sits at index $id_2+j$. In general, the
-joint space $\mathcal{H}_1\otimes\mathcal{H}_2$ inherits a mixed-radix
-ordering in which $\mathcal{H}_1$ supplies the most significant digit.
+factor changes fastest, so $\ket{i}\ket{j}$ sits at index $id_2+j$. For qubits this is
+counting in binary, with $\mathcal{H}_1$ as the most significant digit.
 
 \paragraph{Reordering matrices.} A reordering of subsystems permutes the
 basis states. If basis state $x$ is sent to $f(x)$, the unitary is
@@ -875,7 +911,7 @@ $U=\sum_x\ket{f(x)}\bra{x}$: column $x$ has a single 1, in row $f(x)$.
 Each matrix below is followed by its list of $\prod_id_i$ nonzero
 elements, written as (row, column) pairs, all with value 1.
 
-\textbf{Reversing three qubits}, $\ket{abc}\to\ket{cba}$, sends index
+\emph{Reversing three qubits}, $\ket{abc}\to\ket{cba}$, sends index
 $4a+2b+c$ to $4c+2b+a$. For example $\ket{001}\to\ket{100}$, so column 1
 has its 1 in row 4:
 $$U_{\mathrm{rev}}=\begin{pmatrix}
@@ -884,7 +920,7 @@ $$U_{\mathrm{rev}}=\begin{pmatrix}
 \end{pmatrix},$$
 with nonzero elements $(0,0),(4,1),(2,2),(6,3),(1,4),(5,5),(3,6),(7,7)$.
 
-\textbf{Cycling four qubits}, $(1,2,3,4)\to(2,3,1,4)$, maps
+\emph{Cycling four qubits}, $(1,2,3,4)\to(2,3,1,4)$, maps
 $\ket{abcd}\to\ket{bcad}$ and sends index $8a+4b+2c+d$ to $8b+4c+2a+d$.
 The last qubit is untouched, so the matrix is built from $2\times2$
 blocks ($I=\mathbb{I}_2$, $0=0_{2\times2}$) that permute the first three
@@ -896,7 +932,7 @@ I&0&0&0&0&0&0&0\\ 0&0&0&0&I&0&0&0\\ 0&I&0&0&0&0&0&0\\ 0&0&0&0&0&I&0&0\\
 Its 16 nonzero elements are $(2r+d,\,2c+d)$ for $d\in\{0,1\}$ and the
 block positions $(r,c)=(0,0),(1,4),(2,1),(3,5),(4,2),(5,6),(6,3),(7,7)$.
 
-\textbf{Swapping two qutrits}, $\ket{ab}\to\ket{ba}$, sends index
+\emph{Swapping two qutrits}, $\ket{ab}\to\ket{ba}$, sends index
 $3a+b$ to $3b+a$:
 $$U_{\mathrm{swap}}=\begin{pmatrix}
 1&0&0&0&0&0&0&0&0\\ 0&0&0&1&0&0&0&0&0\\ 0&0&0&0&0&0&1&0&0\\
@@ -907,22 +943,287 @@ with nonzero elements
 $(0,0),(3,1),(6,2),(1,3),(4,4),(7,5),(2,6),(5,7),(8,8)$.
 
 \paragraph{Checks.} Each matrix has exactly one 1 in every row and every
-column, so $U^\dagger U=\mathbb{I}$. A reordering only moves amplitudes
-between positions; it never mixes them. The orders of the permutations
-provide a second check: reversing or swapping twice restores the
-original order, $U_{\mathrm{rev}}^2=U_{\mathrm{swap}}^2=\mathbb{I}$, and
-the three-position cycle returns after three applications,
-$U_{\mathrm{cycle}}^3=\mathbb{I}$. Basis states with repeated labels are
-fixed points; for example $\ket{aa}$ is unchanged by $U_{\mathrm{swap}}$,
-which accounts for the three diagonal 1s of $U_{\mathrm{swap}}$.
+column, so $U^\dagger U=\mathbb{I}$: a reordering moves amplitudes but
+never mixes them. Reversing or swapping twice restores the original
+order, $U_{\mathrm{rev}}^2=U_{\mathrm{swap}}^2=\mathbb{I}$, and the
+three-position cycle gives $U_{\mathrm{cycle}}^3=\mathbb{I}$. The three
+diagonal 1s of $U_{\mathrm{swap}}$ are the fixed points $\ket{aa}$.
 
-On hardware these permutations are compiled into SWAP gates. Reversing
-three qubits on a line of nearest neighbors exchanges qubits 1 and 3,
-which takes three neighbor SWAPs, or nine CNOTs. In a simulator the same
-reordering costs no gates at all: it is a transpose of the state array.
+On a line of qubits, reversing three of them takes three neighbor SWAPs
+(nine CNOTs), while in a simulator it is just a transpose of the state
+array.
+
+
+\setcounter{subsubsection}{3}
+\subsubsection{Pauli Tensor Products by Hand and in Code}
+
+With the rule of I.A.3, each entry of the left factor multiplies a full
+copy of the right factor:
+$$X\otimes Y=\begin{pmatrix}0&Y\\Y&0\end{pmatrix}
+=\begin{pmatrix}0&0&0&-i\\0&0&i&0\\0&-i&0&0\\i&0&0&0\end{pmatrix},\qquad
+I_2\otimes Y=\begin{pmatrix}Y&0\\0&Y\end{pmatrix}
+=\begin{pmatrix}0&-i&0&0\\i&0&0&0\\0&0&0&-i\\0&0&i&0\end{pmatrix},$$
+$$Y\otimes I_2=\begin{pmatrix}0&-iI_2\\iI_2&0\end{pmatrix}
+=\begin{pmatrix}0&0&-i&0\\0&0&0&-i\\i&0&0&0\\0&i&0&0\end{pmatrix},\qquad
+Y\otimes I_4=\begin{pmatrix}0&-iI_4\\iI_4&0\end{pmatrix}.$$
+A factor on the right acts inside each block, and a factor on the left
+moves whole blocks, which is why $I_2\otimes Y$ and $Y\otimes I_2$
+differ.
+
+The code below builds tensor products with explicit loops and checks them
+against \texttt{np.kron}. The matrix in the figure factors as
+$M=(Z\otimes X+X\otimes I_2)\otimes(Y\otimes Z\otimes Y)$. It is real,
+since $Y\otimes Y$ contributes $i\cdot i=-1$, and has two nonzero entries
+per row. As a check, $\{Z,X\}=0$ gives $M^2=2I_{32}$, which the code
+confirms.
+
+\begin{center}
+\includegraphics[width=0.6\textwidth]{ia4_matrix_blocks.png}
+
+Matrix elements of $M$. Each filled $8\times8$ block is
+$\pm(Y\otimes Z\otimes Y)$, placed and signed by $Z\otimes X+X\otimes I_2$.
+\end{center}
+
+\begin{verbatim}
+import numpy as np
+import matplotlib.pyplot as plt
+
+I2 = np.eye(2)
+X = np.array([[0, 1], [1, 0]])
+Y = np.array([[0, -1j], [1j, 0]])
+Z = np.diag([1, -1])
+
+def tensor(A, B):              # (A x B)[i*p+k, j*q+l] = A[i,j] B[k,l]
+    p, q = B.shape
+    C = np.zeros((A.shape[0]*p, A.shape[1]*q), dtype=complex)
+    for i in range(A.shape[0]):
+        for j in range(A.shape[1]):
+            C[i*p:(i+1)*p, j*q:(j+1)*q] = A[i, j]*B
+    return C
+
+def tensor_all(*ops):
+    out = ops[0]
+    for op in ops[1:]:
+        out = tensor(out, op)
+    return out
+
+M = tensor_all(Z, X, Y, Z, Y) + tensor_all(X, I2, Y, Z, Y)
+ref = np.kron(np.kron(Z, X) + np.kron(X, I2), np.kron(np.kron(Y, Z), Y))
+print("matches kron:", np.allclose(M, ref), " real:", np.allclose(M.imag, 0))
+print("M^2 = 2I:", np.allclose(M @ M, 2*np.eye(32)))
+
+plt.imshow(M.real, cmap="RdBu_r", vmin=-1, vmax=1)
+for b in range(1, 4):                       # lines between the 8x8 blocks
+    plt.axhline(8*b - 0.5, color="k"); plt.axvline(8*b - 0.5, color="k")
+plt.colorbar(label="matrix element")
+plt.savefig("ia4_matrix_blocks.png", dpi=200)
+\end{verbatim}
+
+\subsubsection{Applying a Product Operator Without Building It}
+
+With column stacking, $V_{ji}=v_{id_B+j}$, a product state $a\otimes b$
+becomes $V=b\,a^T$, and
+$$[A\otimes B](a\otimes b)=(Aa)\otimes(Bb)\ \longleftrightarrow\
+(Bb)(Aa)^T=B\,V A^T .$$
+Both sides are linear in $v$ and product states form a basis, so Eq.~(2)
+holds for every $v$, entangled or not.
+
+A dense matrix-vector product with $A\otimes B$ costs $(d_Ad_B)^2$
+multiplications, while $BVA^T$ costs $d_Ad_B(d_A+d_B)$. For
+$d_A=d_B=10^3$ this is $10^{12}$ against $2\times10^9$, a $99.8\%$
+reduction, and the $10^{12}$-entry matrix (16~TB) is never stored. For
+$d_A=1$ there is no saving, as expected. An entangling operator needs a
+sum of $r$ such products, so its cost grows with $r$, the operator
+Schmidt rank. Tensor-network simulators use the same idea.
+
+\begin{verbatim}
+import numpy as np
+
+rng = np.random.default_rng(0)
+dA, dB = 3, 5
+A = rng.normal(size=(dA, dA)) + 1j*rng.normal(size=(dA, dA))
+B = rng.normal(size=(dB, dB)) + 1j*rng.normal(size=(dB, dB))
+v = rng.normal(size=dA*dB) + 1j*rng.normal(size=dA*dB)
+
+# column stacking: V[j, i] = v[i*dB + j]
+V = v.reshape(dA, dB).T
+fast = (B @ V @ A.T).T.reshape(-1)
+print("identity holds:", np.allclose(np.kron(A, B) @ v, fast))
+print("reduction for d = 1000:", 1 - 2*1000**3/1000**4)
+\end{verbatim}
+
+
+\setcounter{subsection}{1}
+\subsection{Gram--Schmidt Orthogonalization}
+
+Probabilities are just squared components in an orthonormal basis, but
+a lot of natural states (like orbitals on neighboring atoms) are linearly
+independent without being orthogonal. Gram--Schmidt (GS), Eq.~(3), turns
+a set like that into an orthonormal basis one vector at a time.
+
+\setcounter{subsubsection}{0}
+\subsubsection{Why the Procedure Gives an Orthonormal Basis}
+
+With projectors, the subtraction in Eq.~(3) is
+$$\ket{v_k'}=\Big(I-\sum_{j=1}^{k-1}\ket{v_j}\bra{v_j}\Big)\ket{w_k},$$
+so $\ket{v_k'}$ is whatever part of $\ket{w_k}$ is left outside the span
+of the vectors we already have. For complex vectors the order matters:
+the coefficient is $\braket{v_j|w_k}$, not $\braket{w_k|v_j}$.
+
+We show by induction that if the $\ket{w_k}$ are linearly independent,
+then $\ket{v_1}$ through $\ket{v_k}$ are orthonormal and span the same
+space as $\ket{w_1}$ through $\ket{w_k}$. For $k=1$ this is just
+normalizing $\ket{w_1}\neq0$. Now assume it holds for $k-1$. For any
+$i<k$,
+$$\braket{v_i|v_k'}=\braket{v_i|w_k}-\sum_{j=1}^{k-1}\braket{v_j|w_k}\braket{v_i|v_j}
+=\braket{v_i|w_k}-\braket{v_i|w_k}=0,$$
+so $\ket{v_k'}$ is orthogonal to all the earlier vectors. It can't be
+zero, because then $\ket{w_k}$ would be in the span of $\ket{w_1}$ through
+$\ket{w_{k-1}}$, which contradicts independence. Normalizing it gives
+$\ket{v_k}$, and since
+$\ket{w_k}=\sqrt{\braket{v_k'|v_k'}}\,\ket{v_k}+\sum_{j<k}\braket{v_j|w_k}\ket{v_j}$,
+the two spans match. After $d$ steps we have $d$ orthonormal (so
+independent) vectors in a $d$-dimensional space, which is a basis. If an
+input depends on the earlier ones it just gives $\ket{v_k'}=0$ and gets
+skipped. That last relation also means $W=VR$ with $R$ upper triangular,
+so GS is really the QR decomposition.
+
+\paragraph{Checks.} If the input is already orthonormal, every projection
+is zero and GS gives back the input. For two normalized vectors,
+$\braket{v_2'|v_2'}=1-|\braket{w_1|w_2}|^2$, which goes to zero as the two
+vectors become parallel, as it should.
+
+\subsubsection{Four Orderings of the Same Set}
+
+The four states of Eq.~(4) are independent (the matrix with these columns
+has determinant of modulus $1/2$), and their overlaps are
+$$\braket{\psi_1|\psi_2}=\tfrac{1+i}{2},\quad
+\braket{\psi_1|\psi_4}=\tfrac{1+i}{2\sqrt2},\quad
+\braket{\psi_2|\psi_4}=\tfrac{1}{\sqrt2},\quad
+\braket{\psi_3|\psi_1}=\braket{\psi_3|\psi_2}=\braket{\psi_3|\psi_4}=0 .$$
+Two things explain most of what happens. $\ket{\psi_3}$ is orthogonal to
+the other three, so it passes through GS unchanged wherever it is in the
+list. Also, $\ket{\psi_1}$ and $\ket{\psi_2}$ only live in the
+$\{\ket{00},\ket{11}\}$ plane, $\ket{\psi_3}$ only in the
+$\{\ket{01},\ket{10}\}$ plane, and only $\ket{\psi_4}$ has weight in both.
+
+\emph{Order $\{\psi_1,\psi_2,\psi_3,\psi_4\}$.} Removing
+$\tfrac{1+i}{2}\ket{\psi_1}$ from $\ket{\psi_2}$ leaves a vector with
+squared norm $1/2$, and $\ket{v_3}=\ket{\psi_3}$. Since $\ket{v_1}$ and
+$\ket{v_2}$ already fill the $\{\ket{00},\ket{11}\}$ plane, all that is
+left of $\ket{\psi_4}$ is $\tfrac12(0,1,1,0)^T$:
+$$\ket{v_1}=\tfrac{1}{\sqrt2}\begin{pmatrix}1\\0\\0\\-i\end{pmatrix},\quad
+\ket{v_2}=\tfrac12\begin{pmatrix}1-i\\0\\0\\1+i\end{pmatrix},\quad
+\ket{v_3}=\tfrac{1}{\sqrt2}\begin{pmatrix}0\\1\\-1\\0\end{pmatrix},\quad
+\ket{v_4}=\tfrac{1}{\sqrt2}\begin{pmatrix}0\\1\\1\\0\end{pmatrix}.$$
+
+\emph{Order $\{\psi_4,\psi_1,\psi_2,\psi_3\}$.} Now the seed has weight on
+all four components, so it mixes the two planes. Removing
+$\tfrac{1-i}{2\sqrt2}\ket{\psi_4}$ from $\ket{\psi_1}$ leaves squared norm
+$1-|\braket{\psi_4|\psi_1}|^2=3/4$:
+$$\ket{v_1}=\tfrac12\begin{pmatrix}1\\1\\1\\1\end{pmatrix},\quad
+\ket{v_2}=\tfrac{1}{2\sqrt6}\begin{pmatrix}3+i\\-1+i\\-1+i\\-1-3i\end{pmatrix},\quad
+\ket{v_3}=\tfrac{1}{\sqrt6}\begin{pmatrix}1-i\\-1\\-1\\1+i\end{pmatrix},\quad
+\ket{v_4}=\tfrac{1}{\sqrt2}\begin{pmatrix}0\\1\\-1\\0\end{pmatrix}.$$
+
+\emph{Order $\{\psi_3,\psi_4,\psi_1,\psi_2\}$.} Since $\ket{\psi_3}$
+removes nothing from the others, the result is just $\ket{\psi_3}$
+followed by the first three vectors of the previous ordering:
+$$\ket{v_1}=\tfrac{1}{\sqrt2}\begin{pmatrix}0\\1\\-1\\0\end{pmatrix},\quad
+\ket{v_2}=\tfrac12\begin{pmatrix}1\\1\\1\\1\end{pmatrix},\quad
+\ket{v_3}=\tfrac{1}{2\sqrt6}\begin{pmatrix}3+i\\-1+i\\-1+i\\-1-3i\end{pmatrix},\quad
+\ket{v_4}=\tfrac{1}{\sqrt6}\begin{pmatrix}1-i\\-1\\-1\\1+i\end{pmatrix}.$$
+
+\emph{Order $\{\psi_2,\psi_3,\psi_4,\psi_1\}$.} Removing
+$\tfrac{1}{\sqrt2}\ket{\psi_2}$ from $\ket{\psi_4}$ leaves
+$\tfrac12(0,1,1,0)^T$, and $\ket{\psi_1}$ only overlaps with
+$\ket{\psi_2}$:
+$$\ket{v_1}=\tfrac{1}{\sqrt2}\begin{pmatrix}1\\0\\0\\1\end{pmatrix},\quad
+\ket{v_2}=\tfrac{1}{\sqrt2}\begin{pmatrix}0\\1\\-1\\0\end{pmatrix},\quad
+\ket{v_3}=\tfrac{1}{\sqrt2}\begin{pmatrix}0\\1\\1\\0\end{pmatrix},\quad
+\ket{v_4}=\tfrac{1+i}{2}\begin{pmatrix}1\\0\\0\\-1\end{pmatrix}.$$
+Up to a phase $e^{i\pi/4}$ on $\ket{v_4}$, this is the Bell basis
+$\ket{\Phi^+},\ket{\Psi^-},\ket{\Psi^+},\ket{\Phi^-}$.
+
+So the first output is always the normalized seed, and the first $k$
+outputs always span the same space as the first $k$ inputs, but past that
+the basis depends on the order. All four are valid orthonormal bases,
+related to each other by unitaries.
+
+\paragraph{Numerical check.} The script below runs Eq.~(3) on each
+ordering, reproduces the bases above, and checks $V^\dagger V=I$ and that
+$R=V^\dagger W$ is upper triangular (the span property from I.B.1).
+\begin{verbatim}
+import numpy as np
+
+s = np.sqrt(2)
+psi = {1: np.array([1, 0, 0, -1j])/s, 2: np.array([1, 0, 0, 1])/s,
+       3: np.array([0, 1, -1, 0])/s, 4: np.array([1, 1, 1, 1])/2}
+
+def gram_schmidt(ws):
+    vs = []
+    for w in ws:
+        v = w.astype(complex)
+        for u in vs:
+            v = v - np.vdot(u, w)*u          # remove <u|w> u
+        vs.append(v/np.linalg.norm(v))
+    return np.column_stack(vs)
+
+for order in [(1, 2, 3, 4), (4, 1, 2, 3), (3, 4, 1, 2), (2, 3, 4, 1)]:
+    W = np.column_stack([psi[k] for k in order])
+    V = gram_schmidt(W.T)
+    R = V.conj().T @ W                       # W = V R, R upper triangular
+    print(order, np.allclose(V.conj().T @ V, np.eye(4)),
+          np.allclose(np.tril(R, -1), 0))
+    print(np.round(V.T, 4))
+\end{verbatim}
 
 \setcounter{subsection}{2}
 \subsection{Hermitian and Unitary Matrices}
+
+\setcounter{subsubsection}{0}
+\subsubsection{Properties of Hermitian and Unitary Matrices}
+
+A matrix $A$ is \emph{Hermitian} if it equals its conjugate transpose,
+$A=A^\dagger$, and a matrix $U$ is \emph{unitary} if its conjugate
+transpose is its inverse, $U^\dagger U=UU^\dagger=\mathbb{I}$. Quantum
+mechanics assigns Hermitian matrices to measurable quantities such as
+energy and unitary matrices to time evolution. The properties below
+explain why each assignment fits.
+
+\paragraph{Hermitian matrices.} Three properties follow from
+$A=A^\dagger$. The eigenvalues are real, as shown in the reading notes
+(KLM 2.3). Eigenvectors with different eigenvalues are orthogonal: if
+$A\ket a=a\ket a$ and $A\ket b=b\ket b$, evaluating $\bra aA\ket b$ by
+acting to the right and to the left gives $b\braket{a|b}=a\braket{a|b}$,
+using that $a$ is real, so $(a-b)\braket{a|b}=0$ and $\braket{a|b}=0$ for
+$a\ne b$. Finally, $A$ is normal, so by the spectral theorem (KLM 2.4) its
+eigenvectors form a complete orthonormal basis.
+
+When $A$ is a Hamiltonian these are exactly the properties we need: the
+energies come out real, different energies can be told apart in one
+measurement, and every state can be expanded in energy eigenstates, so
+the probabilities $|\braket{E_n|\psi}|^2$ add up to 1.
+
+\paragraph{Unitary matrices.} Unitaries preserve inner products,
+$\bra\varphi U^\dagger U\ket\psi=\braket{\varphi|\psi}$, so total
+probability stays at 1 and orthogonal states stay orthogonal, meaning no
+information gets lost. The evolution can also be run backwards with
+$U^{-1}=U^\dagger$. The eigenvalues satisfy
+$|\lambda|^2=\bra uU^\dagger U\ket u=1$, so they're pure phases, and a
+product of unitaries is unitary, so $U(t_1+t_2)=U(t_2)U(t_1)$ works.
+
+\paragraph{Checks.} The two classes overlap: the Pauli matrices and the
+Hadamard (II.A.1) are both Hermitian and unitary, and their eigenvalues
+are therefore $\pm1$. A matrix outside both classes shows what goes wrong.
+The diagonal matrix $A=\mathrm{diag}(1,\tfrac12)$ acting on $\ket+$ gives
+a vector of squared norm $\tfrac12(1+\tfrac14)=\tfrac58$, so probability
+is not conserved. Such matrices do show up as effective descriptions of
+loss: $H_{\mathrm{eff}}=-\tfrac{i}{2}\Gamma\ket1\bra1$ (with $\hbar=1$)
+makes the population of $\ket1$ decay as $e^{-\Gamma t}$, which we
+confirmed numerically. The lost probability has left the system, for
+example as an emitted photon, so a closed system needs a Hermitian
+Hamiltonian.
 
 \setcounter{subsubsection}{1}
 \subsubsection{Time Evolution for a Time-Independent Hamiltonian}
@@ -946,15 +1247,13 @@ differential equation, and $U(t_0,t_0)=\mathbb{I}$. For a short interval
 $\Delta t$, $U\approx\mathbb{I}-\frac{i}{\hbar}\hat H\Delta t$, which is
 the Schr\"odinger equation written as a finite step.
 
-Physically, an energy eigenstate only acquires the phase
-$e^{-iE_n(t-t_0)/\hbar}$, which no measurement can detect: eigenstates
-are stationary. In a superposition $\sum_nc_n\ket{E_n}$, the
-populations $|c_n|^2$ stay fixed, but the relative phases between
-eigenstates advance at the Bohr frequencies $(E_n-E_m)/\hbar$. These
-phases change the interference pattern, and therefore the outcomes of
-measurements in any basis other than the energy basis. Rabi oscillations
-of a driven qubit are an example: in the rotating frame the drive gives
-a time-independent Hamiltonian, and the population oscillates at the
+Physically, an energy eigenstate only picks up the undetectable phase
+$e^{-iE_n(t-t_0)/\hbar}$, so it is stationary. In a superposition
+$\sum_nc_n\ket{E_n}$ the populations $|c_n|^2$ stay fixed, but the
+relative phases advance at the Bohr frequencies $(E_n-E_m)/\hbar$, which
+changes the outcomes of measurements in any other basis. Rabi
+oscillations are an example: in the rotating frame the drive is a
+time-independent Hamiltonian, and the population oscillates at the
 splitting of its two eigenvalues.
 
 \setcounter{subsubsection}{2}
@@ -977,10 +1276,231 @@ $e^{ia_k}$ has modulus 1. The argument uses Hermiticity: a complex $a_k$
 would give $|e^{ia_k}|\ne1$, and the operator would stretch or shrink
 states.
 
-This result is why a Hermitian Hamiltonian produces unitary evolution.
-$U(t)=e^{-iHt/\hbar}$ has the form $e^{iA}$ with $A=-Ht/\hbar$, so
-$\braket{\psi(t)|\psi(t)}=\braket{\psi(0)|\psi(0)}$, and probabilities
-remain normalized at all times.
+With $A=-Ht/\hbar$ this is why $U(t)=e^{-iHt/\hbar}$ keeps probabilities
+normalized.
+
+\setcounter{subsubsection}{3}
+\subsubsection{Every Unitary Is the Exponential of a Hermitian Matrix}
+
+We now prove the converse of I.C.3: every unitary $U$ can be written as
+$e^{iH}$ with $H$ Hermitian, so every gate is the time evolution of some
+Hamiltonian.
+
+A unitary is normal, $U^\dagger U=UU^\dagger=\mathbb{I}$, so the spectral
+theorem (KLM 2.4) provides an orthonormal eigenbasis,
+$$U=\sum_k\lambda_k\ket{u_k}\bra{u_k}.$$
+By I.C.1 the eigenvalues have modulus 1, so each can be written as
+$\lambda_k=e^{i\theta_k}$ with $\theta_k$ real, for example in
+$(-\pi,\pi]$. Define
+$$H=\sum_k\theta_k\ket{u_k}\bra{u_k}.$$
+This operator has real eigenvalues and an orthonormal set of
+eigenvectors, so $H^\dagger=\sum_k\theta_k^*\ket{u_k}\bra{u_k}=H$. A
+function of an operator acts on its eigenvalues (KLM 2.5), and $H$ and
+$U$ share eigenvectors, so
+$$e^{iH}=\sum_ke^{i\theta_k}\ket{u_k}\bra{u_k}=U.$$
+To read $U$ as time evolution, take any duration $t_0$ and the
+Hamiltonian $H'=-\hbar H/t_0$: then $e^{-iH't_0/\hbar}=e^{iH}=U$.
+
+\paragraph{Non-uniqueness.} Each $\theta_k$ is defined only modulo
+$2\pi$, so $H$ is not unique. Shifting every $\theta_k$ by the same
+constant multiplies $U$ by a global phase, which corresponds to shifting
+the zero of energy. The Pauli $X$ gives a concrete case. Its eigenvalues
+are $+1$ on $\ket+$ ($\theta=0$) and $-1$ on $\ket-$ ($\theta=\pi$), so
+$$X=e^{i\pi\ket-\bra-}=e^{i\pi(\mathbb{I}-X)/2}=i\,e^{-i\frac{\pi}{2}X},$$
+using $e^{-i\frac{\pi}{2}X}=-iX$ (I.D.3). The last form is what a lab
+does: a resonant $\pi$ pulse under $\frac{\Omega}{2}X$ gives $X$ up to the
+global phase $i$. We checked both identities and the construction for a
+random $4\times4$ unitary numerically.
+
+\subsubsection{Ehrenfest's Theorem and Conserved Quantities}
+
+For a time-independent operator $O$, we compute the time derivative of
+its expectation value. The Schr\"odinger equation gives
+$\frac{d}{dt}\ket\psi=-\frac{i}{\hbar}H\ket\psi$, and its adjoint, with
+$H^\dagger=H$, gives $\frac{d}{dt}\bra\psi=\frac{i}{\hbar}\bra\psi H$. By
+the product rule,
+$$\frac{d}{dt}\bra\psi O\ket\psi=\frac{i}{\hbar}\bra\psi HO\ket\psi-\frac{i}{\hbar}\bra\psi OH\ket\psi
+=\frac{i}{\hbar}\langle[H,O]\rangle.$$
+
+\paragraph{Sufficiency.} If $[H,O]=0$, the right-hand side vanishes for
+every state, and $\langle O\rangle$ is constant.
+
+\paragraph{Necessity.} Suppose $\langle O\rangle$ is constant for every
+initial state. Then $\bra\psi C\ket\psi=0$ for all $\ket\psi$, with
+$C=i[H,O]$. An operator whose expectation value vanishes in every state
+is the zero operator. For Hermitian $O$, $C$ is Hermitian, since
+$(i[H,O])^\dagger=-i[O,H]=i[H,O]$, and its eigenvalues are its
+expectation values in its own eigenstates, which are all zero. Hence
+$C=0$ and $[H,O]=0$.
+
+The ``for every initial state'' part matters. For a single
+state, $\langle O\rangle$ can stay constant without $O$ commuting with
+$H$. With $H=Z$, $O=X$ and $\ket\psi=\ket0$, the state is an energy
+eigenstate, nothing evolves, and $\langle X\rangle=0$ at all times even
+though $[Z,X]=2iY\ne0$.
+
+When $[H,O]=0$, more than the mean is conserved. $H$ also commutes with
+every spectral projector $P_m$ of $O$, so each outcome probability
+$p(m)=\langle P_m\rangle$ is constant: the whole distribution of
+measurement results is frozen. This is the conserved parity of IV.C.2,
+where $[Z\otimes Z,X\otimes Y]=0$ kept $\langle Z\otimes Z\rangle=+1$,
+and it is the property that symmetry-based post-selection in IV.C.3(b)
+relies on: a conserved quantity found to have changed signals an error.
+
+\setcounter{subsubsection}{6}
+\subsubsection{Equation of Motion for the Density Matrix}
+
+With $\hbar=1$ and a time-independent Hamiltonian, each state in the
+ensemble obeys $\frac{d}{dt}\ket{\psi_j}=-iH\ket{\psi_j}$ and
+$\frac{d}{dt}\bra{\psi_j}=i\bra{\psi_j}H$. The weights $p_j$ do not
+change, because nothing in a unitary evolution reveals which ensemble
+member is present. Differentiating
+$\rho(t)=\sum_jp_j\ket{\psi_j(t)}\bra{\psi_j(t)}$ term by term,
+$$\frac{d\rho}{dt}=\sum_jp_j\big(-iH\ket{\psi_j}\bra{\psi_j}+i\ket{\psi_j}\bra{\psi_j}H\big)
+=-i[H,\rho].$$
+This is the von Neumann equation (N\&C 2.4.1). Its solution is
+$\rho(t)=U\rho(0)U^\dagger$ with $U=e^{-iHt}$, which we also confirmed by
+comparing a numerical derivative of $U\rho U^\dagger$ with $-i[H,\rho]$
+for a random three-level example.
+
+\paragraph{Comparison with the Heisenberg picture.} A Heisenberg-picture
+operator $O_H(t)=U^\dagger OU$ obeys
+$$\frac{dO_H}{dt}=+i[H,O_H].$$
+The sign is opposite, so the answer is no: $\rho(t)=U\rho(0)U^\dagger$
+evolves the way a Heisenberg operator would under time reversal. The
+opposite signs are what make the two pictures agree. By cyclicity of the
+trace,
+$$\mathrm{Tr}[O\rho(t)]=\mathrm{Tr}[OU\rho(0)U^\dagger]=\mathrm{Tr}[U^\dagger OU\rho(0)]=\mathrm{Tr}[O_H(t)\rho(0)],$$
+so every expectation value is the same in both pictures. The density
+matrix belongs to the Schr\"odinger picture; its equation only looks like
+Heisenberg's because $\rho$ is itself an operator.
+
+\paragraph{Checks.} The trace is conserved,
+$\frac{d}{dt}\mathrm{Tr}\,\rho=-i\,\mathrm{Tr}[H,\rho]=0$, and so is the
+purity,
+$\frac{d}{dt}\mathrm{Tr}\,\rho^2=2\,\mathrm{Tr}(\rho\dot\rho)=-2i\,\mathrm{Tr}(\rho H\rho-\rho\rho H)=0$,
+both by cyclicity. Unitary evolution cannot turn a pure state into a
+mixed one, in agreement with the glossary entry on pure and mixed
+states. The equation also reproduces Ehrenfest's theorem of I.C.5:
+$$\frac{d}{dt}\langle O\rangle=\mathrm{Tr}(O\dot\rho)=-i\,\mathrm{Tr}(OH\rho-O\rho H)
+=-i\,\mathrm{Tr}([O,H]\rho)=i\langle[H,O]\rangle.$$
+Any $\rho$ that commutes with $H$, such as a thermal state
+$e^{-\beta H}/\mathrm{Tr}\,e^{-\beta H}$, is stationary.
+
+\setcounter{subsection}{3}
+\subsection{Pauli Matrices}
+
+The Pauli matrices are the matrices of spin-$\frac12$ operators in the
+$Z$ basis $\{\ket0,\ket1\}$, and together with the identity they form a
+basis for every single-qubit operator (IV.A.1).
+
+\setcounter{subsubsection}{0}
+\subsubsection{Outer-Product Form and Action on Basis States}
+
+Each matrix element $\bra mT\ket n$ becomes the coefficient of
+$\ket m\bra n$ (KLM 2.3), so
+$$\sigma_0=\ket0\bra0+\ket1\bra1,\qquad
+\sigma_1=X=\ket0\bra1+\ket1\bra0,$$
+$$\sigma_2=Y=-i\ket0\bra1+i\ket1\bra0,\qquad
+\sigma_3=Z=\ket0\bra0-\ket1\bra1.$$
+Acting on the basis states,
+$$X\ket0=\ket1,\quad X\ket1=\ket0,\qquad
+Y\ket0=i\ket1,\quad Y\ket1=-i\ket0,\qquad
+Z\ket0=\ket0,\quad Z\ket1=-\ket1.$$
+$X$ is the bit flip, the quantum NOT of KLM 1.4. $Z$ is the phase flip:
+it leaves both basis states in place and changes the sign of the
+$\ket1$ amplitude, which is invisible in a $Z$ measurement and visible
+in an $X$ measurement. $Y$ does both, since $Y=iXZ$: it flips the bit
+and attaches phases $\pm i$. The identity $\sigma_0$ leaves every state
+unchanged.
+
+Geometrically, each Pauli is a rotation by $\pi$ about its own Bloch
+axis, up to a global phase: $e^{-i\frac{\pi}{2}\sigma_k}=-i\sigma_k$ (part 3
+with $\theta=-\pi/2$). In the lab, $X$ and $Y$ are resonant $\pi$ pulses
+whose drive phases differ by $\pi/2$ (I.C.4).
+
+\paragraph{Checks.} Multiplying out
+$iXZ=i(\ket0\bra1+\ket1\bra0)(\ket0\bra0-\ket1\bra1)=i(-\ket0\bra1+\ket1\bra0)$
+reproduces the outer-product form of $Y$ above.
+
+\subsubsection{Commutators, Anticommutators and Products}
+
+Two facts fix the whole algebra. Each Pauli squares to the identity,
+$\sigma_i^2=\mathbb{I}$, and two different Paulis anticommute, with the
+cyclic products
+$$\sigma_1\sigma_2=i\sigma_3,\qquad\sigma_2\sigma_3=i\sigma_1,\qquad\sigma_3\sigma_1=i\sigma_2.$$
+For example,
+$XY=\begin{pmatrix}0&1\\1&0\end{pmatrix}\begin{pmatrix}0&-i\\i&0\end{pmatrix}=\begin{pmatrix}i&0\\0&-i\end{pmatrix}=iZ$,
+and reversing the order flips the sign, $YX=-iZ$. The Levi-Civita symbol
+$\epsilon_{ijk}$, which is $+1$ for cyclic $(ijk)$, $-1$ for anticyclic
+$(ijk)$ and 0 when an index repeats, encodes both the cyclic pattern and
+the sign change. With the summation convention over $k$,
+$$[\sigma_i,\sigma_j]=2i\epsilon_{ijk}\sigma_k,\qquad
+\{\sigma_i,\sigma_j\}=2\delta_{ij}\mathbb{I},\qquad
+\sigma_i\sigma_j=\delta_{ij}\mathbb{I}+i\epsilon_{ijk}\sigma_k.$$
+The product formula is half the sum of the other two,
+$\sigma_i\sigma_j=\frac12(\{\sigma_i,\sigma_j\}+[\sigma_i,\sigma_j])$. For
+$i=j$ the $\epsilon$ term vanishes and the formula gives
+$\sigma_i^2=\mathbb{I}$; for $i\ne j$ the $\delta$ term vanishes and it
+gives the cyclic products. We confirmed all 27 relations (three
+formulas for each of the nine pairs $i,j$) numerically.
+
+\paragraph{Simultaneously diagonal Paulis.} Two Hermitian matrices can be
+diagonal in a common basis if and only if they commute. For $i\ne j$,
+$[\sigma_i,\sigma_j]=2i\epsilon_{ijk}\sigma_k\ne0$, so no two of
+$\sigma_1,\sigma_2,\sigma_3$ commute. The identity commutes with
+everything and is diagonal in every basis. The maximum is therefore two
+operators, $\sigma_0$ and one of $\sigma_1,\sigma_2,\sigma_3$; in the $Z$
+basis that pair is $\{\sigma_0,\sigma_3\}$.
+
+Physically, only one spin component of a qubit can be sharp at a time.
+Measuring $Z$ randomizes $X$ and $Y$, which is why single-qubit
+tomography needs three settings (IV.A.1). On $n$ qubits the $2^n$ Pauli
+strings built from $\mathbb{I}$ and $Z$ all commute, so one set of shots
+measures all of them.
+
+\subsubsection{Exponentials and Functions of \texorpdfstring{$\theta\,\vec v\cdot\vec\sigma$}{theta v.sigma}}
+
+For a real unit vector $\vec v$, the product formula gives
+$$(\vec v\cdot\vec\sigma)^2=\sum_{ij}v_iv_j\sigma_i\sigma_j
+=\sum_{ij}v_iv_j\big(\delta_{ij}\mathbb{I}+i\epsilon_{ijk}\sigma_k\big)
+=|\vec v|^2\,\mathbb{I}=\mathbb{I}.$$
+The $\epsilon$ term vanishes because $v_iv_j$ is symmetric in $i,j$ and
+$\epsilon_{ijk}$ is antisymmetric. Every even power of $\vec v\cdot\vec\sigma$
+is therefore $\mathbb{I}$ and every odd power is $\vec v\cdot\vec\sigma$, so
+the exponential series splits into the cosine and sine series:
+$$e^{i\theta\vec v\cdot\vec\sigma}
+=\sum_{n\ \mathrm{even}}\frac{(i\theta)^n}{n!}\,\mathbb{I}
++\sum_{n\ \mathrm{odd}}\frac{(i\theta)^n}{n!}\,\vec v\cdot\vec\sigma
+=\cos\theta\,\mathbb{I}+i\sin\theta\,\vec v\cdot\vec\sigma.$$
+
+\paragraph{General functions.} The same split holds for any function
+$f$, with or without a power series, through the spectral decomposition
+(KLM 2.5). The operator $\vec v\cdot\vec\sigma$ is Hermitian, squares to
+$\mathbb{I}$ and is traceless, so its eigenvalues are $+1$ and $-1$, one
+of each, with projectors
+$$P_\pm=\frac{\mathbb{I}\pm\vec v\cdot\vec\sigma}{2}.$$
+The operator $\theta\,\vec v\cdot\vec\sigma$ has eigenvalues $\pm\theta$
+on the same projectors, and a function acts on each eigenvalue:
+$$f(\theta\,\vec v\cdot\vec\sigma)=f(\theta)P_++f(-\theta)P_-
+=\frac{f(\theta)+f(-\theta)}{2}\,\mathbb{I}+\frac{f(\theta)-f(-\theta)}{2}\,\vec v\cdot\vec\sigma.$$
+The even part of $f$ multiplies the identity and the odd part multiplies
+$\vec v\cdot\vec\sigma$.
+
+\paragraph{Checks.} For $f(z)=e^{iz}$ the even part is $\cos\theta$ and the
+odd part is $i\sin\theta$, which recovers the exponential formula. For
+$f(z)=z^2$ the result is $\theta^2\,\mathbb{I}$, in agreement with
+$(\theta\,\vec v\cdot\vec\sigma)^2=\theta^2\,\mathbb{I}$. At $\theta=0$ both
+sides reduce to $f(0)\,\mathbb{I}$. We also confirmed the general formula
+numerically for $e^z$, $z^3$ and $\cos z$ with a random unit vector
+$\vec v$.
+
+The exponential formula is the working form of every single-qubit gate.
+With $\theta=-\phi/2$ it gives $R_{\vec v}(\phi)=e^{-i\frac{\phi}{2}\vec v\cdot\vec\sigma}$,
+the rotation by angle $\phi$ about the axis $\vec v$ of the Bloch sphere.
+We used it in IV.C.1 for $\hat H=(X+Y)/\sqrt2$, and in II.A.2, where
+$\phi=\pi$ about $(1,0,1)/\sqrt2$ gives the Hadamard up to a phase.
+
 
 \setcounter{subsection}{4}
 \subsection{Connecting Finite and Infinite Dimensions}
@@ -1037,8 +1557,8 @@ $\langle\bar x\rangle=\langle\bar p\rangle=0$, this gives
 $\Delta\bar x\,\Delta\bar p=\tfrac12$, exactly the minimum that
 $[\bar x,\bar p]=i$ allows through the uncertainty relation. The energy
 cannot be zero: a particle at rest at $x=0$ would need
-$\Delta\bar x=\Delta\bar p=0$. The zero-point energy is the cost of the
-uncertainty principle.
+$\Delta\bar x=\Delta\bar p=0$. The zero-point energy is basically the price of
+the uncertainty principle.
 
 The zero-point state is observed directly in trapped ions cooled to the
 motional ground state $\ket0$. A red-sideband pulse has to remove a
@@ -1048,7 +1568,7 @@ standard thermometer for the ion's motion.
 
 \subsubsection{Finite Truncation in the Number Basis (Qudit)}
 
-\paragraph{Matrices.} In the basis $\{\ket0,\ket1,\ket2,\dots\}$ of
+\paragraph{Matrices.} In the basis $\ket0$, $\ket1$, $\ket2$ and so on of
 $\hat N$ eigenstates, $\hat a\ket n=\sqrt n\ket{n-1}$ and
 $\hat a^\dagger\ket n=\sqrt{n+1}\ket{n+1}$. Using the rule
 $T_{m,n}=\bra mT\ket n$ from KLM 2.3,
@@ -1056,12 +1576,12 @@ $$\hat N=\begin{pmatrix}0&&&\\&1&&\\&&2&\\&&&\ddots\end{pmatrix},\qquad
 \hat a=\begin{pmatrix}0&\sqrt1&0&0&\cdots\\0&0&\sqrt2&0&\cdots\\0&0&0&\sqrt3&\cdots\\
 \vdots&&&&\ddots\end{pmatrix},\qquad
 \hat a^\dagger=\hat a^T.$$
-The lowering operator $\hat a$ has $\sqrt1,\sqrt2,\dots$ on the
-superdiagonal, since it moves amplitude down one level, and
+The lowering operator $\hat a$ has $\sqrt1$, $\sqrt2$, $\sqrt3$ and so
+on along the superdiagonal, since it moves amplitude down one level, and
 $\hat a^\dagger$ has them on the subdiagonal. The ground state is the
 first basis vector,
 $$\ket0=(1,0,0,\dots)^T.$$
-Truncating at dimension $\Lambda$ keeps the levels $0,\dots,\Lambda-1$,
+Truncating at dimension $\Lambda$ keeps levels $0$ to $\Lambda-1$,
 and the oscillator becomes a qudit with $d=\Lambda$.
 
 \paragraph{Convergence of $\bra0\hat H\ket0$.} We write the Hamiltonian
@@ -1081,15 +1601,13 @@ In units of $\hbar\omega$, the truncated Hamiltonian and its ground-state
 expectation value are therefore
 $$\hat H_\Lambda=\mathrm{diag}\Big(\tfrac12,\tfrac32,\dots,\Lambda-\tfrac32,\ \tfrac{\Lambda-1}{2}\Big),\qquad
 \bra0\hat H_\Lambda\ket0=\begin{cases}0,&\Lambda=1,\\[2pt]\tfrac12\ (\text{exact}),&\Lambda\ge2.\end{cases}$$
-The ground-state energy converges at $\Lambda=2$ and stays exact for all
-larger truncations. The reason is that $\bar x\ket0=\ket1/\sqrt2$: the
-zero-point fluctuations of the ground state need only level 1. With
-$\Lambda=1$ there is no level for $\bar x$ to reach, the fluctuations
-vanish, and the energy goes to zero with them. More generally, $\bar x$
-and $\bar p$ connect $\ket n$ only to $\ket{n\pm1}$, so $\bra n\hat H\ket n$
-is exact whenever level $n+1$ is kept, i.e.\ for $n\le\Lambda-2$. The
-entire truncation error sits on the top level, which comes out as
-$\frac{\Lambda-1}{2}$ in place of $\Lambda-\frac12$.
+So the ground-state energy is already exact at $\Lambda=2$. That makes
+sense because $\bar x\ket0=\ket1/\sqrt2$: the zero-point fluctuations only
+need level 1, and with $\Lambda=1$ there's nowhere for them to go, so the
+energy drops to 0. In general $\bar x$ and $\bar p$ only connect $\ket n$ to
+$\ket{n\pm1}$, so $\bra n\hat H\ket n$ is exact for $n\le\Lambda-2$ and all
+of the truncation error lands on the top level, which comes out as
+$\frac{\Lambda-1}{2}$ instead of $\Lambda-\frac12$.
 
 \paragraph{The commutator in finite truncations.} The same missing
 entry appears in the commutator. Subtracting the two diagonals above,
@@ -1104,33 +1622,776 @@ carries $-(\Lambda-1)$, exactly enough to make the trace zero.
 matrices the trace is cyclic (KLM 2.3), so
 $$\mathrm{Tr}[\bar x,\bar p]=\mathrm{Tr}(\bar x\bar p)-\mathrm{Tr}(\bar p\bar x)=0,
 \qquad\text{but}\qquad\mathrm{Tr}(i\mathbb{I}_\Lambda)=i\Lambda\ne0.$$
-The relation $[\bar x,\bar p]=i$ therefore has \emph{no} solution in any
-finite dimension. A truncation can satisfy it on $\Lambda-1$ levels, but
-the trace has to be paid back somewhere, and all of it lands on the top
-level. The Stone--von Neumann theorem goes further: every irreducible
-representation of the canonical commutation relations, in the bounded,
-exponentiated Weyl form
-$e^{is\bar x}e^{it\bar p}=e^{-ist}e^{it\bar p}e^{is\bar x}$, is unitarily
-equivalent to the familiar one on wavefunctions $\psi(x)$. That space is
-infinite dimensional, and $\bar x$ and $\bar p$ are unbounded on it, so
-the trace argument does not apply. The canonical commutation relation has
-exactly one representation, up to unitary equivalence, and it is not a
-qudit.
+So $[\bar x,\bar p]=i$ has \emph{no} solution in any finite dimension, and
+a truncation pays the trace back on its top level. The Stone--von Neumann
+theorem goes further: up to unitary equivalence the only representation
+is the usual infinite-dimensional one on wavefunctions $\psi(x)$.
 
-\paragraph{Consequences for hardware.} A truncated oscillator is a qudit
-that agrees with the true oscillator on its low-energy subspace. The
-approximation is valid as long as the state places negligible weight on
-the top level. This is how bosonic modes are encoded on qubit hardware:
-a cutoff $\Lambda$ is chosen, and the population of level $\Lambda-1$ is
-monitored as the error indicator. The transmon is the same idea in
-hardware: it is an oscillator made slightly anharmonic, and only its two
-lowest levels are used as a qubit.
+\paragraph{Consequences for hardware.} A truncated oscillator agrees
+with the real one as long as the state has negligible weight on the top
+level. This is how bosonic modes are simulated on qubits: pick a cutoff
+$\Lambda$ and watch the population of level $\Lambda-1$ as the error
+indicator. The transmon is the same idea in hardware, an oscillator made
+slightly anharmonic so that its two lowest levels can be used as a
+qubit.
+
+\setcounter{section}{1}
+\section{Algorithmic Components}
+\subsection{Hadamard Operator as Transform}
+
+The Hadamard gate,
+$$\hat H=\frac{1}{\sqrt2}\begin{pmatrix}1&1\\1&-1\end{pmatrix}
+=\frac{1}{\sqrt2}\big(\ket0\bra0+\ket0\bra1+\ket1\bra0-\ket1\bra1\big),$$
+is the single-qubit version of the beam splitter of KLM 1.6: it turns a
+definite basis state into an equal superposition, and a second Hadamard
+recombines the two amplitudes so that they interfere.
+
+\setcounter{subsubsection}{0}
+\subsubsection{Unitarity and Hermiticity}
+
+All entries of $\hat H$ are real and the matrix is symmetric, so taking
+the conjugate transpose changes nothing and $\hat H^\dagger=\hat H$.
+Squaring,
+$$\hat H^2=\frac12\begin{pmatrix}1&1\\1&-1\end{pmatrix}\begin{pmatrix}1&1\\1&-1\end{pmatrix}
+=\frac12\begin{pmatrix}2&0\\0&2\end{pmatrix}=\mathbb{I},$$
+so $\hat H^\dagger\hat H=\hat H^2=\mathbb{I}$ and $\hat H$ is unitary. The
+Hadamard is its own inverse: applying it twice does nothing.
+
+Being both Hermitian and unitary really limits the spectrum.
+Hermiticity makes the eigenvalues real and unitarity gives them modulus
+1, so they can only be $\pm1$, and since $\mathrm{Tr}\,\hat H=0$ there is
+one of each. The same matrix is therefore both a gate and an observable.
+As an observable it is
+$$\hat H=\frac{X+Z}{\sqrt2}=\hat n\cdot\vec\sigma,\qquad\hat n=\frac{(1,0,1)}{\sqrt2},$$
+the spin component along the axis halfway between $x$ and $z$. Every
+operator of the form $\hat n\cdot\vec\sigma$ with $|\hat n|=1$ squares to
+$\mathbb{I}$, which gives a second route to $\hat H^2=\mathbb{I}$.
+
+The connection to the interferometer is exact up to phases. With the
+phase gate $S=\mathrm{diag}(1,i)$,
+$$S\hat HS=\frac{1}{\sqrt2}\begin{pmatrix}1&i\\i&1\end{pmatrix},$$
+which is the beam-splitter matrix of KLM 1.6. Both are balanced 50/50
+unitaries that differ only by phase shifts on the input and output
+ports.
+
+\subsubsection{Hadamard-Transformed Pauli Operators}
+
+Direct multiplication gives
+$$\hat HX\hat H=Z,\qquad\hat HY\hat H=-Y,\qquad\hat HZ\hat H=X.$$
+For example,
+$$\hat HX\hat H=\frac12\begin{pmatrix}1&1\\1&-1\end{pmatrix}\begin{pmatrix}0&1\\1&0\end{pmatrix}\begin{pmatrix}1&1\\1&-1\end{pmatrix}
+=\frac12\begin{pmatrix}1&1\\-1&1\end{pmatrix}\begin{pmatrix}1&1\\1&-1\end{pmatrix}
+=\begin{pmatrix}1&0\\0&-1\end{pmatrix}=Z.$$
+The $Y$ result follows from the other two without another matrix
+product, because $Y=iXZ$ and $\hat H^2=\mathbb{I}$:
+$$\hat HY\hat H=i(\hat HX\hat H)(\hat HZ\hat H)=iZX=i(iY)=-Y.$$
+
+Since $\hat H=\ket0\bra++\ket1\bra-$ swaps the $X$ and $Z$ eigenstates,
+conjugating by it swaps $X$ and $Z$. Geometrically $\hat H$ is a $\pi$
+rotation about $(1,0,1)/\sqrt2$ (up to phase), which swaps the $x$ and $z$
+axes and flips $y$, hence the sign in $\hat HY\hat H=-Y$.
+
+In experiments this is how $X$ is measured. Superconducting and
+trapped-ion processors read out in the $Z$ basis, so an $X$ measurement
+is a Hadamard followed by a $Z$ measurement, which works because
+$\hat HX\hat H=Z$.
+
+\subsubsection{The $n$-Qubit Hadamard Transform}
+
+The single-qubit matrix elements fit in one formula. For
+$x,y\in\{0,1\}$, $\bra x\hat H\ket y=(-1)^{xy}/\sqrt2$, with a negative
+sign only for $x=y=1$, so
+$$\hat H=\frac{1}{\sqrt2}\sum_{x,y\in\{0,1\}}(-1)^{xy}\ket x\bra y.$$
+The $n$-qubit operator is the tensor product of $n$ such sums. Expanding
+the product selects one term from each factor, and a tensor product of
+outer products is the outer product of the tensor products:
+$$\hat H^{\otimes n}=\bigotimes_{i=1}^n\frac{1}{\sqrt2}\sum_{x_i,y_i}(-1)^{x_iy_i}\ket{x_i}\bra{y_i}
+=\frac{1}{\sqrt{2^n}}\sum_{x,y}(-1)^{x_1y_1+\cdots+x_ny_n}\ket x\bra y
+=\frac{1}{\sqrt{2^n}}\sum_{x,y}(-1)^{x\cdot y}\ket x\bra y,$$
+where $x\cdot y=\sum_ix_iy_i$ is the bit-wise inner product. The sign of
+each matrix element depends only on the parity of the number of
+positions at which $x$ and $y$ both have a 1. This is the form used in
+the analysis of the Deutsch--Jozsa algorithm (N\&C 1.4.4).
+
+\paragraph{Checks.} For $n=1$ the formula returns the original matrix.
+For $n=2$ it gives $\bra{11}\hat H^{\otimes2}\ket{11}=+\frac12$, since the
+two negative signs multiply, in agreement with the $(4,4)$ entry of
+$\hat H\otimes\hat H$. Unitarity also follows from the formula. The
+product of two transforms is
+$$\hat H^{\otimes n}\hat H^{\otimes n}=\frac{1}{2^n}\sum_{x,z}\Big[\sum_y(-1)^{(x\oplus z)\cdot y}\Big]\ket x\bra z.$$
+The bracket equals $2^n$ when $x=z$. When $x\ne z$, the string
+$x\oplus z$ has at least one 1, the sum over that bit of $y$ gives
+$1+(-1)=0$, and the bracket vanishes, so the product is $\mathbb{I}$ as
+part 1 requires. We also confirmed the formula numerically for $n=2$ and
+$n=3$ against explicit Kronecker products.
+
+\subsubsection{The State $\hat H^{\otimes n}\ket{0}$}
+
+Setting $y$ to the all-zeros string makes every sign $+1$, because
+$x\cdot0=0$:
+$$\hat H^{\otimes n}\ket{0}^{\otimes n}=\frac{1}{\sqrt{2^n}}\sum_{x=0}^{2^n-1}\ket x
+=\ket+^{\otimes n}=\Big(\frac{\ket0+\ket1}{\sqrt2}\Big)^{\otimes n}.$$
+The result is the uniform superposition over all $2^n$ bit strings, in
+which each string has amplitude $2^{-n/2}$ and probability $2^{-n}$; the
+probabilities sum to $2^n\cdot2^{-n}=1$, and for $n=1$ the state reduces
+to $\ket+$.
+
+The state is a product of single-qubit states, made by $n$ gates in one
+time step, with no entanglement even though all $2^n$ amplitudes are
+nonzero (compare I.A.2). Measuring it just returns a random $n$-bit
+string, so by itself it gives no advantage. The advantage comes from the
+next two steps of an algorithm: an oracle writes phases $(-1)^{f(x)}$ on
+the branches, and a second $\hat H^{\otimes n}$ makes them interfere.
+Since the transform is its own inverse, an oracle that leaves every phase
+equal sends the register back to $\ket0^{\otimes n}$, which is how
+Deutsch--Jozsa recognizes a constant function (II.C).
+
+\setcounter{subsection}{1}
+\subsection{GHZ State Preparation}
+
+\setcounter{subsubsection}{0}
+\subsubsection{Unitary Preparation with a CNOT Chain}
+
+A Hadamard on qubit 1 followed by a chain of CNOTs, each copying the
+previous qubit into the next, prepares
+$\ket{\mathrm{GHZ}_n}=(\ket{0\cdots0}+\ket{1\cdots1})/\sqrt2$. For $n=4$:
+\begin{center}
+\begin{quantikz}
+\lstick{$\ket0_1$} & \gate{H} & \ctrl{1} & \qw      & \qw      & \qw \\
+\lstick{$\ket0_2$} & \qw      & \targ{}  & \ctrl{1} & \qw      & \qw \\
+\lstick{$\ket0_3$} & \qw      & \qw      & \targ{}  & \ctrl{1} & \qw \\
+\lstick{$\ket0_4$} & \qw      & \qw      & \qw      & \targ{}  & \qw
+\end{quantikz}
+\end{center}
+After the Hadamard the state is $(\ket0+\ket1)\ket{0\cdots0}/\sqrt2$. A
+CNOT does nothing to the all-zeros branch and flips its target in the
+other branch, so each gate extends the string of 1s by one
+qubit. The CNOTs share qubits and must run in sequence, so the depth is
+$1+(n-1)=n$. Of the $n\times n$ qubit-time slots, $2n-1$ are used (one
+for the Hadamard and two per CNOT), so the average idle fraction is
+$$1-\frac{2n-1}{n^2}\ \approx\ 1-\frac{2}{n},$$
+which is $4/9$ for $n=3$ and $0.96$ for $n=50$. Idle qubits still
+decohere, so the error grows with the depth even though few gates act.
+With all-to-all connectivity the same $n-1$ CNOTs can be arranged as a
+doubling tree, in which every qubit that already holds the GHZ bit copies
+it to a fresh one. The depth then drops to $1+\lceil\log_2n\rceil$.
+
+\paragraph{Checks.} For $n=2$ the circuit is the standard Bell-pair circuit,
+with depth 2 and idle fraction $1/4$.
+
+\subsubsection{Preparation with a Parity Measurement and Feedforward}
+\begin{center}
+\begin{quantikz}
+\lstick{$\ket0_1$} & \gate{H} & \qw      & \ctrl{1} & \qw              & \qw          & \ctrl{1} & \qw \\
+\lstick{$\ket0_2$} & \qw      & \targ{}  & \targ{}  & \meter{} \vcw{1} & \gate{\ket0} & \targ{}  & \qw \\
+\lstick{$\ket0_3$} & \gate{H} & \ctrl{-1}& \qw      & \gate{X}         & \qw          & \qw      & \qw
+\end{quantikz}
+\end{center}
+The box $\ket0$ marks the reset of qubit 2. The Hadamards give
+$\tfrac12\sum_{a,c}\ket a_1\ket0_2\ket c_3$, and the two CNOTs write the
+parity $a\oplus c$ into qubit 2:
+$$\tfrac12\big[(\ket{00}+\ket{11})_{13}\ket0_2+(\ket{01}+\ket{10})_{13}\ket1_2\big].$$
+Measuring qubit 2 returns the parity of qubits 1 and 3 without revealing
+either bit, each outcome with probability $1/2$. Outcome 0 leaves
+$(\ket{00}+\ket{11})_{13}/\sqrt2$. Outcome 1 leaves
+$(\ket{01}+\ket{10})_{13}/\sqrt2$, and the conditional $X$ on qubit 3
+turns it into $(\ket{00}+\ket{11})_{13}/\sqrt2$. Qubit 2 is then reset
+and the final CNOT copies qubit 1 into it, giving
+$\ket{\mathrm{GHZ}_3}$.
+
+Without the conditional $X$, outcome 1 would leave
+$(\ket{001}+\ket{110})/\sqrt2$, a GHZ state with qubit 3 flipped. We
+simulated both branches; each has probability $0.5$ and ends in
+$\ket{\mathrm{GHZ}_3}$ with fidelity 1. The two pairs are joined by one
+parity check whose depth does not grow with the chain, at the cost of a
+measurement, a fast classical decision and a reset.
+
+\subsubsection{Joining Bell Pairs by Parity Measurement}
+
+The circuit extends II.B.2 to five qubits. Qubits 1, 3 and 5 hold the
+GHZ state, and qubits 2 and 4 are ancillas that measure the parity of
+their neighbors:
+\begin{center}
+\begin{quantikz}
+\lstick{$\ket0_1$} & \gate{H} & \ctrl{1} & \qw       & \qw      & \qw                         & \qw          & \ctrl{1} & \qw \\
+\lstick{$\ket0_2$} & \qw      & \targ{}  & \targ{}   & \meter{} & \qw                         & \gate{\ket0} & \targ{}  & \qw \\
+\lstick{$\ket0_3$} & \gate{H} & \ctrl{1} & \ctrl{-1} & \qw      & \gate{X^{m_2}}              & \qw          & \ctrl{1} & \qw \\
+\lstick{$\ket0_4$} & \qw      & \targ{}  & \targ{}   & \meter{} & \qw                         & \gate{\ket0} & \targ{}  & \qw \\
+\lstick{$\ket0_5$} & \gate{H} & \qw      & \ctrl{-1} & \qw      & \gate{X^{m_2\oplus m_4}}    & \qw          & \qw      & \qw
+\end{quantikz}
+\end{center}
+After the Hadamards the data qubits hold $\tfrac{1}{2\sqrt2}\sum_{a,b,c}\ket a_1\ket b_3\ket c_5$,
+and the four CNOTs write $m_2=a\oplus b$ and $m_4=b\oplus c$ into the
+ancillas. The outcomes are uniformly random, each pair with probability
+$1/4$, and they fix $b=a\oplus m_2$ and $c=a\oplus m_2\oplus m_4$, so the
+data qubits are left in
+$$\tfrac{1}{\sqrt2}\big(\ket{0,\,m_2,\,m_2\oplus m_4}+\ket{1,\,1\oplus m_2,\,1\oplus m_2\oplus m_4}\big)_{135}.$$
+This is a GHZ state with known bit flips. Qubit 3 needs $X^{m_2}$ and
+qubit 5 needs $X^{m_2\oplus m_4}$, the parity of all outcomes to its
+left. The exercise circuit applies $X^{m_4}$ to qubit 5, which is
+correct only when $m_2=0$. When $m_2=1$ it leaves
+$(\ket{00001}+\ket{11110})/\sqrt2$, as our simulation of all four
+outcome pairs confirms. With the corrected feedforward, the resets and
+the last two CNOTs, which copy the data bits into the ancillas, every
+outcome ends in $\ket{\mathrm{GHZ}_5}$ with probability 1.
+
+For odd $n=2k+1$ the same pattern uses $k+1$ data qubits and $k$
+ancillas, with $3k=\tfrac32(n-1)$ CNOTs against $n-1$ for the chain of
+II.B.1, but a quantum depth that does not depend on $n$. The CNOTs
+measure the neighbor parities $Z_iZ_{i+2}$, which are stabilizers of the
+GHZ state, and the flip on data qubit $2j+1$ is the XOR of the outcomes
+$m_2$ up to $m_{2j}$, computed classically between
+measurement and correction. The circuit trades extra CNOTs and fast
+classical logic for constant circuit depth, which matters because idle qubits
+decohere (II.B.1).
+
+
+\setcounter{subsection}{2}
+\subsection{Deutsch--Jozsa Algorithm}
+
+The Deutsch--Jozsa algorithm~\cite{deutsch1992} decides whether a
+function $f:\{0,1\}^n\to\{0,1\}$, promised to be either constant or
+balanced, is one or the other. A deterministic classical algorithm may
+need $2^{n-1}+1$ evaluations of $f$ in the worst case, because the first
+$2^{n-1}$ answers can all agree even for a balanced function. The quantum
+circuit
+$$\ket0^{\otimes n}\ket-\ \xrightarrow{\ \hat H^{\otimes n}\ }\ \xrightarrow{\ U_f\ }\ \xrightarrow{\ \hat H^{\otimes n}\ }\ \text{measure the first $n$ qubits},
+\qquad U_f\ket x\ket y=\ket x\ket{y\oplus f(x)},$$
+needs one. It is the $n$-qubit interferometer of II.A.4: the Hadamard
+layers act as beam splitters, and the oracle writes a phase on each
+path.
+
+\setcounter{subsubsection}{0}
+\subsubsection{Phase Kickback from the Oracle}
+
+For a fixed input $x$, the oracle either leaves the target alone
+($f(x)=0$) or flips it ($f(x)=1$), so on the target it acts as
+$X^{f(x)}$. With the target in $\ket-=(\ket0-\ket1)/\sqrt2$,
+$$U_f\ket x\ket-=\ket x\frac{\ket{f(x)}-\ket{1\oplus f(x)}}{\sqrt2}
+=\begin{cases}\ket x\ket-,&f(x)=0,\\ \ket x(-\ket-),&f(x)=1,\end{cases}$$
+that is,
+$$U_f\ket x\ket-=(-1)^{f(x)}\ket x\ket-.$$
+Since $\ket-$ is the $-1$ eigenstate of $X$, flipping it only
+multiplies it by $-1$, so $\ket x\ket-$ is an eigenstate of $U_f$ with
+eigenvalue $(-1)^{f(x)}$. The value of $f$ ends up as a phase on the
+register and the target is unchanged, the same phase kickback as in
+IV.B.3. We confirmed this numerically for all four single-bit functions
+and both inputs.
+
+\subsubsection{Analysis of the Circuit}
+
+Following the state through the circuit, the first Hadamard layer
+produces the uniform superposition of II.A.4,
+$$\ket0^{\otimes n}\ket-\ \to\ \frac{1}{\sqrt{2^n}}\sum_x\ket x\ket-.$$
+The oracle acts on every term at once, and by part 1 it attaches a sign
+to each:
+$$\to\ \frac{1}{\sqrt{2^n}}\sum_x(-1)^{f(x)}\ket x\ket-.$$
+The second layer uses the formula of II.A.3,
+$\hat H^{\otimes n}\ket x=2^{-n/2}\sum_y(-1)^{x\cdot y}\ket y$:
+$$\to\ \sum_y\Big[\frac{1}{2^n}\sum_x(-1)^{f(x)+x\cdot y}\Big]\ket y\ket-.$$
+
+\paragraph{Decision rule.} The amplitude of the all-zeros string $y=0$ is
+$$a_0=\frac{1}{2^n}\sum_x(-1)^{f(x)}.$$
+For a constant function every term has the same sign, and $a_0=\pm1$:
+the register is found in $\ket0^{\otimes n}$ with certainty. For a balanced
+function half the terms are $+1$ and half are $-1$, and $a_0=0$: the
+all-zeros outcome never occurs. So one run is enough to decide. If every measured bit is 0, $f$ is constant; if any bit is 1,
+$f$ is balanced. No ensemble of runs is needed, because both
+probabilities are exactly 0 or 1. The promise is essential to this
+argument: for a function that is neither constant nor balanced, $|a_0|$
+lies strictly between 0 and 1, and the outcome is random.
+
+In the interferometer picture, a constant function puts the same phase
+on every path, so all paths add in the output port $\ket0^{\otimes n}$,
+while a balanced function puts opposite phases on equal numbers of paths
+and they cancel there.
+
+\paragraph{The last qubit.} The target ends in $\ket-$, as it started, and
+is never entangled with the register, so it can be reused for another
+query. For a constant function the overall sign $(-1)^{c}$ is a global
+phase and cannot be observed.
+
+\paragraph{Checks.} For $n=1$ this is Deutsch's algorithm: the register
+ends in $\pm\ket0$ for the two constant functions and in $\pm\ket1$ for
+the two balanced ones (part 3). For $n=2$ we simulated all eight
+promised functions and the two constant and six balanced ones of the
+exercise, and found $P(00)=1$ for the constant functions and $P(00)=0$
+for every balanced function. One of the first experimental
+demonstrations ran the $n=1$ case, with one input spin and one work spin,
+on the $^1$H and $^{13}$C nuclei of chloroform in an NMR
+spectrometer~\cite{chuang1998}.
+
+\subsubsection{Circuits for the Single-Bit Oracles}
+
+Since $U_f=\sum_x\ket x\bra x\otimes X^{f(x)}$, each oracle applies $X$
+to the target exactly for the inputs with $f(x)=1$:
+
+\begin{center}
+\begin{minipage}{0.22\textwidth}\centering
+\begin{quantikz}
+\lstick{$x$} & \qw & \qw \\
+\lstick{$y$} & \qw & \qw
+\end{quantikz}\\[4pt]
+$f(0)=f(1)=0$
+\end{minipage}\hfill
+\begin{minipage}{0.22\textwidth}\centering
+\begin{quantikz}
+\lstick{$x$} & \qw & \qw \\
+\lstick{$y$} & \gate{X} & \qw
+\end{quantikz}\\[4pt]
+$f(0)=f(1)=1$
+\end{minipage}\hfill
+\begin{minipage}{0.22\textwidth}\centering
+\begin{quantikz}
+\lstick{$x$} & \ctrl{1} & \qw \\
+\lstick{$y$} & \targ{} & \qw
+\end{quantikz}\\[4pt]
+$f(x)=x$
+\end{minipage}\hfill
+\begin{minipage}{0.26\textwidth}\centering
+\begin{quantikz}
+\lstick{$x$} & \ctrl{1} & \qw & \qw \\
+\lstick{$y$} & \targ{} & \gate{X} & \qw
+\end{quantikz}\\[4pt]
+$f(x)=x\oplus1$
+\end{minipage}
+\end{center}
+
+\noindent The constant function 0 is the identity, since the target is
+never flipped. The constant function 1 is $\mathbb{I}\otimes X$, since it
+always is. The balanced function $f(x)=x$, case (18) of the exercise, is
+the CNOT. The balanced function $f(x)=x\oplus1$, case (19), flips the
+target when $x=0$, which is a CNOT followed by an unconditional $X$ on
+the target. We checked all four circuits against the matrices of $U_f$.
+
+\paragraph{Checks.} Using phase kickback: with the target in $\ket-$, each
+oracle reduces to a gate on the input qubit: $\mathbb{I}$, $-\mathbb{I}$,
+$Z$ and $-Z$ respectively, since $X\ket-=-\ket-$ and a CNOT onto $\ket-$
+kicks back $Z$ to its control. The Hadamards then give
+$\hat H\mathbb{I}\hat H=\mathbb{I}$ and $\hat HZ\hat H=X$ (II.A.2), so the
+input qubit ends in $\ket0$, $-\ket0$, $\ket1$ and $-\ket1$. This matches
+the decision rule of part 2: outcome 0 for both constant functions and
+outcome 1 for both balanced ones, which our simulation of the full
+circuit reproduces.
+
+\subsubsection{Circuits for the Two-Bit Oracles}
+
+With the input $x=x_1x_2$ read as $x=2x_1+x_2$, each row of Eq.~(20)
+is a function on two bits. Writing each as a formula in $x_1$ and $x_2$
+gives the circuit directly, since a CNOT from $x_i$ adds $x_i$ to the
+target and an $X$ adds 1:
+\begin{center}
+\begin{tabular}{c c c}
+$f(0)f(1)f(2)f(3)$ & $f(x_1,x_2)$ & gates on the target \\ \hline
+0000 & $0$ & none \\
+1111 & $1$ & $X$ \\
+0011 & $x_1$ & CNOT from $x_1$ \\
+0101 & $x_2$ & CNOT from $x_2$ \\
+0110 & $x_1\oplus x_2$ & CNOTs from $x_1$ and $x_2$ \\
+1001 & $x_1\oplus x_2\oplus1$ & CNOTs from $x_1$ and $x_2$, then $X$ \\
+1010 & $x_2\oplus1$ & CNOT from $x_2$, then $X$ \\
+1100 & $x_1\oplus1$ & CNOT from $x_1$, then $X$
+\end{tabular}
+\end{center}
+The most involved case, 1001, is
+\begin{center}
+\begin{quantikz}
+\lstick{$x_1$} & \ctrl{2} & \qw      & \qw      & \qw \\
+\lstick{$x_2$} & \qw      & \ctrl{1} & \qw      & \qw \\
+\lstick{$y$}   & \targ{}  & \targ{}  & \gate{X} & \qw
+\end{quantikz}
+\end{center}
+and the other seven are obtained by deleting gates from it. Every
+balanced function on two bits has the affine form
+$f=a_1x_1\oplus a_2x_2\oplus c$ with $(a_1,a_2)\ne(0,0)$. There are three
+nonzero choices of $(a_1,a_2)$ and two of $c$, which accounts for all six
+balanced rows, so CNOTs and a single $X$ suffice and no Toffoli gate is
+needed.
+
+\paragraph{Checks.} Using phase kickback again: with the target in $\ket-$, the $X$
+contributes only a global sign, and each CNOT kicks a $Z$ back onto its
+control. The oracle therefore acts on the register as
+$\pm Z_1^{a_1}Z_2^{a_2}$, and the Hadamard layer turns this into
+$X_1^{a_1}X_2^{a_2}$, so the register ends in $\ket{a_1a_2}$. Our
+simulation of all eight oracles in the full circuit gives outcome 00
+with certainty for the constant rows and the outcomes 10, 01 and 11 for
+$x_1$, $x_2$ and $x_1\oplus x_2$ and their complements. The measured
+string is the coefficient vector $(a_1,a_2)$, which is the
+Bernstein--Vazirani problem solved by the same circuit (KLM Exercise
+7.1.1). For three or more
+input bits some balanced functions are not affine, such as the majority
+function on three bits, and their oracles need Toffoli gates.
+
+
+\setcounter{subsection}{3}
+\subsection{Quantum Fourier Transform Identity}
+
+\setcounter{subsubsection}{0}
+\subsubsection{Product Form of the QFT}
+
+Write $k=\sum_{l=1}^{n}k_l2^{n-l}$. The phase in Eq.~(21) then factors,
+$e^{2\pi ixk/2^n}=\prod_{l=1}^n e^{2\pi i x k_l/2^l}$, and the sum over
+$k$ becomes a sum over each bit $k_l$ separately:
+$$\mathrm{QFT}\ket x=\bigotimes_{l=1}^{n}\frac{1}{\sqrt2}\sum_{k_l=0}^{1}e^{2\pi ixk_l/2^l}\ket{k_l}
+=\bigotimes_{l=1}^{n}\frac{\ket0+e^{2\pi ix/2^l}\ket1}{\sqrt2}.$$
+Write $x$ in binary with bits $x_1$ to $x_n$. Dividing by $2^l$ moves the
+binary point $l$ places, so the integer part drops out
+($e^{2\pi i\cdot\text{integer}}=1$) and only the fraction made of the last
+$l$ bits, $x_{n-l+1}$ to $x_n$, survives. So factor $l=1$ carries $0.x_n$
+and factor $l=n$ carries all $n$ bits, which is Eq.~(22). The output is a
+product state, so the QFT creates no entanglement from a basis state.
+Each qubit only acquires a relative phase set by the input bits. For
+$n=1$ the identity reads $\mathrm{QFT}\ket x=(\ket0+(-1)^x\ket1)/\sqrt2=H\ket x$.
+
+\subsubsection{Circuits for One, Two and Three Qubits}
+
+A Hadamard on bit $x_j$ produces $(\ket0+e^{2\pi i(0.x_j)}\ket1)/\sqrt2$,
+since $e^{i\pi x_j}=(-1)^{x_j}$. The remaining digits of a factor are
+added by controlled phase gates $R_k=\mathrm{diag}(1,e^{2\pi i/2^k})$,
+which add $x_m/2^k$ to the binary fraction when control bit $x_m$ is 1.
+Qubit $j$ therefore gets a Hadamard and then $R_2$, $R_3$ and so on,
+controlled by $x_{j+1}$ up to $x_n$, so it ends up with the phase built
+from bits $x_j$ to $x_n$. That is the factor Eq.~(22) places on output
+qubit $n-j+1$, so a final reversal of the qubit order completes the
+transform (N\&C 5.1).
+
+For $n=1$ the circuit is a single $H$. For $n=2$ it is $H$ on qubit 1,
+$R_2=S$ controlled by qubit 2, $H$ on qubit 2, and a SWAP. For $n=3$:
+\begin{center}
+\begin{quantikz}
+\lstick{$\ket{x_1}$} & \gate{H} & \gate{R_2} & \gate{R_3} & \qw      & \qw        & \qw      & \swap{2}  & \qw \\
+\lstick{$\ket{x_2}$} & \qw      & \ctrl{-1}  & \qw        & \gate{H} & \gate{R_2} & \qw      & \qw       & \qw \\
+\lstick{$\ket{x_3}$} & \qw      & \qw        & \ctrl{-2}  & \qw      & \ctrl{-1}  & \gate{H} & \targX{}  & \qw
+\end{quantikz}
+\end{center}
+The circuit uses $n(n+1)/2$ gates plus $\lfloor n/2\rfloor$ SWAPs, so its
+cost grows as $n^2$, against $n2^n$ operations for the classical fast
+Fourier transform of the same $2^n$ amplitudes. The script below builds
+these circuits from single gates and confirms that they equal the matrix
+of Eq.~(21) for $n=1,2,3$.
+
+Because a controlled phase gate is symmetric in its two qubits, each
+qubit can be measured as soon as it is finished and its rotations on
+later qubits replaced by classically controlled ones. Chiaverini
+\emph{et al.} used this semiclassical QFT, the same feedforward idea as
+in II.B.2, on three trapped $^9$Be$^+$ ions~\cite{chiaverini2005}.
+\begin{verbatim}
+import numpy as np
+from functools import reduce
+
+I = np.eye(2)
+H = np.array([[1, 1], [1, -1]])/np.sqrt(2)
+P0, P1 = np.diag([1, 0]), np.diag([0, 1])
+R = lambda k: np.diag([1, np.exp(2j*np.pi/2**k)])
+
+def op(n, gates):              # gates = {qubit: matrix}, 0 = leftmost
+    return reduce(np.kron, [gates.get(q, I) for q in range(n)])
+
+def controlled(n, c, t, U):              # U on qubit t when qubit c is 1
+    return op(n, {c: P0}) + op(n, {c: P1, t: U})
+
+def qft_circuit(n):
+    U = np.eye(2**n)
+    for q in range(n):
+        U = op(n, {q: H}) @ U
+        for k, c in enumerate(range(q + 1, n), start=2):
+            U = controlled(n, c, q, R(k)) @ U
+    # reverse the qubit order (the SWAPs at the end)
+    rev = [int(format(i, f"0{n}b")[::-1], 2) for i in range(2**n)]
+    return U[rev, :]
+
+for n in [1, 2, 3]:
+    N = 2**n
+    F = np.exp(2j*np.pi*np.outer(range(N), range(N))/N)/np.sqrt(N)  # Eq. (21)
+    print(n, "circuit = Eq. (21):", np.allclose(qft_circuit(n), F))
+\end{verbatim}
 
 
 \setcounter{section}{2}
 \section{Quantum Information Phenomena}
+\setcounter{subsection}{0}
+\subsection{Uncertainty Principle and Enhanced Sensing}
+
+\setcounter{subsubsection}{0}
+\subsubsection{The Robertson Uncertainty Relation}
+
+Define the shifted operators $\hat A'=\hat A-\bar A$ and
+$\hat B'=\hat B-\bar B$, which are Hermitian and have the same commutator
+as $\hat A$ and $\hat B$, and the vectors
+$\ket u=\hat A'\ket\psi$ and $\ket v=\hat B'\ket\psi$. Their norms are
+the variances, $\braket{u|u}=\Delta(\hat A)^2$ and
+$\braket{v|v}=\Delta(\hat B)^2$, so the Cauchy--Schwarz inequality gives
+$$\Delta(\hat A)^2\,\Delta(\hat B)^2\ \ge\ |\braket{u|v}|^2=|\langle\hat A'\hat B'\rangle|^2 .$$
+Splitting the product into its commutator and anticommutator,
+$\hat A'\hat B'=\tfrac12[\hat A,\hat B]+\tfrac12\{\hat A',\hat B'\}$. The
+commutator of two Hermitian operators is anti-Hermitian, so its
+expectation value is purely imaginary, while the anticommutator is
+Hermitian and has a real expectation value. The two parts are the
+imaginary and real parts of $\langle\hat A'\hat B'\rangle$, and
+$$|\langle\hat A'\hat B'\rangle|^2=\tfrac14|\langle[\hat A,\hat B]\rangle|^2
++\tfrac14\langle\{\hat A',\hat B'\}\rangle^2\ \ge\ \tfrac14|\langle[\hat A,\hat B]\rangle|^2 .$$
+Taking the square root gives Eq.~(23) (N\&C Box 2.4). Keeping the
+anticommutator term gives the stronger Schr\"odinger form of the
+relation. For $[\hat x,\hat p]=i\hbar$ the right-hand side is $\hbar/2$
+for every state, which is the familiar $\Delta x\,\Delta p\ge\hbar/2$.
+
+The relation is about preparation: it bounds the spreads of $\hat A$ and
+$\hat B$ measured on separate copies of the same state, not the
+precision of a single measurement. Equality requires $\ket v\propto\ket u$ with an imaginary
+constant, so that the Cauchy--Schwarz step is tight and the
+anticommutator term vanishes. The oscillator ground state of I.E.1 meets
+this condition, with $\Delta\bar x\,\Delta\bar p=\tfrac12$.
+
+\paragraph{Checks.} For a qubit, $[X,Y]=2iZ$ gives $\Delta X\,\Delta Y\ge|\langle Z\rangle|$.
+In $\ket0$, $\langle Z\rangle=1$ and $\Delta X=\Delta Y=1$, so the bound
+is saturated. In $\ket+$, $\Delta X=0$ and $\langle Z\rangle=0$, so the
+bound is $0$ even though $X$ and $Y$ do not commute. Unlike the
+position--momentum case, the bound for spin depends on the state,
+because the commutator is an operator. Numerically, the inequality held
+for $10^4$ random states and random Hermitian pairs in dimensions 2 to 4,
+with smallest slack $3\times10^{-7}$.
+
+The bound $\Delta X\,\Delta Y\ge|\langle Z\rangle|$ fixes only the
+product of the two spreads, so the uncertainty can be moved from one
+component to the other. For $N$ spins this redistribution is spin
+squeezing, which lowers the noise in the component that carries the
+signal in Ramsey spectroscopy and atomic clocks~\cite{wineland1992}.
+
+\setcounter{subsection}{1}
+\subsection{No-Cloning Theorem}
+
+The no-cloning theorem states that no unitary $U_{\mathrm{xerox}}$
+satisfies $U_{\mathrm{xerox}}\ket\psi\ket0=\ket\psi\ket\psi$ for an
+arbitrary unknown state $\ket\psi$. Classical bits can be copied freely,
+so the theorem marks a sharp line between classical and quantum
+information.
+
+\setcounter{subsubsection}{0}
+\subsubsection{A Copier for Basis States}
+
+The CNOT, with the state to be copied as control and a blank qubit in
+$\ket0$ as target, copies both basis states:
+$$U_{\mathrm{xerox}}=\mathrm{CNOT},\qquad
+\mathrm{CNOT}\ket0\ket0=\ket0\ket0,\qquad\mathrm{CNOT}\ket1\ket0=\ket1\ket1.$$
+This is the reversible copy step used to uncompute garbage in KLM 1.5,
+and the same circuit writes parity onto the ancilla in IV.C.3(b).
+
+For a superposition $\ket\psi=\alpha\ket0+\beta\ket1$, linearity fixes
+the output completely, since the CNOT acts on each term separately:
+$$\mathrm{CNOT}(\alpha\ket0+\beta\ket1)\ket0=\alpha\ket{00}+\beta\ket{11}.$$
+Two copies of $\ket\psi$ would be
+$$\ket\psi\ket\psi=\alpha^2\ket{00}+\alpha\beta\ket{01}+\alpha\beta\ket{10}+\beta^2\ket{11}.$$
+The two agree only when $\alpha\beta=0$, i.e.\ when $\ket\psi$ is already
+a basis state. For any other input the CNOT produces an entangled state;
+for $\ket+$ it produces the Bell state $\ket{\Phi^+}$. Each output qubit
+on its own is in the mixed state
+$$\rho=|\alpha|^2\ket0\bra0+|\beta|^2\ket1\bra1,$$
+which reproduces the $Z$-measurement statistics of $\ket\psi$ but has
+lost the coherences that carry the relative phase (glossary, pure vs.\
+mixed states); for $\ket+$ each qubit is $\mathbb{I}/2$ and carries no
+information about the phase at all. The CNOT copies the $Z$ value of the
+input, which is classical information, and nothing more.
+
+\paragraph{Checks.} For $\alpha=0.6$, $\beta=0.8$ the CNOT output is
+$(0.6,0,0,0.8)^T$, while two copies would be $(0.36,0.48,0.48,0.64)^T$.
+The reduced state of either output qubit is $\mathrm{diag}(0.36,0.64)$,
+with no off-diagonal terms. We confirmed these values numerically.
+
+\subsubsection{Proof by Contradiction}
+
+Suppose some unitary $U$ copies two states $\ket\psi$ and $\ket\varphi$:
+$$U\ket\psi\ket0=\ket\psi\ket\psi,\qquad U\ket\varphi\ket0=\ket\varphi\ket\varphi.$$
+Unitaries preserve inner products (I.C.1). Taking the inner product of
+the two inputs and of the two outputs,
+$$\braket{\varphi|\psi}\braket{0|0}=\braket{\varphi|\psi}^2
+\quad\Rightarrow\quad\braket{\varphi|\psi}\big(1-\braket{\varphi|\psi}\big)=0,$$
+so $\braket{\varphi|\psi}$ is either 0 or 1. A single copier can therefore
+copy only states that are identical or orthogonal. Taking $\ket0$ and
+$\ket+$, with $\braket{0|+}=1/\sqrt2$, gives
+$\frac{1}{\sqrt2}=\frac12$, a contradiction. No unitary copies an
+arbitrary state.
+
+Part 1 shows the same contradiction from linearity. A copier for
+$\ket0$ and $\ket1$ must send $\ket+\ket0$ to
+$(\ket{00}+\ket{11})/\sqrt2$, because $\ket+$ is a superposition of the
+two, yet a copier for $\ket+$ must output $\ket+\ket+$, which is a
+different state.
+
+Two generalizations close the obvious loopholes. A blank qubit in some
+other state $\ket s$ changes nothing, since $\braket{s|s}=1$. An
+environment that is allowed to change, with
+$U\ket\psi\ket0\ket e=\ket\psi\ket\psi\ket{e_\psi}$, gives
+$|\braket{\varphi|\psi}|=|\braket{\varphi|\psi}|^2\,|\braket{e_\varphi|e_\psi}|\le|\braket{\varphi|\psi}|^2$,
+which again allows only overlaps of 0 or 1. The theorem was published
+in 1982 by Wootters and Zurek~\cite{wootters1982} and independently by
+Dieks~\cite{dieks1982}. The proof also shows what is allowed: a known set
+of mutually orthogonal states can be copied, which is all the CNOT of
+part 1 does.
+
+\subsubsection{Physical Implications}
+
+\paragraph{State tomography.} A single copy of an unknown state yields
+one measurement outcome in one basis, whereas with a cloner one instance
+would be enough to measure every Pauli string and reconstruct the
+state. Since copies cannot be made, tomography needs an ensemble of
+independently prepared copies, $3^n$ measurement settings of them for
+$n$ qubits (IV.A.1). The cost of learning a quantum state is set by
+no-cloning.
+
+\paragraph{The uncertainty principle.} $X$ and $Z$ do not commute (I.D.2),
+so no single measurement gives sharp values of both, but a cloner would
+evade this limit since one copy could be measured in $X$ and another in $Z$,
+and repeated cloning would give both values to any precision. The
+uncertainty relation for incompatible observables thus relies on
+no cloning to be a statement about what can be learned from one system.
+
+\paragraph{Quantum error correction.} Classical error correction copies
+a bit, $0\to000$, and takes a majority vote. Copying a qubit is
+forbidden, but the entangling map of part 1 extends to
+$\alpha\ket0+\beta\ket1\to\alpha\ket{000}+\beta\ket{111}$, the bit-flip
+code (N\&C 10.1.1). The redundancy lives in correlations, and errors are
+found by parity measurements that reveal nothing about $\alpha$ or
+$\beta$ (glossary, quantum measurement).
+
+\paragraph{Cryptography.} In the BB84 protocol, Alice encodes key bits in
+states chosen at random from two non-orthogonal bases~\cite{bb84}. An
+eavesdropper cannot copy them and keep a copy for later, and any
+measurement she makes in the wrong basis disturbs the states. Alice and
+Bob detect the disturbance by comparing a random subset of their bits,
+so the security of the key follows from no-cloning itself, with no
+assumption about the computing power of the eavesdropper.
+
+\subsubsection{Superluminal Signaling with a Cloner}
+
+Alice and Bob share $\ket{\Phi^+}$ and are far apart. Alice encodes one
+bit in her choice of measurement basis: $Z$ for 0, $X$ for 1. If she
+measures $Z$, Bob's qubit collapses to $\ket0$ or $\ket1$ at random; if
+she measures $X$, it collapses to $\ket+$ or $\ket-$ at random. Without
+cloning, Bob cannot tell which happened. Averaged over Alice's unknown
+outcome, his qubit is
+$$\tfrac12\ket0\bra0+\tfrac12\ket1\bra1=\tfrac12\ket+\bra++\tfrac12\ket-\bra-=\frac{\mathbb{I}}{2}$$
+in both cases (glossary, \emph{Only $\rho$ is physical}), so no
+measurement on his side carries Alice's bit.
+
+With a cloner, Bob makes $N$ copies of his qubit and measures all of
+them in $Z$. If Alice measured $Z$, his qubit is a $Z$ eigenstate and all
+$N$ results agree. If she measured $X$, each copy is $\ket\pm$ and each
+$Z$ result is an independent coin flip, so all $N$ agree with probability
+only $2\cdot2^{-N}=2^{1-N}$. Bob decodes 0 if all results agree and 1
+otherwise, so his error probability is at most $2^{1-N}$, which is $0.06$
+for $N=5$ and $2\times10^{-6}$ for $N=20$, and the bit arrives as soon
+as Alice measures, however far apart they are. That's
+faster-than-light signaling, which relativity doesn't allow. Since entanglement alone gives Bob
+$\mathbb{I}/2$ in both cases, the forbidden ingredient is the cloner.
+
+The same conclusion follows from linearity at the level of density
+matrices. The two ensembles above have the same density matrix, but a
+cloner would map them to different two-copy states:
+$$\tfrac12(\ket{00}\bra{00}+\ket{11}\bra{11})
+\qquad\text{vs.}\qquad
+\tfrac12(\ket{++}\bra{++}+\ket{--}\bra{--}),$$
+which give $\langle Z\otimes Z\rangle=1$ and $0$. No linear map sends one
+density matrix to two different outputs, so a cloner would have to be
+nonlinear, while every quantum operation is linear in $\rho$.
+
 \setcounter{subsection}{3}
 \subsection{Quantum Gate Teleportation and Compilation}
+
+\setcounter{subsubsection}{0}
+\subsubsection{Teleporting a \texorpdfstring{$T$}{T} Gate}
+
+The circuit of Eq.~(27) applies a rotation to an unknown qubit using
+only a CNOT, a computational-basis measurement and corrections conditioned
+on the outcome, provided a resource state $\ket\chi$ is available. With
+$\theta=\pi/4$ the rotation is the $T$ gate and every correction is a
+Clifford gate, which is why this construction matters for fault
+tolerance.
+\begin{center}
+\begin{quantikz}
+\lstick{$\ket\psi$} & \targ{}   & \meter{} \vcw{1} & \cw \vcw{1} \\
+\lstick{$\ket\chi$} & \ctrl{-1} & \gate{X}         & \gate{R_z(2\theta)} & \qw \rstick{$R_z(\theta)\ket\psi$}
+\end{quantikz}
+\end{center}
+Both corrections act only when the measurement returns 1.
+
+We use $R_z(\theta)=e^{-i\theta Z/2}=\mathrm{diag}(e^{-i\theta/2},e^{i\theta/2})$,
+take the data qubit as $\ket\psi=\alpha\ket0+\beta\ket1$ on the top wire,
+and write the resource as
+$\ket\chi=R_z(\theta)\ket+=(e^{-i\theta/2}\ket0+e^{i\theta/2}\ket1)/\sqrt2$.
+The CNOT is controlled by the resource and writes $x\oplus c$ into the
+data wire, where $x$ is the data bit and $c$ the resource bit. Grouping the
+four terms by the value left on the data wire gives
+\begin{align*}
+\ket\psi\ket\chi\ \longrightarrow\
+&\tfrac{1}{\sqrt2}\ket0\big(\alpha e^{-i\theta/2}\ket0+\beta e^{i\theta/2}\ket1\big)
++\tfrac{1}{\sqrt2}\ket1\big(\beta e^{-i\theta/2}\ket0+\alpha e^{i\theta/2}\ket1\big)\\
+=\ &\tfrac{1}{\sqrt2}\ket0\,R_z(\theta)\ket\psi
++\tfrac{1}{\sqrt2}\ket1\,X R_z(-\theta)\ket\psi .
+\end{align*}
+Each outcome has probability $1/2$ for every $\ket\psi$, so the
+measurement reveals nothing about the data. Outcome 0 leaves
+$R_z(\theta)\ket\psi$ on the lower wire with no correction. Outcome 1
+leaves $XR_z(-\theta)\ket\psi$, and the correction $X$ followed by
+$R_z(2\theta)$ turns it into $R_z(2\theta)R_z(-\theta)\ket\psi=R_z(\theta)\ket\psi$.
+The data ends up on the qubit that held the resource, which is why this
+is called one-bit teleportation. The rotation gets through because $R_z$
+is diagonal and commutes with the CNOT control, and the sign flips for
+outcome 1 because $XR_z(\theta)X=R_z(-\theta)$.
+
+For $\theta=\pi/4$,
+$$R_z(\pi/4)=e^{-i\pi/8}\,T,\qquad R_z(\pi/2)=e^{-i\pi/4}\,S,$$
+so up to global phases the circuit applies $T$, and the correction for
+outcome 1 is $SX$. The resource $T\ket+$ is the state usually called a
+magic state. The data qubit itself only meets a CNOT, a $Z$ measurement
+and the Clifford gates $X$ and $S$, and the non-Clifford part of the
+operation is carried entirely by the resource.
+
+Without $T$, $H$ and $S$ only give the 24-element Clifford group, which a
+classical computer can simulate efficiently (Gottesman--Knill, N\&C
+10.5.4); with it, $\{H,T\}$ approximates any rotation (N\&C 4.5.3).
+
+Fault tolerance runs the other way. In the Steane code the Clifford
+gates are transversal, one physical gate per qubit of the block, so a
+single fault cannot spread, but the $T$ gate is not. N\&C 10.6.2 builds
+the fault-tolerant $T$ gate from exactly this circuit: the magic state
+is prepared ahead of time, checked and discarded if it fails, as with
+the CNOT resource in III.D.2.
+
+\paragraph{Checks.} At $\theta=0$ the resource is $\ket+$, both corrections
+reduce to $X$ and the identity, and the circuit teleports $\ket\psi$
+unchanged. At $\theta=\pi/2$ the circuit applies $S$, and the correction
+$R_z(\pi)$ is the Pauli $Z$ up to phase. The pattern $T\to S\to Z$, in
+which each gate needs a correction one level down, is the hierarchy
+introduced by Gottesman and Chuang~\cite{gottesman1999}. For a generic
+$\theta$ the correction $R_z(2\theta)$ is itself a non-Clifford rotation,
+so the construction only helps when the hierarchy ends in Clifford gates.
+We also simulated the circuit for random inputs with $\theta=\pi/4$ and
+$\theta=0.7$. Both outcomes occurred with probability $0.500$, and the
+corrected output matched $R_z(\theta)\ket\psi$ with fidelity $1.000000$ in
+every case.
+\begin{verbatim}
+import numpy as np
+
+X = np.array([[0, 1], [1, 0]])
+Rz = lambda t: np.diag([np.exp(-1j*t/2), np.exp(1j*t/2)])
+# CNOT controlled by the resource (second qubit)
+CNOT = np.kron(np.eye(2), np.diag([1, 0])) + np.kron(X, np.diag([0, 1]))
+
+rng = np.random.default_rng(1)
+for theta in [np.pi/4, 0.7]:
+    psi = rng.normal(size=2) + 1j*rng.normal(size=2)
+    psi /= np.linalg.norm(psi)
+    chi = Rz(theta) @ np.array([1, 1])/np.sqrt(2)
+    state = (CNOT @ np.kron(psi, chi)).reshape(2, 2)  # [data bit, resource]
+    for m in [0, 1]:
+        p = np.linalg.norm(state[m])**2
+        out = state[m]/np.sqrt(p)
+        if m == 1:
+            out = Rz(2*theta) @ X @ out                  # corrections
+        fid = abs(np.vdot(Rz(theta) @ psi, out))**2
+        print(f"theta={theta:.3f} m={m} p={p:.3f} fidelity={fid:.6f}")
+\end{verbatim}
+
 \setcounter{subsubsection}{1}
 \subsubsection{Fail-Safe CNOT (KLM 5.3 and Exercise 5.3.1)}
 
@@ -1153,7 +2414,19 @@ the correct output for the input
 $(\alpha_0\ket0+\alpha_1\ket1)(\beta_0\ket0+\beta_1\ket1)$. In this form
 the CNOT still acts on the data, so nothing has been gained yet.
 
-% Circuit: Step 1 (add later)
+\begin{center}
+\begin{quantikz}[row sep=0.22cm, column sep=0.3cm]
+\lstick{1: $\ket{c}$} & \qw      & \qw      & \ctrl{1}  & \gate{H} & \meter{} & \cw \rstick{$m_1$} \\
+\lstick{2: $\ket0$}   & \gate{H} & \ctrl{1} & \targ{}   & \qw      & \meter{} & \cw \rstick{$m_2$} \\
+\lstick{3: $\ket0$}   & \qw      & \targ{}  & \qw       & \qw      & \gate{X^{m_2}} & \gate{Z^{m_1}} & \ctrl{1} & \qw \rstick[2]{$\mathrm{CNOT}\ket{c}\ket{t}$} \\
+\lstick{4: $\ket0$}   & \gate{H} & \ctrl{1} & \qw       & \qw      & \gate{X^{m_4}} & \gate{Z^{m_3}} & \targ{}  & \qw \\
+\lstick{5: $\ket0$}   & \qw      & \targ{}  & \targ{}   & \qw      & \meter{} & \cw \rstick{$m_4$} \\
+\lstick{6: $\ket{t}$} & \qw      & \qw      & \ctrl{-1} & \gate{H} & \meter{} & \cw \rstick{$m_3$}
+\end{quantikz}
+
+Step 1: both inputs are teleported onto wires 3 and 4, corrected, and
+then $\mathrm{CNOT}_{34}$ acts on the data.
+\end{center}
 
 \paragraph{Step 2: move the CNOT onto the resource.} Just before the
 corrections, insert $\mathrm{CNOT}\,\mathrm{CNOT}=\mathbb{I}$ on wires
@@ -1170,8 +2443,6 @@ resource and prepare $\ket{\chi}$ again; the data is never touched. What
 remains on the data side is the set of Pauli corrections between two
 CNOTs, and the next step shows that this combination is itself a set of
 Pauli corrections.
-
-% Circuit: final fail-safe CNOT (add later)
 
 \paragraph{Step 3: classical logic (Exercise 5.3.1).} With wire 3 as
 control and wire 4 as target, we need new bits $m_i'$ such that
@@ -1197,13 +2468,68 @@ Reordering $Z$ past $X$ produces a sign $(-1)^{m_2m_3}$ on each of the two
 wires, and the two signs cancel. The classical logic is therefore
 $$m_1'=m_1\oplus m_3,\quad m_2'=m_2,\quad m_3'=m_3,\quad m_4'=m_2\oplus m_4.$$
 
+\paragraph{Final circuit.} Putting the three steps together, the only
+CNOT that can fail is $\mathrm{CNOT}_{34}$ inside the dashed box, which
+acts on the resource before any data arrives. The data wires only see
+Bell measurements, and wires 3 and 4 receive Pauli corrections set by
+the updated bits $m_i'$:
+\begin{center}
+\begin{quantikz}[row sep=0.22cm, column sep=0.3cm]
+\lstick{1: $\ket{c}$} & \qw      & \qw      & \qw      & \ctrl{1}  & \gate{H} & \meter{} & \cw \rstick{$m_1$} \\
+\lstick{2: $\ket0$}   & \gate{H}\gategroup[4,steps=3,style={dashed,rounded corners,inner xsep=2pt},background]{} & \ctrl{1} & \qw      & \targ{}   & \qw      & \meter{} & \cw \rstick{$m_2$} \\
+\lstick{3: $\ket0$}   & \qw      & \targ{}  & \ctrl{1} & \qw       & \qw      & \gate{X^{m_2'}} & \gate{Z^{m_1'}} & \qw \rstick[2]{$\mathrm{CNOT}\ket{c}\ket{t}$} \\
+\lstick{4: $\ket0$}   & \gate{H} & \ctrl{1} & \targ{}  & \qw       & \qw      & \gate{X^{m_4'}} & \gate{Z^{m_3'}} & \qw \\
+\lstick{5: $\ket0$}   & \qw      & \targ{}  & \qw      & \targ{}   & \qw      & \meter{} & \cw \rstick{$m_4$} \\
+\lstick{6: $\ket{t}$} & \qw      & \qw      & \qw      & \ctrl{-1} & \gate{H} & \meter{} & \cw \rstick{$m_3$}
+\end{quantikz}
+
+Fail-safe CNOT. The dashed box prepares $\ket\chi$ and is repeated until
+$\mathrm{CNOT}_{34}$ succeeds.
+\end{center}
+
 \paragraph{Checks.} For the outcomes $0010$ the rule gives $1010$: a $Z$
 on the target becomes $Z$ on both wires. Computed directly, the sandwich
 $\mathrm{CNOT}\,Z_4\,\mathrm{CNOT}$ acts as
 $$\ket{00},\ket{01},\ket{10},\ket{11}\ \to\ +\ket{00},-\ket{01},-\ket{10},+\ket{11},$$
 which is $\mathrm{diag}(1,-1,-1,1)=Z\otimes Z$. We also checked the general rule
 numerically for all 16 outcome strings; the two sides agree exactly,
-including the sign.
+including the sign. The script below simulates the full six-wire final
+circuit for random inputs $\ket{c}$ and $\ket{t}$. Every outcome string
+has probability $1/16$, and after the corrections wires 3 and 4 match
+$\mathrm{CNOT}\ket{c}\ket{t}$ with fidelity $1.000000$ in all 16 cases.
+\begin{verbatim}
+import numpy as np
+from functools import reduce
+from itertools import product
+
+I, X, Z = np.eye(2), np.array([[0, 1], [1, 0]]), np.diag([1, -1])
+H = np.array([[1, 1], [1, -1]])/np.sqrt(2)
+P0, P1 = np.diag([1, 0]), np.diag([0, 1])
+op = lambda g: reduce(np.kron, [g.get(q, I) for q in range(1, 7)])
+cnot = lambda c, t: op({c: P0}) + op({c: P1, t: X})
+
+rng = np.random.default_rng(3)
+v = rng.normal(size=(2, 2)) + 1j*rng.normal(size=(2, 2))
+c, t = v[0]/np.linalg.norm(v[0]), v[1]/np.linalg.norm(v[1])
+k0 = np.array([1, 0])
+state = reduce(np.kron, [c, k0, k0, k0, k0, t])
+
+# |chi> (Bell pairs, CNOT_34), then Bell measurements on (1,2), (6,5)
+for U in [op({2: H}), cnot(2, 3), op({4: H}), cnot(4, 5), cnot(3, 4),
+          cnot(1, 2), op({1: H}), cnot(6, 5), op({6: H})]:
+    state = U @ state
+
+ideal = (np.kron(P0, I) + np.kron(P1, X)) @ np.kron(c, t)
+psi = state.reshape([2]*6)
+for m1, m2, m3, m4 in product([0, 1], repeat=4):
+    out = psi[m1, m2, :, :, m4, m3].reshape(4)          # wires 3 and 4
+    p = np.linalg.norm(out)**2
+    n1, n2, n3, n4 = m1 ^ m3, m2, m3, m2 ^ m4            # Step 3 logic
+    C3 = np.linalg.matrix_power(Z, n1) @ np.linalg.matrix_power(X, n2)
+    C4 = np.linalg.matrix_power(Z, n3) @ np.linalg.matrix_power(X, n4)
+    fid = abs(np.vdot(ideal, np.kron(C3, C4) @ out))**2/p
+    print(f"m = {m1}{m2}{m3}{m4}  p = {p:.4f}  fidelity = {fid:.6f}")
+\end{verbatim}
 
 The construction replaces a hard two-qubit gate on the data with an
 easier task: preparing and verifying the four-qubit state $\ket{\chi}$,
@@ -1212,6 +2538,74 @@ Bell measurements, Pauli gates and XOR logic on classical bits. This is
 the logic behind the linear-optics proposal of Knill, Laflamme and
 Milburn~\cite{klm2001}, in which entangling gates between photons succeed
 only probabilistically.
+
+\setcounter{subsubsection}{2}
+\subsubsection{Pauli Rotations and Parity}
+
+The operator $Z^{\otimes n}$ is diagonal in the computational basis, and
+on a basis state $\ket x$ with bits $x_1$ to $x_n$ each factor contributes
+$(-1)^{x_j}$, so
+$$Z^{\otimes n}\ket x=(-1)^{p(x)}\ket x,$$
+where $p(x)$ is the XOR of all the bits, i.e.\ the number of ones mod 2. The rotation therefore acts as
+$$e^{-iZ^{\otimes n}t}\ket x=e^{-i(-1)^{p(x)}t}\ket x ,$$
+which gives phase $e^{-it}$ to even-parity states and $e^{+it}$ to
+odd-parity states. This is the action of $e^{-iZt}$ on a single qubit that
+holds the bit $p(x)$. Any circuit that first computes the parity onto one
+qubit, then applies a single-qubit $Z$ rotation to it, and finally
+uncomputes the parity therefore implements the $n$-qubit rotation. The
+parity circuit $U_p$ of IV.B.3 does the computing step with an auxiliary
+qubit. Eq.~(28) does it in place.
+
+Circuit (28) on three qubits reads
+\begin{center}
+\begin{quantikz}
+\lstick{1} & \ctrl{1} & \qw      & \qw                & \qw      & \ctrl{1} & \qw \\
+\lstick{2} & \targ{}  & \ctrl{1} & \qw                & \ctrl{1} & \targ{}  & \qw \\
+\lstick{3} & \qw      & \targ{}  & \gate{R_z(\theta)} & \targ{}  & \qw      & \qw
+\end{quantikz}
+\end{center}
+The first two CNOTs map
+$\ket{x_1,x_2,x_3}\to\ket{x_1,\,x_1\oplus x_2,\,x_1\oplus x_2\oplus x_3}$,
+so qubit 3 holds $p(x)$. With $R_z(\theta)=e^{-i\theta Z/2}$, the rotation
+multiplies the state by $e^{-i\theta(-1)^{p(x)}/2}$. The last two CNOTs
+are the first two in reverse order, and since each CNOT is its own
+inverse they restore $\ket{x_1,x_2,x_3}$. Every basis state picks up the
+phase $e^{-i\theta(-1)^{p(x)}/2}$ and nothing else, so
+$$U_{(28)}=e^{-i(\theta/2)\,Z\otimes Z\otimes Z},$$
+a Pauli rotation with $t=\theta/2$. For $n$ qubits the same ladder uses
+$2(n-1)$ CNOTs. Qubits on which the Pauli string has an identity factor
+are simply left out of the ladder, because they do not enter the parity.
+
+An arbitrary Pauli string $\hat P_{\mathbf v}$ is reached by a change of
+basis on each qubit. If $V$ is unitary and $VZV^\dagger=\sigma$, then
+$Ve^{-iZt}V^\dagger=e^{-i\sigma t}$, because the exponential of a
+conjugated operator is the conjugated exponential. The choices
+$$V_X=H\ \ (HZH=X),\qquad V_Y=SH\ \ (SHZHS^\dagger=Y),\qquad V_Z=I$$
+cover every factor. With $W=\bigotimes_j V_{v_j}$ we have
+$WZ^{\otimes n}W^\dagger=\hat P_{\mathbf v}$, so the circuit for
+$e^{-i\hat P_{\mathbf v}t}$ is $W^\dagger$ on each qubit, the CNOT ladder
+with $R_z(2t)$, and then $W$. In words, $H$ before and after each $X$
+factor, $HS^\dagger$ before and $SH$ after each $Y$ factor, and nothing
+for $Z$ factors. The basis changes rotate each Pauli factor into $Z$, so
+the parity that the ladder computes becomes the parity of the
+measurement outcomes of $\hat P_{\mathbf v}$.
+
+\paragraph{Checks.} For $n=1$ the ladder is empty and the circuit reduces to
+$R_z(\theta)=e^{-i(\theta/2)Z}$. For $\theta=2\pi$ the circuit gives
+$e^{-i\pi Z\otimes Z\otimes Z}=-I$, a global phase, as a full $2\pi$
+rotation of a single qubit also does. Numerically, with $\theta=0.83$, the
+circuit (28) agrees with $\exp(-i\theta\,ZZZ/2)$ to machine precision,
+the eight diagonal phases are $-0.415$ for even parity and $+0.415$ for
+odd parity, and the basis-changed circuits reproduce
+$\exp(-i\theta\,X\otimes Y\otimes Z/2)$ and, with qubit 2 removed from the
+ladder, $\exp(-i\theta\,Z\otimes I\otimes Z/2)$.
+
+This circuit is the building block of digital quantum simulation: a
+Hamiltonian written as a sum of Pauli strings is evolved by Trotter
+steps, with one such circuit per term per step. The CNOTs and basis
+changes are Clifford gates, so in a fault-tolerant machine the only
+non-Clifford part is the single $R_z(\theta)$, which is compiled into
+$H$ and $T$ gates, each $T$ supplied by the teleportation of III.D.1.
 
 \setcounter{section}{3}
 \section{Toward Quantum Simulation}
@@ -1250,7 +2644,7 @@ $\langle\mathbb{I}Z\rangle$. The number of distinct measurement
 ensembles is therefore
 $$N_{\mathrm{settings}}=3^n.$$
 
-\paragraph{Limiting case.} For $n=1$ there are 3 settings, giving
+\paragraph{Checks.} For $n=1$ there are 3 settings, giving
 $\langle X\rangle$, $\langle Y\rangle$ and $\langle Z\rangle$, the three
 components of the Bloch vector. Whether we count $4^n-1$ unknowns or
 $3^n$ settings, the cost of full tomography grows exponentially with $n$.
@@ -1292,8 +2686,7 @@ $$\mathrm{Tr}[(\rho\otimes\rho)\hat S]=\sum_{ij}\bra{i}\bra{j}(\rho\otimes\rho)\
 =\sum_{ij}\rho_{ij}\,\rho_{ji}=\mathrm{Tr}\,\rho^2.$$
 Without $\hat S$ the trace factorizes into
 $\mathrm{Tr}\,\rho\cdot\mathrm{Tr}\,\rho=1$. The SWAP crosses the indices,
-so the two copies multiply into a single matrix product. Nothing in this
-argument depends on the dimension. For $n$ qubits, $\hat S$ swaps the two
+so the two copies multiply into a single matrix product. For $n$ qubits, $\hat S$ swaps the two
 $n$-qubit registers and is a product of $n$ qubit-wise swaps. The same
 identity also explains the previous result: for one qubit,
 $P_-=\ket{\Psi^-}\bra{\Psi^-}=(\mathbb{I}-\hat S)/2$, so
@@ -1339,49 +2732,28 @@ Code:
 import numpy as np
 
 np.random.seed(1)
+H = np.array([[1, 1], [1, -1]])/np.sqrt(2)
 
-def random_rho(n):
-    # Random mixed state: rho = A A^dag / Tr(A A^dag)
+for n in [1, 2, 3]:
     d = 2**n
-    A = np.random.randn(d, d) + 1j * np.random.randn(d, d)
+    A = np.random.randn(d, d) + 1j*np.random.randn(d, d)
     rho = A @ A.conj().T
-    return rho / np.trace(rho)
-
-def swap(n):
-    # SWAP between two n-qubit registers: |i>|j> -> |j>|i>
-    d = 2**n
-    S = np.zeros((d*d, d*d))
+    rho /= np.trace(rho)                         # random mixed state
+    S = np.zeros((d*d, d*d))                     # SWAP: |i>|j> -> |j>|i>
     for i in range(d):
         for j in range(d):
             S[j*d + i, i*d + j] = 1
-    return S
-
-H = np.array([[1, 1], [1, -1]]) / np.sqrt(2)
-singlet = np.array([0, 1, -1, 0]) / np.sqrt(2)
-
-for n in [1, 2, 3]:
-    rho = random_rho(n)
-    d = 2**n
-    S = swap(n)
-    purity = np.real(np.trace(rho @ rho))
-    swap_trace = np.real(np.trace(np.kron(rho, rho) @ S))
-
-    # Hadamard test: ancilla |0>, H, controlled-SWAP, H, measure
-    I = np.eye(d*d)
-    CS = np.kron(np.diag([1, 0]), I) + np.kron(np.diag([0, 1]), S)
-    U = np.kron(H, I) @ CS @ np.kron(H, I)
-    anc0 = np.diag([1, 0])
-    state = U @ np.kron(anc0, np.kron(rho, rho)) @ U.conj().T
-    p0 = np.real(np.trace(np.kron(anc0, I) @ state))
-
-    print("n =", n, " Tr rho^2 =", round(purity, 6),
-          " Tr[(rho x rho) SWAP] =", round(swap_trace, 6),
-          " 2 P(0) - 1 =", round(2*p0 - 1, 6))
-
+    # Hadamard test: H, controlled-SWAP, H on the ancilla
+    Id = np.eye(d*d)
+    CS = np.kron(np.diag([1, 0]), Id) + np.kron(np.diag([0, 1]), S)
+    U = np.kron(H, Id) @ CS @ np.kron(H, Id)
+    out = U @ np.kron(np.diag([1, 0]), np.kron(rho, rho)) @ U.conj().T
+    p0 = np.trace(out[:d*d, :d*d]).real
+    print(n, np.trace(rho @ rho).real,
+          np.trace(np.kron(rho, rho) @ S).real, 2*p0 - 1)
     if n == 1:
-        s = np.real(singlet.conj() @ np.kron(rho, rho) @ singlet)
-        print("      <Psi-|rho x rho|Psi-> =", round(s, 6),
-              " (1 - Tr rho^2)/2 =", round((1 - purity)/2, 6))
+        s = np.array([0, 1, -1, 0])/np.sqrt(2)
+        print("   <Psi-|rho x rho|Psi-> =", (s @ np.kron(rho, rho) @ s).real)
 \end{verbatim}
 \setcounter{subsection}{1}
 \subsection{Projecting Spatial Parity}
@@ -1458,21 +2830,15 @@ $P_-$. As a check,
 $\hat E_0^\dagger\hat E_0+\hat E_1^\dagger\hat E_1=P_++P_-=\mathbb{I}$, so the
 probabilities sum to 1.
 
-\paragraph{Phase kickback.} If $\ket\psi$ is an eigenstate of SWAP with
-eigenvalue $e^{i\phi}=\pm1$, the controlled-SWAP leaves the system
-unchanged and puts the phase on the ancilla:
-$\frac{\ket0+\ket1}{\sqrt2}\to\frac{\ket0+e^{i\phi}\ket1}{\sqrt2}$, which
-is $\ket+$ for $\phi=0$ and $\ket-$ for $\phi=\pi$. The final Hadamard
-maps these to $\ket0$ and $\ket1$, so a single measurement distinguishes
-$\phi=0$ from $\phi=\pi$ with certainty. The structure is that of the
-two-beam-splitter interferometer, and of Deutsch's algorithm: the
-Hadamards play the beam splitters, and the controlled-SWAP is the phase
-shift in one arm. Triplets always give outcome 0, and the singlet always
-gives 1.
+\paragraph{Phase kickback.} For a SWAP eigenstate with eigenvalue
+$\pm1$, the controlled-SWAP leaves the system alone and kicks the sign
+onto the ancilla, turning $\ket+$ into $\ket\pm$, and the final Hadamard
+maps these to $\ket0$ and $\ket1$. This is the two-beam-splitter
+interferometer again, with the controlled-SWAP as the phase shift in one
+arm: triplets always give 0 and the singlet always gives 1.
 
 \paragraph{Gates.} A SWAP is three CNOTs, alternating in direction, and
-only the middle one has to be controlled. The controlled-SWAP (Fredkin
-gate) is therefore $\mathrm{CNOT}_{b\to a}$, a Toffoli with controls
+only the middle one has to be controlled. The controlled SWAP is therefore $\mathrm{CNOT}_{b\to a}$, a Toffoli with controls
 (anc, $a$) and target $b$, and $\mathrm{CNOT}_{b\to a}$. When the ancilla
 is 0, the outer CNOTs cancel; when it is 1, the three gates form a SWAP.
 The same measurement appears in the SWAP test for state overlap and in
@@ -1508,7 +2874,8 @@ $$N_{\min}=100,\qquad\Delta t=0.01.$$
 The leak per interval is $\sin^2\Delta t\approx\Delta t^2$, quadratic in
 time as the general derivation in the reading notes requires. The total
 leak is about $N\Delta t^2=1/N$, which goes to zero as $N$ grows:
-measuring more often suppresses the transition. This is the Zeno effect.
+measuring more often keeps the qubit from leaving, which is the Zeno
+effect.
 
 \setcounter{subsubsection}{1}
 \subsubsection{Symmetry Identification}
@@ -1551,7 +2918,7 @@ plt.ylabel("Probability")
 plt.ylim(-0.05, 1.05)
 plt.legend()
 plt.grid(alpha=0.3)
-plt.show()
+plt.savefig("symetry_identification.png", dpi=200)
 \end{verbatim}
 
 \paragraph{(b)} Both $\Phi$ states contain only $\ket{00}$ and $\ket{11}$,
@@ -1592,7 +2959,7 @@ On a grid with $\Delta t=0.0001$, the first crossing lies between 0.0710
 and 0.0711, so the probabilities stay within tolerance only until
 $$t_{\mathrm{limit}}\approx0.0710.$$
 
-The single-qubit error terms anticommute with $Z\otimes Z$, so they
+The single qubit error terms anticommute with $Z\otimes Z$, so they
 break the parity symmetry of IV.C.2 and move population into the $\Psi$
 states. The leak starts quadratically in $t$, but with matrix elements of
 order $\sqrt2$, it exceeds 1\% after a small fraction of the oscillation
@@ -1612,62 +2979,26 @@ import numpy as np
 import matplotlib.pyplot as plt
 from scipy.linalg import expm
 
-# Bell-basis order: Phi+, Phi-, Psi+, Psi-
-r = np.sqrt(2)
+r = np.sqrt(2)                  # Bell basis order: Phi+, Phi-, Psi+, Psi-
+H = np.array([[0, 1j, r, 0], [-1j, 0, -1j*r, 0],
+              [r, 1j*r, 0, -1j], [0, 0, 1j, 0]])
+ideal = lambda t: np.array([np.cos(t)**2, np.sin(t)**2, 0*t, 0*t]).T
 
-H = np.array([
-    [0,   1j,    r,      0],
-    [-1j, 0,    -1j*r,   0],
-    [r,   1j*r,  0,     -1j],
-    [0,   0,     1j,     0]
-], dtype=complex)
-
-# Start in Phi+
-psi0 = np.array([1, 0, 0, 0], dtype=complex)
+def plot_bell(curves, name):  # curves: (times, probs, label, style)
+    fig, axes = plt.subplots(2, 2, figsize=(9, 6))
+    for j, ax in enumerate(axes.flat):
+        for t, p, label, style in curves:
+            ax.plot(t, p[:, j], style, label=label)
+        ax.set_title(["Phi+", "Phi-", "Psi+", "Psi-"][j])
+        ax.set_xlabel("Time"); ax.set_ylabel("Probability"); ax.legend()
+    plt.tight_layout(); plt.savefig(name, dpi=200)
 
 times = np.linspace(0, 1.5, 15001)
-
-noisy = []
-ideal = []
-
-for t in times:
-    # Evolve the state with the noisy Hamiltonian
-    psi = expm(-1j * H * t) @ psi0
-
-    # Square each amplitude to get its probability
-    noisy.append(np.abs(psi)**2)
-
-    # Probabilities without noise
-    ideal.append([np.cos(t)**2, np.sin(t)**2, 0, 0])
-
-noisy = np.array(noisy)
-ideal = np.array(ideal)
-
-# Find the first time any probability differs by more than 0.01
-for i in range(len(times)):
-    differences = np.abs(noisy[i] - ideal[i])
-
-    if np.max(differences) > 0.01:
-        print("First sampled time outside tolerance:", times[i])
-        print("Last sampled time inside tolerance:", times[i-1])
-        break
-
-# Plot probabilities
-labels = ["Phi+", "Phi-", "Psi+", "Psi-"]
-
-fig, axes = plt.subplots(2, 2, figsize=(9, 6))
-
-for j, ax in enumerate(axes.flat):
-    ax.plot(times, noisy[:, j], label="Noisy")
-    ax.plot(times, ideal[:, j], "--", label="Ideal")
-    ax.set_title(labels[j])
-    ax.set_xlabel("Time")
-    ax.set_ylabel("Probability")
-    ax.legend()
-    ax.grid(alpha=0.3)
-
-plt.tight_layout()
-plt.show()
+noisy = np.array([np.abs(expm(-1j*H*t)[:, 0])**2 for t in times])
+err = np.abs(noisy - ideal(times)).max(axis=1)
+print("first sampled time outside 0.01:", times[np.argmax(err > 0.01)])
+plot_bell([(times, noisy, "Noisy", "-"),
+           (times, ideal(times), "Ideal", "--")], "3a_plots.png")
 \end{verbatim}
 
 \paragraph{(b)} The noiseless evolution stays in the positive-parity
@@ -1726,86 +3057,43 @@ smaller because it ignores the error accumulated between measurements.
 Bell-basis probabilities with 30 parity post-selections (solid) and the noiseless evolution (dashed).
 \end{center}
 
-Post-selection detects errors and discards the affected runs, with no
-correction step. It succeeds because the noise has to carry the state through odd
-parity, where the measurement can see it, before it does lasting damage.
+Post-selection doesn't correct anything, it just throws out the bad
+runs. It works because the noise has to push the state through odd
+parity, where the measurement catches it, before it can do lasting
+damage.
 
 Code:
 \begin{verbatim}
-import numpy as np
-import matplotlib.pyplot as plt
-from scipy.linalg import expm
-
-# Bell-basis order: Phi+, Phi-, Psi+, Psi-
-r = np.sqrt(2)
-
-H = np.array([
-    [0,   1j,    r,      0],
-    [-1j, 0,    -1j*r,   0],
-    [r,   1j*r,  0,     -1j],
-    [0,   0,     1j,     0]
-], dtype=complex)
-
-# Projector onto positive parity (keep Phi+ and Phi-)
-P = np.diag([1, 1, 0, 0])
-
-T = 1.5
-steps = 100  # time steps between measurements
+# H, ideal, expm and plot_bell as in part (a)
+P = np.diag([1, 1, 0, 0])               # keep Phi+ and Phi-
+T, steps = 1.5, 100                     # time steps between measurements
 
 def simulate(N):
-    dt = T / N
-    U = expm(-1j * H * dt / steps)
-    psi = np.array([1, 0, 0, 0], dtype=complex)
-    kept = 1
-    worst = 0
-    times = []
-    probs = []
+    U = expm(-1j*H*T/(N*steps))
+    psi, kept, ts, ps = np.eye(4)[0].astype(complex), 1, [], []
+    for k in range(1, N*steps + 1):
+        psi = U @ psi
+        ts.append(k*T/(N*steps)); ps.append(np.abs(psi)**2)
+        if k % steps == 0:  # parity measurement, keep the +1 runs
+            p_plus = np.linalg.norm(P @ psi)**2
+            kept *= p_plus
+            psi = P @ psi/np.sqrt(p_plus)
+    ts, ps = np.array(ts), np.array(ps)
+    return np.abs(ps - ideal(ts)).max(), kept, ts, ps
 
-    for k in range(N):
-        for s in range(steps):
-            psi = U @ psi
-            t = (k * steps + s + 1) * dt / steps
-            p = np.abs(psi)**2
-            ideal = [np.cos(t)**2, np.sin(t)**2, 0, 0]
-            worst = max(worst, np.max(np.abs(p - ideal)))
-            times.append(t)
-            probs.append(p)
-
-        # Measure parity, keep the +1 runs and renormalize
-        p_plus = np.sum(np.abs(P @ psi)**2)
-        kept = kept * p_plus
-        psi = P @ psi / np.sqrt(p_plus)
-
-    return worst, kept, np.array(times), np.array(probs)
-
-# Find the fewest measurements that meet both goals
-for N in range(1, 61):
-    worst, kept, times, probs = simulate(N)
+for N in range(1, 61):  # fewest measurements meeting both goals
+    worst, kept, ts, ps = simulate(N)
     if worst <= 0.01 and kept >= 0.8:
-        print("N =", N, " max error =", worst, " fraction kept =", kept)
         break
-
-# Plot probabilities
-labels = ["Phi+", "Phi-", "Psi+", "Psi-"]
-
-fig, axes = plt.subplots(2, 2, figsize=(9, 6))
-
-for j, ax in enumerate(axes.flat):
-    ideal = [np.cos(times)**2, np.sin(times)**2, 0*times, 0*times][j]
-    ax.plot(times, probs[:, j], label="Post-selected")
-    ax.plot(times, ideal, "--", label="Ideal")
-    ax.set_title(labels[j])
-    ax.set_xlabel("Time")
-    ax.set_ylabel("Probability")
-    ax.legend()
-    ax.grid(alpha=0.3)
-
-plt.tight_layout()
-plt.savefig("3b_plots.png", dpi=200)
+print("N =", N, " max error =", worst, " fraction kept =", kept)
+plot_bell([(ts, ps, "Post-selected", "-"),
+           (ts, ideal(ts), "Ideal", "--")], "3b_plots.png")
 \end{verbatim}
 
-\paragraph{(c)} Twirling discards nothing. It changes the Pauli frame at
-random between layers of the evolution, so the coherent error points in
+
+
+\paragraph{(c)} Twirling changes the Pauli frame at
+random between layers of the evolution therefore the coherent error points in
 a different direction in each layer and partly cancels on average.
 
 \paragraph{Invariant Paulis.} The condition
@@ -1857,7 +3145,7 @@ help. Every element of $\{II,IY,XI,XY\}$ commutes with $X\otimes I$ and
 $I\otimes Y$, so those error terms stay coherent and the maximum error
 remains near 0.93.
 
-\paragraph{Check.} The error should scale as $1/N$. For $\{II,ZZ\}$ it is
+\paragraph{Checks.} The error should scale as $1/N$. For $\{II,ZZ\}$ it is
 0.179 at $N=20$, 0.0995 at $N=40$ and 0.0527 at $N=80$, roughly halving
 each time $N$ doubles.
 
@@ -1867,103 +3155,593 @@ each time $N$ doubles.
 Bell-basis probabilities with 40 layers of $\{II,ZZ\}$ twirling, without twirling, and for the noiseless evolution (dashed).
 \end{center}
 
-Twirling converts the coherent error into incoherent noise, and averaging
-over the two frames cancels it to first order. Unlike post-selection in
+Twirling converts the coherent error into incoherent noise and averaging
+over the two frames cancels it to first order. Unlike post selection in
 (b), it keeps every run, but the remaining error is much larger for a
 similar number of steps: 0.0995 here, against 0.0055 for 40
-post-selections in (b).
+post-selections in (b). The gap follows from what each method does to
+the symmetry-violating part of the noise. Twirling depolarizes that
+component, which slightly increases it, and this is why the twirling
+tolerance is set at $\pm10\%$ instead of $\pm1\%$~\cite{klco2026}.
+Post selection removes the component entirely, at a cost in discarded
+samples that depends on how quickly and accurately the hardware can
+measure the symmetry.
+
 
 Code:
 \begin{verbatim}
-import numpy as np
-import matplotlib.pyplot as plt
-from scipy.linalg import expm
-
-I = np.eye(2)
-X = np.array([[0, 1], [1, 0]], dtype=complex)
+# expm, ideal and plot_bell as in part (a); computational basis here
+I, X, Z = np.eye(2), np.array([[0, 1], [1, 0]]), np.diag([1, -1])
 Y = np.array([[0, -1j], [1j, 0]])
-Z = np.array([[1, 0], [0, -1]], dtype=complex)
-paulis = {"I": I, "X": X, "Y": Y, "Z": Z}
-
-# Noiseless and noisy Hamiltonians in the computational basis
+pauli = {"I": I, "X": X, "Y": Y, "Z": Z}
 H0 = np.kron(X, Y)
-n = (X + Y) / np.sqrt(2)
-H = H0 + np.kron(I, n) + np.kron(n, I)
-
-# Bell states as columns: Phi+, Phi-, Psi+, Psi-
-s = 1 / np.sqrt(2)
+n = (X + Y)/np.sqrt(2)
+Hc = H0 + np.kron(I, n) + np.kron(n, I)
+s = 1/np.sqrt(2)
 B = np.array([[s, 0, 0, s], [s, 0, 0, -s], [0, s, s, 0], [0, s, -s, 0]]).T
 
-# Find the Paulis that leave the noiseless evolution unchanged
-U0 = expm(-1j * H0 * 0.7)
-invariant = []
-for a in "IXYZ":
-    for b in "IXYZ":
-        P = np.kron(paulis[a], paulis[b])
-        if np.allclose(P.conj().T @ U0 @ P, U0):
-            invariant.append(a + b)
+# Paulis that leave the noiseless evolution unchanged
+U0 = expm(-0.7j*H0)
+PP = lambda g: np.kron(pauli[g[0]], pauli[g[1]])
+invariant = [a + b for a in "IXYZ" for b in "IXYZ"
+             if np.allclose(PP(a + b) @ U0 @ PP(a + b), U0)]
 print("Invariant Paulis:", invariant)
 
-T = 1.5
-steps = 20  # time steps inside each layer
-
-def simulate(group, N):
-    # Each layer: pick P from the group at random, evolve with P^dag U P.
-    # Averaging over the choices gives the density matrix.
-    Ps = [np.kron(paulis[g[0]], paulis[g[1]]) for g in group]
-    dt = T / N
-    rho = np.outer(B[:, 0], B[:, 0].conj())
-    worst = 0
-    times = []
-    probs = []
-
+T, steps = 1.5, 20                      # time steps inside each layer
+def simulate(group, N):          # average over the random frame per layer
+    dt, rho, ts, ps = T/N, np.outer(B[:, 0], B[:, 0]), [], []
     for k in range(N):
         start = rho
         for m in range(1, steps + 1):
-            t = k * dt + m * dt / steps
-            rho = 0
-            for P in Ps:
-                U = P.conj().T @ expm(-1j * H * m * dt / steps) @ P
-                rho = rho + U @ start @ U.conj().T / len(Ps)
-            p = np.real(np.diag(B.conj().T @ rho @ B))
-            ideal = [np.cos(t)**2, np.sin(t)**2, 0, 0]
-            worst = max(worst, np.max(np.abs(p - ideal)))
-            times.append(t)
-            probs.append(p)
+            U = expm(-1j*Hc*m*dt/steps)
+            rho = sum(PP(g) @ U @ PP(g) @ start @ (PP(g) @ U @ PP(g)).conj().T
+                      for g in group)/len(group)
+            ts.append(k*dt + m*dt/steps)
+            ps.append(np.real(np.diag(B.T @ rho @ B)))
+    ts, ps = np.array(ts), np.array(ps)
+    return np.abs(ps - ideal(ts)).max(), ts, ps
 
-    return worst, np.array(times), np.array(probs)
-
-# Fewest layers that keep every probability within 0.1
-for group in [invariant, ["II", "ZZ"]]:
+for group in [invariant, ["II", "ZZ"]]:     # fewest layers within 0.1
     for N in range(1, 100):
-        worst, times, probs = simulate(group, N)
+        worst, ts, ps = simulate(group, N)
         if worst <= 0.1:
-            print(group, " layers =", N, " max error =", worst)
             break
+    print(group, " layers =", N, " max error =", worst)
 
-# No twirling, for comparison
-worst, times_free, probs_free = simulate(["II"], 40)
-
-# Plot probabilities
-worst, times, probs = simulate(["II", "ZZ"], 40)
-labels = ["Phi+", "Phi-", "Psi+", "Psi-"]
-
-fig, axes = plt.subplots(2, 2, figsize=(9, 6))
-
-for j, ax in enumerate(axes.flat):
-    ideal = [np.cos(times)**2, np.sin(times)**2, 0*times, 0*times][j]
-    ax.plot(times, probs[:, j], label="Twirled")
-    ax.plot(times_free, probs_free[:, j], alpha=0.4, label="No twirling")
-    ax.plot(times, ideal, "--", label="Ideal")
-    ax.set_title(labels[j])
-    ax.set_xlabel("Time")
-    ax.set_ylabel("Probability")
-    ax.legend()
-    ax.grid(alpha=0.3)
-
-plt.tight_layout()
-plt.savefig("3c_plots.png", dpi=200)
+_, tf, pf = simulate(["II"], 40)
+_, ts, ps = simulate(["II", "ZZ"], 40)
+plot_bell([(ts, ps, "Twirled", "-"), (tf, pf, "No twirling", ":"),
+           (ts, ideal(ts), "Ideal", "--")], "3c_plots.png")
 \end{verbatim}
+
+\setcounter{section}{4}
+\section{Nature of Mixed States}
+\setcounter{subsection}{0}
+\subsection{Quantum Sabotage}
+
+We use $\rho=\tfrac12(\mathbb{I}+xX+yY+zZ)$, so $\ket0$ is the north pole
+$z=+1$, and apply each channel repeatedly with a fixed $p$ per step. If
+each step lasts $\Delta t$ and $1-p=e^{-\Delta t/\tau}$, the step count
+becomes continuous time.
+
+\setcounter{subsubsection}{0}
+\subsubsection{Amplitude Damping}
+
+The channel of Eq.~(33) arises when an excited qubit can emit a photon
+into an empty environment mode, $\ket1\ket0_E\to\sqrt{1-p}\,\ket1\ket0_E+\sqrt p\,\ket0\ket1_E$
+(N\&C 8.3.5); $E_1$ is the term in which the photon left. Applying the
+Kraus operators to a general $\rho$,
+$$\begin{pmatrix}\rho_{00}&\rho_{01}\\\rho_{10}&\rho_{11}\end{pmatrix}\ \to\
+\begin{pmatrix}\rho_{00}+p\rho_{11}&\sqrt{1-p}\,\rho_{01}\\\sqrt{1-p}\,\rho_{10}&(1-p)\rho_{11}\end{pmatrix},$$
+so the Bloch vector obeys $x\to\sqrt{1-p}\,x$, $y\to\sqrt{1-p}\,y$ and
+$1-z\to(1-p)(1-z)$. After $k$ steps,
+$$x_k=(1-p)^{k/2}x_0,\qquad 1-z_k=(1-p)^k(1-z_0).$$
+Every trajectory ends at $\ket0$, the only fixed point. The population
+of $\ket1$ decays as $e^{-t/T_1}$ with $T_1=\tau$, and the coherences
+decay half as fast, with $T_2=2T_1$, the largest $T_2$ that energy
+relaxation alone allows. The channel is not unital: it moves the center
+of the Bloch ball, so even $\mathbb{I}/2$ is pulled toward $\ket0$.
+
+The figure shows four starting states. $\ket0$ does not move. $\ket1$
+travels straight up the $z$ axis, passing through the maximally mixed
+center when $(1-p)^k=\tfrac12$ and becoming pure again at $\ket0$, so
+the purity of a damped state need not decrease monotonically. States on
+the equator and below it curve toward the north pole, because $1-z$
+shrinks twice as fast as $x$.
+
+\subsubsection{Phase Damping}
+
+Consider an environment particle, such as a scattered photon, that
+interacts with the qubit only when it is in $\ket1$ and leaves the
+computational state unchanged:
+$$\ket0\ket0_E\to\ket0\ket0_E,\qquad
+\ket1\ket0_E\to\ket1\big(\sqrt{1-p}\,\ket0_E+\sqrt p\,\ket1_E\big).$$
+The Kraus operators are $E_k=\bra{k_E}U\ket{0_E}$ (glossary, mixed
+states and noise), which gives
+$$E_0=\ket0\bra0+\sqrt{1-p}\,\ket1\bra1,\qquad E_1=\sqrt p\,\ket1\bra1,$$
+exactly Eq.~(34) (N\&C 8.3.6). The populations do not change, and each
+step multiplies the coherence by $\sqrt{1-p}$, which is the overlap of
+the two environment states. The coherence survives only to the extent
+that the scattered particle fails to record which basis state it hit,
+the same which-path argument as for the interferometer of KLM 1.6. The
+Bloch vector obeys
+$$x_k=(1-p)^{k/2}x_0,\qquad y_k=(1-p)^{k/2}y_0,\qquad z_k=z_0,$$
+so every state moves horizontally onto the $z$ axis and the poles are
+fixed. The channel is unital, and pure dephasing has $T_1=\infty$ and
+$T_2=2\tau$. It is the same channel as the phase flip of the glossary,
+with $1-2p_{\mathrm{flip}}=\sqrt{1-p}$.
+
+\paragraph{Checks.} At $p=0$ both channels are the identity. At $p=1$
+amplitude damping sends every state to $\ket0$ in one step, and phase
+damping removes all coherence in one step. The script below reproduces
+the closed forms for $x_k$ and $z_k$ after 40 steps at $p=0.1$.
+
+\begin{center}
+\includegraphics[width=0.9\textwidth]{va12_trajectories.png}
+
+Bloch-vector trajectories in the $x$--$z$ plane, 40 steps at $p=0.1$. Left: amplitude damping. Right: phase damping. $\ket0$ is fixed in both; $\ket1$ is fixed under phase damping.
+\end{center}
+
+\begin{verbatim}
+import numpy as np
+import matplotlib.pyplot as plt
+
+X, Z = np.array([[0, 1], [1, 0]]), np.diag([1, -1])
+Y = np.array([[0, -1j], [1j, 0]])
+bloch = lambda rho: [np.trace(rho @ P).real for P in (X, Y, Z)]
+angles = [0, np.pi/2, 2*np.pi/3, np.pi]  # |0>, |+>, theta = 2pi/3, |1>
+
+def trajectories(kraus, ax, steps=40):     # plot x-z paths, return ends
+    c = np.linspace(0, 2*np.pi, 200)
+    ax.plot(np.sin(c), np.cos(c), color="gray", lw=0.5)
+    ends = []
+    for theta in angles:
+        v = np.array([np.cos(theta/2), np.sin(theta/2)])
+        rho, traj = np.outer(v, v), []
+        for k in range(steps + 1):
+            traj.append(bloch(rho))
+            rho = sum(E @ rho @ E.conj().T for E in kraus)
+        traj = np.array(traj)
+        ax.plot(traj[:, 0], traj[:, 2], "o-", ms=2.5, label=f"{theta:.2f}")
+        ends.append(traj[-1])
+    ax.set_xlabel("<X>"); ax.set_ylabel("<Z>")
+    ax.set_aspect("equal"); ax.legend(title="theta", fontsize=8)
+    return ends
+
+p = 0.1
+AD = [np.diag([1, np.sqrt(1-p)]), np.array([[0, np.sqrt(p)], [0, 0]])]
+PD = [np.diag([1, np.sqrt(1-p)]), np.diag([0, np.sqrt(p)])]
+fig, axes = plt.subplots(1, 2, figsize=(9, 4.4))
+ends = trajectories(AD, axes[0])
+trajectories(PD, axes[1])
+plt.tight_layout(); plt.savefig("va12_trajectories.png", dpi=200)
+
+for theta, (x, _, z) in zip(angles, ends):  # closed forms after 40 steps
+    print("AD closed form:", np.isclose(x, (1-p)**20*np.sin(theta)),
+          np.isclose(z, 1 - (1-p)**40*(1 - np.cos(theta))))
+\end{verbatim}
+
+\subsubsection{Depolarizing Channel}
+
+The depolarizing channel of Eq.~(35) mixes the state with
+$\mathbb{I}/2$. In Bloch-vector form,
+$\tfrac12(\mathbb{I}+\vec r\cdot\vec\sigma)\to\tfrac12(\mathbb{I}+(1-p)\vec r\cdot\vec\sigma)$,
+so $\vec r\to(1-p)\vec r$ and after $k$ steps $\vec r_k=(1-p)^k\vec r_0$.
+Every state moves along a straight line toward the center at the same
+rate, and no direction is preferred, unlike the two damping channels.
+
+To write the channel in operator-sum form we use the Pauli twirl
+identity. For any single-qubit $\rho$,
+$$\tfrac14\big(\rho+X\rho X+Y\rho Y+Z\rho Z\big)=\frac{\mathbb{I}}{2},$$
+because conjugation by $\sigma_k$ flips the sign of the two Bloch
+components perpendicular to axis $k$, and averaging over all four
+Paulis flips each component in exactly half of the terms. Substituting
+for $\mathbb{I}/2$ in Eq.~(35),
+$$\mathcal E_D(\rho)=\Big(1-\tfrac{3p}{4}\Big)\rho+\tfrac p4\big(X\rho X+Y\rho Y+Z\rho Z\big),
+\qquad E_0=\sqrt{1-\tfrac{3p}{4}}\,\mathbb{I},\quad E_k=\sqrt{\tfrac p4}\,\sigma_k ,$$
+which satisfies $\sum_kE_k^\dagger E_k=\mathbb{I}$ (N\&C 8.3.4). The channel
+applies a random Pauli, each with probability $p/4$, and leaves the
+state alone otherwise. This is how it appears in teleportation (KLM
+5.2). Before the two classical bits arrive, the receiver holds the
+input after one of the four Pauli operators, each with probability
+$1/4$, which is $\mathcal E_D$ with $p=1$ and gives $\mathbb{I}/2$.
+
+\begin{center}
+\includegraphics[width=0.5\textwidth]{va3_depolarizing.png}
+
+Bloch-vector trajectories under the depolarizing channel, 40 steps at $p=0.1$. All states contract radially toward $\mathbb{I}/2$.
+\end{center}
+
+\begin{verbatim}
+# X, Y, Z, p, angles and trajectories as in V.A.1-2
+kraus = [np.sqrt(1 - 3*p/4)*np.eye(2)] + [np.sqrt(p/4)*P for P in (X, Y, Z)]
+print("sum E^dag E = I:",
+      np.allclose(sum(E.conj().T @ E for E in kraus), np.eye(2)))
+fig, ax = plt.subplots(figsize=(4.6, 4.4))
+ends = trajectories(kraus, ax)
+plt.tight_layout(); plt.savefig("va3_depolarizing.png", dpi=200)
+for theta, r in zip(angles, ends):     # shrinks by (1-p) per step
+    r0 = np.array([np.sin(theta), 0, np.cos(theta)])
+    print(np.allclose(r, (1-p)**40*r0))
+\end{verbatim}
+
+\subsubsection{Erasing a Qubit with Auxiliary Qubits}
+
+The completely depolarizing channel, $\rho\to\mathbb{I}/2$, cannot be
+produced by any unitary on the drive alone, since a unitary preserves
+purity. It can be produced by a unitary on the drive and two
+auxiliary qubits $a$ and $b$, each prepared in $\ket+$:
+\begin{center}
+\begin{quantikz}
+\lstick{drive $\rho$} & \qw      & \targ{}   & \gate{Z}  & \qw \rstick{$\mathbb{I}/2$} \\
+\lstick{$\ket0_a$}    & \gate{H} & \ctrl{-1} & \qw       & \qw \rstick{discard} \\
+\lstick{$\ket0_b$}    & \gate{H} & \qw       & \ctrl{-2} & \qw \rstick{discard}
+\end{quantikz}
+\end{center}
+A CNOT controlled by $a$ applies $X$ to the drive in the $\ket1_a$
+branch of the superposition. Tracing out $a$ removes the cross terms
+between its two branches, which leaves
+$\tfrac12(\rho+X\rho X)$. This erases the $y$ and $z$ components of the
+Bloch vector. The controlled-$Z$ from $b$ does the same with $Z$ and
+erases the $x$ and $y$ components. Together,
+$$\rho\ \to\ \tfrac14\big(\rho+X\rho X+Z\rho Z+XZ\rho ZX\big)=\frac{\mathbb{I}}{2},$$
+using $XZ\rho ZX=Y\rho Y$ and the twirl identity of V.A.3. The script
+below confirms this for a random input state.
+
+$U$ does not destroy the information. The three-qubit state keeps the
+purity of the input (0.685 for the random state in the script), and the
+drive's Bloch vector now sits in correlations with the auxiliary qubits,
+so they must be discarded, as the exercise says, for the erasure to be
+permanent. Each auxiliary qubit acts as an environment that records one
+Pauli component, the same mechanism as the phase damping of V.A.2 taken
+to completion.
+
+\paragraph{Checks.} With only the CNOT from $a$, the output is
+$\tfrac12(\rho+X\rho X)$, a channel that leaves $\ket\pm$ unchanged. More
+generally, the completely depolarizing channel needs four linearly
+independent Kraus operators, one per Pauli, and an environment that
+produces $r$ Kraus operators must have dimension at least $r$. A single
+auxiliary qubit is therefore never enough, and two is the minimum.
+
+\begin{verbatim}
+import numpy as np
+
+I2 = np.eye(2)
+X = np.array([[0, 1], [1, 0]])
+Z = np.array([[1, 0], [0, -1]])
+P0 = np.diag([1, 0]); P1 = np.diag([0, 1])
+plus = np.array([1, 1])/np.sqrt(2)
+
+# Order: drive, ancilla a, ancilla b
+CX = np.kron(I2, np.kron(P0, I2)) + np.kron(X, np.kron(P1, I2))  # a controls X
+CZ = np.kron(I2, np.kron(I2, P0)) + np.kron(Z, np.kron(I2, P1))  # b controls Z
+U = CZ @ CX
+
+rng = np.random.default_rng(2)
+A = rng.normal(size=(2, 2)) + 1j*rng.normal(size=(2, 2))
+rho = A @ A.conj().T; rho /= np.trace(rho)    # random drive state
+anc = np.outer(np.kron(plus, plus), np.kron(plus, plus))
+out = U @ np.kron(rho, anc) @ U.conj().T
+drive = np.einsum('iaja->ij', out.reshape(2, 4, 2, 4))  # trace out ancillas
+print("drive after U:\n", np.round(drive, 6))
+print("equals I/2:", np.allclose(drive, I2/2))
+print("purity of drive + ancillas:", np.round(np.trace(out @ out).real, 6),
+      " purity of input:", np.round(np.trace(rho @ rho).real, 6))
+\end{verbatim}
+
+\setcounter{subsection}{1}
+\subsection{Non-Uniqueness of Convex Decompositions}
+
+Following the corrected wording of V.B.3, a basis $\{\ket{v_k}\}$ is
+associated with the probability vector $p_k=\bra{v_k}\rho\ket{v_k}$, the
+outcome distribution of a projective measurement of $\rho$ in that basis.
+These are the diagonal entries of $\rho$ written in the basis
+$\{\ket{v_k}\}$.
+
+\setcounter{subsubsection}{0}
+\subsubsection{A Uniform Basis for a Pure State}
+
+The state of Eq.~(36) has $\rho=\ket\psi\bra\psi$, which is diagonal in
+any orthonormal basis that contains $\ket\psi$, with probability vector
+$(1,0,0,0)$. Such a basis is
+$$\ket{e_0}=\ket\psi=\tfrac{1}{\sqrt3}\ket{00}+\sqrt{\tfrac23}\ket{11},\quad
+\ket{e_1}=\sqrt{\tfrac23}\ket{00}-\tfrac{1}{\sqrt3}\ket{11},\quad
+\ket{e_2}=\ket{01},\quad\ket{e_3}=\ket{10}.$$
+To spread the weight evenly we rotate it with the rows of the
+$4\times4$ Hadamard matrix,
+$$\ket{v_k}=\tfrac12\sum_{j=0}^{3}h_{kj}\ket{e_j},\qquad
+h=\begin{pmatrix}1&1&1&1\\1&-1&1&-1\\1&1&-1&-1\\1&-1&-1&1\end{pmatrix}.$$
+The rows of $h$ are orthogonal and have squared length 4, so the
+$\ket{v_k}$ are orthonormal. Every $\ket{v_k}$ has overlap
+$\braket{v_k|\psi}=\tfrac12$, and
+$$p_k=|\braket{v_k|\psi}|^2=\tfrac14\qquad\text{for }k=0,1,2,3.$$
+For example,
+$\ket{v_0}=\tfrac12\big(\tfrac{1+\sqrt2}{\sqrt3}\ket{00}+\ket{01}+\ket{10}+\tfrac{\sqrt2-1}{\sqrt3}\ket{11}\big)$.
+In this basis the diagonal of $\rho$ is uniform, and all of its purity
+sits in the off-diagonal entries, every one of which has magnitude
+$\tfrac14$. A measurement in this basis returns each outcome with
+probability $1/4$, exactly as for the maximally mixed state
+$\mathbb{I}/4$. We confirmed orthonormality and the uniform distribution
+numerically.
+
+\subsubsection{A Uniform Basis for Any State}
+
+The construction works for any $\rho$ on a $d$-dimensional space, pure
+or mixed. Write $\rho=\sum_j\lambda_j\ket{e_j}\bra{e_j}$ in its eigenbasis
+and define the Fourier-rotated basis
+$$\ket{v_k}=\frac{1}{\sqrt d}\sum_{j=0}^{d-1}e^{2\pi ijk/d}\ket{e_j}.$$
+These vectors are orthonormal, because the columns of the discrete
+Fourier matrix are (II.D), and each has $|\braket{e_j|v_k}|^2=1/d$ for
+every $j$. Hence
+$$p_k=\bra{v_k}\rho\ket{v_k}=\sum_j\lambda_j|\braket{e_j|v_k}|^2=\frac1d\sum_j\lambda_j=\frac1d .$$
+The only input is $\mathrm{Tr}\,\rho=1$, so the result holds for any
+number of qubits, $d=2^n$. For qubits, $\hat H^{\otimes n}$ applied to
+the eigenbasis gives a uniform basis as well, since every entry of
+$\hat H^{\otimes n}$ has modulus $2^{-n/2}$ (II.A.3). A basis with this
+property is called mutually unbiased with respect to the eigenbasis.
+
+A measurement in such a basis cannot tell $\rho$ apart from
+$\mathbb{I}/d$. At the other extreme, the eigenbasis gives the
+eigenvalues themselves (V.B.3). In the lab, a uniform histogram in one
+basis therefore does not show that a preparation was mixed; that takes
+several bases, as in the tomography of IV.A.1.
+
+\paragraph{Checks.} For $d=2$ and $\rho=\ket0\bra0$, the construction gives
+$\ket\pm$, and $|\braket{\pm|0}|^2=\tfrac12$, the familiar result that a
+$Z$ eigenstate is random in $X$.
+
+
+\setcounter{subsection}{3}
+\subsection{Mixed-State Entanglement Distribution}
+
+The text compares two mixtures with the same density matrix to two pure
+states that differ by a global phase, since in both cases no measurement
+can tell the pair apart. This subsection tests how far the comparison
+holds once the question is entanglement. The test case is the protocol of
+Cubitt, Verstraete, D\"ur and Cirac~\cite{cubitt2003}, in which qubits A
+and B become entangled through local interactions with a third qubit C
+that is never entangled with them. Equation numbers (38) through (43)
+refer to the Exercise Set.
+
+\setcounter{subsubsection}{0}
+\subsubsection{Physical Meaning of a Global Phase}
+
+$\ket\psi$ and $e^{i\varphi}\ket\psi$ give the same probability for every
+outcome, since for any projector
+$$\bra\psi e^{-i\varphi}\,\hat P\,e^{i\varphi}\ket\psi=\bra\psi\hat P\ket\psi,$$
+and the density matrix doesn't even see the phase,
+$e^{i\varphi}\ket\psi\bra\psi e^{-i\varphi}=\ket\psi\bra\psi$. So a physical
+pure state is really a ray, the set of vectors that only differ by a
+complex factor.
+
+A global phase shows up, for example, when we shift the zero of energy,
+which multiplies every state by $e^{-iE_0t/\hbar}$ and changes nothing we
+can measure. Relative phases are different: $(\ket0+e^{i\varphi}\ket1)/\sqrt2$
+has $\langle X\rangle=\cos\varphi$, which a Ramsey sequence reads out
+directly.
+
+Whether a phase is global depends on which system we describe. If
+$e^{i\varphi}\hat U$ acts in only one branch of a superposition, as the
+controlled oracle does in II.C, the phase becomes relative and shows up on
+the control qubit (phase kickback, II.C.1). Similarly, a $2\pi$ spin
+precession multiplies a neutron state by $-1$, which Werner
+\emph{et al.}~\cite{werner1975} could only see by interfering the
+precessed beam with one that bypassed the field.
+
+\paragraph{Checks.} A qubit state is fixed completely by its Bloch vector
+$(\langle X\rangle,\langle Y\rangle,\langle Z\rangle)$, and each component
+is unchanged by $\ket\psi\to e^{i\varphi}\ket\psi$, so the global phase
+leaves no trace in the state. We return to the dependence on the chosen
+system in V.D.4.
+
+\subsubsection{The Six Pure States of the Initial Mixture}
+
+For $k=0,1,2,3$ the states
+$\ket{\Psi_k}=(\ket0+e^{ik\pi/2}\ket1)/\sqrt2$ are the eigenstates of $X$
+and $Y$,
+$$\ket{\Psi_0}=\ket+,\qquad\ket{\Psi_1}=\ket{+i},\qquad
+\ket{\Psi_2}=\ket-,\qquad\ket{\Psi_3}=\ket{-i}.$$
+The phase $e^{ik\pi/2}$ has period 4 in $k$, so
+$\ket{\Psi_{-k}}=\ket{\Psi_{4-k}}$, which is the complex conjugate of
+$\ket{\Psi_k}$ in the computational basis. Eq.~(38) is then an
+equal-weight mixture of six product states, each with probability $1/6$:
+\begin{align*}
+&\ket{+}_A\ket{+}_B\ket0_C,\quad \ket{+i}_A\ket{-i}_B\ket0_C,\quad
+\ket{-}_A\ket{-}_B\ket0_C,\quad \ket{-i}_A\ket{+i}_B\ket0_C,\\
+&\ket0_A\ket0_B\ket1_C,\quad \ket1_A\ket1_B\ket1_C.
+\end{align*}
+In the first four states, A and B agree along $X$ and disagree along $Y$,
+and $C=0$ flags this group. The last two carry classical $Z$ correlations
+between A and B, flagged by $C=1$.
+
+\paragraph{Checks.} The six weights sum to 1, and averaging the first group
+over $k$ uses $\rho(\ket{\Psi_{\pm k}})=\tfrac12(I+\cos\phi_k\,X\pm\sin\phi_k\,Y)$
+with $\phi_k=k\pi/2$. The terms linear in $\cos\phi_k$ or $\sin\phi_k$
+average to zero, and $\cos^2$ and $\sin^2$ each average to $1/2$, which
+leaves the AB state $\tfrac14 I+\tfrac18(X\otimes X-Y\otimes Y)$. This is
+the two-qubit state given in Exercise V.B.3. Since
+$\tfrac12(X\otimes X-Y\otimes Y)=\ket{00}\bra{11}+\ket{11}\bra{00}$, the
+full density matrix is
+$$\rho_{abc}=\tfrac13\,\rho(\ket{\Phi^+})\otimes\ket0\bra0
++\tfrac16\big[\rho(\ket{010})+\rho(\ket{100})+\rho(\ket{001})+\rho(\ket{111})\big],$$
+with $\ket{\Phi^+}=(\ket{00}+\ket{11})/\sqrt2$. This is the spectral
+decomposition, with eigenvalues $\{1/3,1/6,1/6,1/6,1/6\}$ and rank 5. It
+contains the Bell state $\ket{\Phi^+}$ on AB, while Eq.~(38) contains only product states. Eq.~(41) only asks whether
+\emph{some} product decomposition exists, so $\rho_{abc}$ is fully
+separable.
+
+\subsubsection{Distributing Entanglement with a Separable Carrier}
+
+The protocol uses only gates between C and one of the stationary qubits,
+followed by a measurement of C:
+\begin{center}
+\begin{quantikz}
+\lstick{A} & \ctrl{2} & \qw      & \qw      \\
+\lstick{B} & \qw      & \ctrl{1} & \qw      \\
+\lstick{C} & \targ{}  & \targ{}  & \meter{}
+\end{quantikz}
+\end{center}
+
+\emph{First gate.} With C in $\ket0$, $\mathrm{CNOT}_{A,C}$ copies the
+computational-basis value of A into C, so
+$$\ket{\Psi_k}_A\ket0_C=\tfrac{1}{\sqrt2}(\ket0+e^{ik\pi/2}\ket1)_A\ket0_C
+\ \longrightarrow\ \tfrac{1}{\sqrt2}\big(\ket{00}+e^{ik\pi/2}\ket{11}\big)_{AC},$$
+while B is untouched. In $\ket{0,0,1}$ the control is 0 and nothing
+happens. In $\ket{1,1,1}$ the control is 1 and C flips, giving
+$\ket{1,1,0}$. Collecting the six terms reproduces Eq.~(40). The four
+states of the first group are now maximally entangled across A$|$C, each
+with relative phase $k\pi/2$, so the decomposition after the first gate
+does contain entangled pure states.
+
+Every term in Eq.~(40) has the form $\rho_{AC}\otimes\rho_B$, which is
+Eq.~(41) for the AC$|$B partition. The entanglement inside each
+$\rho_{AC}$ does not count on this cut, because A and C sit on the same
+side. The state $\rho'_{ABC}$ is therefore separable along AC$|$B.
+
+For the AB$|$C partition we average the first group over $k$. Writing out
+$\rho_{AC}$ and $\rho_B$, the coherences of $\rho_{AC}$ carry phases
+$e^{\pm i\phi_k}$ and those of $\rho_B(\ket{\Psi_{-k}})$ carry
+$e^{\mp i\phi_k}$. The average of $e^{in\phi_k}$ over the four values of
+$k$ vanishes unless $n$ is a multiple of 4, so only products with zero
+net phase survive. The result is
+$$\rho'_{ABC}=\tfrac13\,\rho(\ket{\mathrm{GHZ}})
++\tfrac16\big[\rho(\ket{001})+\rho(\ket{010})+\rho(\ket{101})+\rho(\ket{110})\big],
+\qquad \ket{\mathrm{GHZ}}=\tfrac{1}{\sqrt2}(\ket{000}+\ket{111}).$$
+Exchanging B and C maps $\ket{\mathrm{GHZ}}$ to itself, $\ket{001}$ to
+$\ket{010}$ and $\ket{101}$ to $\ket{110}$, so $\rho'_{ABC}$ is invariant
+under the exchange. Relabeling B and C in the AC$|$B product decomposition
+therefore gives a product decomposition of the same density matrix along
+AB$|$C, and $\rho'_{ABC}$ is separable along AB$|$C as well. It is not fully separable, however: the partial transpose on
+A has eigenvalue $-1/6$, so the first gate entangled A with the pair BC
+while leaving B separable from AC and C separable from AB.
+
+\emph{Second gate.} In the order A, B, C, the first-group states of
+Eq.~(40) read
+$\tfrac12\big[\ket0_A(\ket0+e^{-i\phi_k}\ket1)_B\ket0_C
++e^{i\phi_k}\ket1_A(\ket0+e^{-i\phi_k}\ket1)_B\ket1_C\big]$.
+$\mathrm{CNOT}_{B,C}$ flips C whenever B is 1, giving
+$$\tfrac12\big[\ket{000}+e^{-i\phi_k}\ket{011}+e^{i\phi_k}\ket{101}+\ket{110}\big]
+=\tfrac{1}{\sqrt2}\Big[\ket{\Phi^+}\ket0_C
++\tfrac{1}{\sqrt2}\big(e^{-i\phi_k}\ket{01}+e^{i\phi_k}\ket{10}\big)\ket1_C\Big].$$
+The state $\ket{0,0,1}$ is unchanged because B is 0, and $\ket{1,1,0}$
+becomes $\ket{1,1,1}$, which completes Eq.~(42).
+
+\emph{Conditioning on C.} Applying $\ket0\bra0_C$ to each first-group
+state leaves $\tfrac{1}{\sqrt2}\ket{\Phi^+}$, with squared norm $1/2$, and
+the two classical terms have no $C=0$ component. Hence
+$p_0=4\times\tfrac16\times\tfrac12=\tfrac13$ and
+$\rho^{(0)}_{AB}=\rho(\ket{\Phi^+})$. For $C=1$, each first-group state
+contributes $\ket{\psi_k}=(e^{-i\phi_k}\ket{01}+e^{i\phi_k}\ket{10})/\sqrt2$
+with probability $1/12$, and $\ket{00}$ and $\ket{11}$ contribute $1/6$
+each, so $p_1=\tfrac23$ and
+$$\rho^{(1)}_{AB}=\tfrac18\sum_{k=0}^{3}\rho(\ket{\psi_k})
++\tfrac14\big[\rho(\ket{00})+\rho(\ket{11})\big].$$
+The coherence $\langle01|\psi_k\rangle\langle\psi_k|10\rangle=(-1)^k/2$
+averages to zero over $k$, so the first sum equals
+$\tfrac14[\rho(\ket{01})+\rho(\ket{10})]$ and $\rho^{(1)}_{AB}=I/4$. The
+final state is
+$$\rho''_{ABC}=\tfrac13\,\rho(\ket{\Phi^+})\otimes\ket0\bra0
++\tfrac23\,\tfrac{I}{4}\otimes\ket1\bra1,$$
+which has the form of Eq.~(43) and is separable along AB$|$C.
+
+So reading C gives the maximally entangled $\ket{\Phi^+}$ with
+probability $1/3$ and the separable $I/4$ with probability $2/3$. The
+$C=1$ branch is a mixture that contains the Bell states $\ket{\psi_k}$
+(each equal to $\ket{\Psi^\pm}$ up to a global phase), but it equals
+$I/4$ and is separable, so entanglement across A$|$B appears only for
+$C=0$.
+
+\paragraph{Checks.} The A$|$BC negativity (the sum of the magnitudes of
+the negative eigenvalues of the partial transpose on A) is $0$ for
+$\rho_{abc}$ and $1/6$ after the first gate, and it stays $1/6$ after the
+second gate since $\mathrm{CNOT}_{B,C}$ only acts on the BC side. That
+matches the block sum $\tfrac13\times\tfrac12+\tfrac23\times0=\tfrac16$. If
+C is thrown away, A and B are left in
+$\tfrac13\rho(\ket{\Phi^+})+\tfrac23\,\tfrac{I}{4}$, a Werner state whose
+partial transpose has smallest eigenvalue $(1-3x)/4=0$ at
+$x=1/3$~\cite{peres1996}. For two qubits that means
+separable~\cite{horodecki1996}, right on the boundary, so without the
+record in C there is no entanglement.
+
+\paragraph{Numerical check.} The script below builds the CNOT gates from
+projectors on the control, applies them to Eq.~(38) and tests the
+statements above. It confirms Eqs.~(40) and (42) through the closed forms
+given here, prints that $\rho'_{ABC}$ is invariant under exchange of B and
+C, and returns $p_0=1/3$ with minimum partial-transpose eigenvalue $-0.5$
+and $p_1=2/3$ with $+0.25$. The A$|$BC negativities come out as $0$,
+$0.1667$ and $0.1667$.
+\begin{verbatim}
+import numpy as np
+
+k0, k1 = np.array([1, 0]), np.array([0, 1])
+Psi = lambda k: (k0 + np.exp(1j*k*np.pi/2)*k1)/np.sqrt(2)
+dm = lambda v: np.outer(v, v.conj())
+kron3 = lambda a, b, c: np.kron(np.kron(a, b), c)         # order A, B, C
+I2, X = np.eye(2), np.array([[0, 1], [1, 0]])
+def CNOT(c, t):                 # built from projectors on the control
+    off, on = [I2]*3, [I2]*3
+    off[c], on[c], on[t] = dm(k0), dm(k1), X
+    return kron3(*off) + kron3(*on)
+
+# Eq. (38), then CNOT_{A,C} and CNOT_{B,C}
+ens = [kron3(Psi(k), Psi(-k), k0) for k in range(4)]
+ens += [kron3(k0, k0, k1), kron3(k1, k1, k1)]
+rho = sum(dm(v) for v in ens)/6
+rho1 = CNOT(0, 2) @ rho @ CNOT(0, 2).T
+rho2 = CNOT(1, 2) @ rho1 @ CNOT(1, 2).T
+
+# swap B and C
+perm = [4*a + 2*c + b for a in range(2) for b in range(2) for c in range(2)]
+print("B<->C symmetric:", np.allclose(rho1[np.ix_(perm, perm)], rho1))
+
+for c, ket in enumerate([k0, k1]):                        # condition on C
+    M = np.kron(np.eye(4), ket.reshape(2, 1))
+    block = M.T @ rho2 @ M
+    p = np.trace(block).real
+    # partial transpose on B
+    pt = (block/p).reshape(2, 2, 2, 2).transpose(0, 3, 2, 1).reshape(4, 4)
+    print(f"C={c}: p = {p:.4f}, min eig {np.linalg.eigvalsh(pt).min():+.4f}")
+
+for name, r in [("rho", rho), ("rho1", rho1), ("rho2", rho2)]:
+    ptA = r.reshape(2, 4, 2, 4).transpose(2, 1, 0, 3).reshape(8, 8)
+    ev = np.linalg.eigvalsh(ptA)
+    print(f"{name}: A|BC negativity = {-ev[ev < 0].sum():.4f}")
+\end{verbatim}
+
+Fedrizzi \emph{et al.} carried out this protocol with a separable
+carrier encoded in photon polarization~\cite{fedrizzi2013}.
+
+\subsubsection{No Entanglement Is Necessary to Distribute Entanglement}
+
+C is separable from AB the whole time: the initial state is fully
+separable, $\rho'_{ABC}$ is separable along AB$|$C by the B$\leftrightarrow$C
+symmetry, and $\rho''_{ABC}$ has the flagged form of Eq.~(43). Since only C
+travels between A and B, this is the result of Cubitt
+\emph{et al.}~\cite{cubitt2003}: A and B end up sharing $\ket{\Phi^+}$ with
+probability $1/3$ without anything entangled ever being sent. C still has
+to be quantum though, since sending only its classical outcome can't
+create entanglement.
+
+The decompositions tell conflicting stories along the way (Bell states in
+Eq.~(40) even though $\rho'_{ABC}$ is separable along AB$|$C, and Bell
+states in the $C=1$ branch even though it equals $I/4$), but separability
+only asks whether \emph{some} product decomposition exists, so it depends
+on $\rho$ alone. In that sense the analogy with global phase holds. This
+also answers the question about intermediate insertions: multiplying by
+$e^{i\varphi}$ after the first gate, or swapping the Eq.~(40) ensemble for
+the GHZ-plus-basis-state one, changes nothing later, because everything
+after that acts linearly on $\rho$.
+
+The analogy breaks once another system is involved. A global phase
+becomes measurable when it's applied in only one branch (V.D.1), and a
+decomposition becomes measurable when something keeps a record of which
+member was prepared. By the Hughston--Jozsa--Wootters
+theorem~\cite{hjw1993} (N\&C Theorem 2.6), any decomposition of $\rho$ can
+be picked out by measuring a purifying system. Here C is that record: the
+marginal $\rho''_{AB}$ is separable, but reading C selects the
+decomposition $\tfrac13\rho(\ket{\Phi^+})+\tfrac23\,I/4$ and picks out the
+entangled part.
+
 
 \newpage
 \part{Glossary}
@@ -1971,7 +3749,76 @@ plt.savefig("3c_plots.png", dpi=200)
 \section*{Glossary Entries}
 \addcontentsline{toc}{section}{Glossary Entries}
 
-% Add definitions here.
+\subsection*{Wavefunctions, Superposition, Entanglement and Density Matrices}
+\addcontentsline{toc}{subsection}{Wavefunctions, Superposition, Entanglement and Density Matrices}
+
+\noindent\textit{Sources: KLM 3.1 and 3.3 (state of a quantum system,
+composite systems); N\&C 2.2.1, 2.2.8, 2.4 and 2.5 (state space, composite
+systems, density operator, Schmidt decomposition).}
+
+\paragraph{Wavefunctions.} The state of an isolated quantum system is a
+unit vector $\ket\psi$ in a Hilbert space (KLM 3.1, N\&C 2.2.1). A
+wavefunction is the list of components of that vector in a chosen basis.
+For a discrete system, such as a qubit or the truncated oscillator of
+I.E.2, the components are amplitudes
+$$\alpha_k=\braket{k|\psi},\qquad\sum_k|\alpha_k|^2=1,$$
+and $|\alpha_k|^2$ is the probability of outcome $k$ in a measurement in
+that basis. For a particle on a line, the basis $\{\ket x\}$ is
+continuous, the amplitude becomes a function $\psi(x)=\braket{x|\psi}$,
+and $|\psi(x)|^2\,dx$ is the probability of finding the particle in
+$[x,x+dx]$, with $\int|\psi(x)|^2dx=1$. Placing $x$ on a grid of spacing
+$\delta_x$ turns $\psi(x)$ into a discrete vector with
+$\alpha_k\approx\sqrt{\delta_x}\,\psi(x_k)$, so the two cases are the same
+object. A global phase cancels in every probability (V.D.1), while
+relative phases decide how components interfere. Wavefunctions evolve
+linearly, $\ket{\psi(t)}=U(t)\ket{\psi(0)}$ (I.C.2), and that linearity is
+behind superposition and the no-cloning theorem (III.B).
+
+\paragraph{Superposition.} Because the state space is linear, any
+normalized combination $\alpha\ket a+\beta\ket b$ of allowed states is
+an allowed state. Whether a state ``is a superposition'' depends on the
+basis used to describe it. The state $\ket+=(\ket0+\ket1)/\sqrt2$ is a
+superposition in the $Z$ basis and a single basis state in the $X$
+basis, where a measurement returns $+1$ with certainty.
+
+This is why the colloquial definition, a particle ``in two states at
+the same time,'' is not precise. Every pure state is a superposition in
+some basis, so the phrase names no property of the state. It also
+ignores the relative phase: $\ket+$ and $\ket-$ are both ``in 0 and 1,''
+yet an $X$ measurement tells them apart with certainty. And it does not
+separate a superposition from a 50/50 mixture, which cannot interfere
+(next entry). A precise statement is that a superposition is a linear
+combination with definite complex amplitudes, whose relative phases
+produce interference, as in the beam-splitter experiment of KLM 1.6.
+
+\paragraph{Entanglement.} The state space of a composite system is the
+tensor product of the parts, $\mathcal H_A\otimes\mathcal H_B$ (KLM 3.3,
+N\&C 2.2.8). A pure state is a product state if it can be written as
+$\ket a\ket b$, and entangled otherwise. The Schmidt decomposition
+(N\&C 2.5),
+$$\ket\psi=\sum_i\lambda_i\ket{i_A}\ket{i_B},\qquad\lambda_i\ge0,$$
+gives a test: the state is entangled exactly when more than one
+$\lambda_i$ is nonzero. For $\ket{\Phi^+}=(\ket{00}+\ket{11})/\sqrt2$
+there are two equal coefficients. Entanglement is a different property
+from superposition. The state $\ket\psi^{\otimes3}$ of I.A.2 has all
+eight amplitudes nonzero and is a product, while $\ket{\Phi^+}$ has only
+two and is maximally entangled.
+
+Entangled qubits are correlated in more than one basis:
+$\ket{\Phi^+}$ has $\langle Z\otimes Z\rangle=\langle X\otimes X\rangle=1$,
+while each qubit alone is random in every basis. No model with
+pre-assigned local values reproduces all such correlations (Bell's
+theorem, N\&C 2.6). Entanglement is why a general $n$-qubit state needs
+$2^{n+1}-2$ parameters instead of $2n$ (I.A.1), and it is the resource
+used by teleportation (KLM 5.2) and gate teleportation (III.D).
+
+\paragraph{Density matrices.} When the state is not known exactly, or
+only part of an entangled system is observed, the state is a density
+matrix $\rho$, a positive operator with $\mathrm{Tr}\,\rho=1$ (N\&C 2.4),
+and predictions take the form $p(m)=\mathrm{Tr}(P_m\rho)$. A mixed
+$\rho_{AB}$ is separable if \emph{some} decomposition into product states
+exists, and entangled otherwise (Exercise V.D). The next entry covers the
+density matrix in detail.
 
 \subsection*{Pure vs.\ Mixed Quantum States}
 \addcontentsline{toc}{subsection}{Pure vs.\ Mixed Quantum States}
@@ -1980,8 +3827,8 @@ plt.savefig("3c_plots.png", dpi=200)
 quantum operations); N\&C 2.4 (the density operator), 2.5 (Schmidt
 decomposition and purification) and Chapter 8 (quantum noise).}
 
-\paragraph{Pure states.} A pure state is a single ket $\ket\psi$. It
-represents the most that can be known about a system: some measurement
+\paragraph{Pure states.} A pure state is a single ket $\ket\psi$. It is
+the most that can be known about a system: some measurement
 has a certain outcome, namely any measurement in a basis that contains
 $\ket\psi$. Written as an operator, a pure state is a projector,
 $$\rho=\ket\psi\bra\psi,\qquad\rho^2=\rho.$$
@@ -2023,7 +3870,7 @@ whole difference lies in the off-diagonal entries, the
 \emph{coherences}. The interferometer of KLM 1.6 shows the difference
 physically. After the first beam splitter the photon is in a
 superposition of both paths, and the second beam splitter makes the
-paths interfere, so every photon reaches $D_2$. If we check which path
+paths interfere, so every photon reaches the same detector. If we check which path
 the photon took in between, the coherences vanish, the state becomes a
 50/50 mixture, and the detectors return to coin-flip statistics. A
 mixture is classical uncertainty about which quantum state is present,
@@ -2041,19 +3888,17 @@ density operator is the state, and a particular ensemble is one possible
 account of how it was prepared. This non-uniqueness is what makes
 mixed-state entanglement subtle (Exercise V.D).
 
-\paragraph{Mixed states and noise.} A real qubit is never isolated. The
-system $S$ interacts with an environment $E$ (stray fields, phonons, the
-readout line), and the two evolve together unitarily. We cannot track
-$E$: it has far too many degrees of freedom, and by I.A.1 a general
-state costs of order $2^n$ parameters. Instead we evolve the pair
-jointly and trace out $E$ (KLM 3.5.2--3.5.3, N\&C 8.2.3):
+\paragraph{Mixed states and noise.} A real qubit is never isolated: it
+interacts with an environment $E$ (stray fields, phonons, the readout
+line) that has way too many degrees of freedom to track. So we evolve the
+two together and trace out $E$ (KLM 3.5.2--3.5.3, N\&C 8.2.3):
 $$\mathcal E(\rho)=\mathrm{Tr}_E\big[U(\rho\otimes\ket{e_0}\bra{e_0})U^\dagger\big]
 =\sum_kE_k\rho E_k^\dagger,\qquad E_k=\bra{e_k}U\ket{e_0},\qquad
 \sum_kE_k^\dagger E_k=\mathbb{I}.$$
-This operator-sum form needs only the system's density matrix, and the
-completeness condition on the $E_k$ keeps $\mathrm{Tr}\,\mathcal E(\rho)=1$.
-A pure input can come out mixed. The missing information sits in
-correlations with $E$ that we chose not to follow.
+This only needs the system's density matrix, and the completeness
+condition keeps $\mathrm{Tr}\,\mathcal E(\rho)=1$. A pure input can come
+out mixed because some of the information went into correlations with
+$E$ that we aren't following.
 
 \paragraph{Example: dephasing.} The phase flip channel (N\&C 8.3.3) has
 $E_0=\sqrt{1-p}\,\mathbb{I}$ and $E_1=\sqrt p\,Z$:
@@ -2063,28 +3908,15 @@ $$\begin{pmatrix}\rho_{00}&\rho_{01}\\\rho_{10}&\rho_{11}\end{pmatrix}
 The populations are unchanged and the coherences shrink. Starting from
 $\ket+$, the Bloch vector shrinks along $x$ to length $1-2p$, and
 $$\mathrm{Tr}\,\rho^2=\tfrac12\big(1+(1-2p)^2\big).$$
-Three limiting cases check this. At $p=0$ the purity is 1, as nothing
-has happened. At $p=1/2$ it is $1/2$: the state is maximally mixed,
+Checking the limits: at $p=0$ the purity is 1 since nothing has
+happened. At $p=1/2$ it is $1/2$: the state is maximally mixed,
 which is the which-path measurement described above. At $p=1$ the
 channel is a $Z$ gate, a unitary, and the purity returns to 1 as
 $\ket+\to\ket-$. Repeated application makes the coherence decay as
-$(1-2p)^k\approx e^{-t/T_2}$, which defines the $T_2$ dephasing time
-quoted for superconducting and trapped-ion qubits. Other channels deform
-the Bloch ball differently. Depolarizing noise shrinks it uniformly
-toward the center (N\&C 8.3.4), and amplitude damping pulls it toward
-$\ket0$, the $T_1$ energy relaxation (N\&C 8.3.5). In continuous time the
-same description becomes the Lindblad master equation (N\&C 8.4.1).
-
-\paragraph{Mixed states in our simulations.} Exercise IV.C.3(c) already
-used this formalism. The random Pauli frame was a classical coin flip at
-each layer, so instead of simulating many random sequences we averaged
-them into a single density matrix,
-$$\rho\to\frac{1}{|G|}\sum_{P\in G}(P^\dagger UP)\rho(P^\dagger UP)^\dagger,$$
-a channel with Kraus operators $P^\dagger UP/\sqrt{|G|}$. The cost is
-memory: $\rho$ has $4^n$ entries, against $2^n$ for a state vector. The
-alternative is to simulate pure states with random jumps and average at
-the end, the method of quantum trajectories. By linearity both give the
-same $\rho$, another instance of the non-uniqueness of ensembles.
+$(1-2p)^k\approx e^{-t/T_2}$, which defines the $T_2$ time quoted for real
+qubits. Depolarizing and amplitude-damping noise deform the Bloch ball
+in other ways (V.A, N\&C 8.3.4--8.3.5), and in continuous time the same
+description becomes the Lindblad master equation (N\&C 8.4.1).
 
 \paragraph{Perfect isolation.} Suppose the whole system is isolated and
 every operation is an exact unitary. A pure state then stays pure, since
@@ -2100,22 +3932,16 @@ $\mathrm{Tr}[(M\otimes\mathbb{I})\rho_{AB}]=\mathrm{Tr}(M\rho_A)$. For
 $\ket{\Phi^+}=(\ket{00}+\ket{11})/\sqrt2$,
 $$\rho_{AB}=\tfrac12\big(\ket{00}\bra{00}+\ket{00}\bra{11}+\ket{11}\bra{00}+\ket{11}\bra{11}\big)
 \ \Rightarrow\ \rho_A=\tfrac12\big(\ket0\bra0+\ket1\bra1\big)=\frac{\mathbb{I}}{2}.$$
-The cross terms drop out because $\braket{0|1}=0$ on $B$. The global
-state is pure, yet the local state is maximally mixed, and no pure state
-can reproduce it. For any $\ket\chi$, measuring the projector
-$\ket\chi\bra\chi$ on $\ket\chi$ gives 1, while on $\rho_A$ it gives
-$\mathrm{Tr}(\ket\chi\bra\chi\,\mathbb{I}/2)=1/2$.
+The cross terms drop out because $\braket{0|1}=0$ on $B$. So the global
+state is pure but the local state is maximally mixed, and no pure state
+of $A$ can reproduce it.
 
-\paragraph{What local operators see.} A local operator acting on part of
-an entangled state sees a mixed state. In $\ket{\Phi^+}$, any
-$M\otimes\mathbb{I}$ gives $\langle M\rangle=\mathrm{Tr}\,M/2$, so
-$\langle X\rangle=\langle Y\rangle=\langle Z\rangle=0$, and every local
-measurement is a coin flip. All of the information sits in the
-correlations, $\langle Z\otimes Z\rangle=\langle X\otimes X\rangle=1$,
-which no local operator can access. The same fact prevents
-teleportation (KLM 5.2) from signaling faster than light: until the two
-classical bits arrive, Bob's qubit is $\mathbb{I}/2$ whatever Alice sent,
-as N\&C 2.4.3 shows with the partial trace.
+\paragraph{What local operators see.} In $\ket{\Phi^+}$ any
+$M\otimes\mathbb{I}$ gives $\langle M\rangle=\mathrm{Tr}\,M/2$, so every
+local measurement is a coin flip and all the information sits in the
+correlations. The same fact keeps teleportation (KLM 5.2) from signaling
+faster than light: until the two classical bits arrive, Bob's qubit is
+$\mathbb{I}/2$ whatever Alice sent (N\&C 2.4.3).
 
 More generally, the Schmidt decomposition (N\&C 2.5) gives
 $$\ket\psi=\sum_i\lambda_i\ket{i_A}\ket{i_B}\quad\Rightarrow\quad
@@ -2127,11 +3953,7 @@ $\cos\theta\ket{00}+\sin\theta\ket{11}$ gives
 $\rho_A=\mathrm{diag}(\cos^2\theta,\sin^2\theta)$ and
 $$\mathrm{Tr}\,\rho_A^2=\cos^4\theta+\sin^4\theta=1-\tfrac12\sin^22\theta.$$
 At $\theta=0$ the state is a product with purity 1, and at
-$\theta=\pi/4$ it is $\ket{\Phi^+}$ with purity $1/2$. Experimentally,
-this is how an isolated many-body system thermalizes: the global state
-stays pure, but entanglement spreads and the purity of each small region
-drops. Cold-atom experiments observe this directly with the two-copy
-interference of IV.A~\cite{kaufman2016}.
+$\theta=\pi/4$ it is $\ket{\Phi^+}$ with purity $1/2$.
 
 \paragraph{2. Purification.} The construction also runs backwards. Any
 mixed state $\rho_A=\sum_ip_i\ket i\bra i$ is the reduced state of the
@@ -2140,22 +3962,92 @@ pure state $\sum_i\sqrt{p_i}\ket i_A\ket i_R$ on a larger system (N\&C
 therefore look identical from inside $A$. A mixed state is what
 entanglement looks like locally.
 
-\paragraph{3. Ignorance and bookkeeping.} Even with perfect unitaries,
-our knowledge can be incomplete. A source may choose its settings at
-random; a measurement result may go unrecorded, giving
-$\rho\to\sum_mP_m\rho P_m$; or we may know only the temperature, giving
-$\rho=e^{-\beta H}/\mathrm{Tr}\,e^{-\beta H}$. One linear object handles
-all of these cases and discards the global phase automatically.
+\paragraph{3. Ignorance.} Even with perfect unitaries we may not know
+everything: a random source setting, an unrecorded measurement
+($\rho\to\sum_mP_m\rho P_m$) or a known temperature
+($\rho\propto e^{-\beta H}$) all need $\rho$.
 
-\paragraph{Summary.} The distinction between pure and mixed states is
-not a distinction between quantum and classical. A pure state is
-complete knowledge of a closed system. A mixed state arises when part of
-the information is held as classical uncertainty, or in correlations
-with a system we do not observe. Perfect isolation removes the first
-source of mixedness. The second remains whenever we look at part of an
-entangled state.
+\paragraph{Summary.} A pure state is complete knowledge of a closed
+system. A mixed state comes from classical uncertainty or from
+correlations with a system we do not observe, and only the first goes
+away with perfect isolation.
 
-\begin{thebibliography}{9}
+\subsection*{Quantum Measurement}
+\addcontentsline{toc}{subsection}{Quantum Measurement}
+
+\noindent\textit{Sources: KLM 3.4 (measurement, including Exercise
+3.4.4); N\&C 2.2.3, 2.2.5 and 2.2.6 (general, projective and POVM
+measurements) and 10.1 (the bit-flip code).}
+
+\paragraph{Projective measurement.} A projective measurement is
+described by an observable $M=\sum_mmP_m$, where the $P_m$ are orthogonal
+projectors with $\sum_mP_m=\mathbb{I}$ (KLM 3.4, N\&C 2.2.5). Outcome $m$
+occurs with probability $p(m)=\bra\psi P_m\ket\psi$, the Born rule, and
+leaves the system in
+$$\ket\psi\ \to\ \frac{P_m\ket\psi}{\sqrt{p(m)}}.$$
+Since $P_m^2=P_m$, an immediate repetition returns the same outcome with
+certainty. Repeated measurement at short intervals therefore pins the
+state in place, which is the Zeno effect of IV.C.1. Among the postulates,
+measurement is the only step that is not unitary. It is irreversible, and
+the outcome is random even when the state is known exactly.
+
+\paragraph{Complete and partial.} A measurement is complete when every
+projector has rank one, $P_k=\ket k\bra k$ for an orthonormal basis.
+This is the von Neumann measurement of KLM 3.4. The outcome then fixes
+the post-measurement state entirely, and all coherence between basis
+states is lost. A measurement is partial when some projectors have rank
+greater than one. This happens when only some qubits are measured, or
+when the observable is degenerate, such as the parity $Z\otimes Z$ with
+$P_{\mathrm{even}}=\ket{00}\bra{00}+\ket{11}\bra{11}$. A partial
+measurement collapses the state only onto an eigenspace. Superpositions
+inside that eigenspace survive with their relative phases intact. POVMs
+(N\&C 2.2.6, reading notes) generalize both cases when only the outcome
+statistics matter.
+
+\paragraph{Destructive and non-destructive.} A destructive measurement
+consumes the system or leaves it in a state unrelated to the outcome. A
+photon detector, for example, absorbs the photon it counts. A
+non-destructive measurement leaves the system in $P_m\ket\psi/\sqrt{p(m)}$,
+so it can be measured again or used further. In practice this is done
+by reading out an ancilla, as in the parity measurement of IV.C.3(b) and
+the controlled-SWAP circuit of IV.B.3.
+
+\paragraph{An application of partial measurement.} Quantum error
+correction depends on partial projective measurements (N\&C 10.1). In
+the bit-flip code a qubit is stored as $\alpha\ket{000}+\beta\ket{111}$.
+Measuring the parities $Z_1Z_2$ and $Z_2Z_3$ projects onto
+two-dimensional subspaces that identify which qubit, if any, has been
+flipped. Both $\ket{000}$ and $\ket{111}$ give the same parities, so the
+measurement learns nothing about $\alpha$ or $\beta$ and leaves the
+encoded superposition intact. A complete measurement of the three qubits
+would locate the error as well, but it would also destroy the encoded
+information. The symmetry post-selection of IV.C.3(b) uses the same
+idea to detect errors without disturbing the computation.
+
+\paragraph{Parity after a complete measurement (KLM Exercise 3.4.4).}
+Measuring both qubits in the computational basis and computing the
+parity of the result gives the same parity statistics as a direct
+parity measurement, since
+$P_{\mathrm{even}}=\ket{00}\bra{00}+\ket{11}\bra{11}$ is the sum of the
+corresponding complete projectors. The two procedures leave different
+states. For $\ket{\Phi^+}=(\ket{00}+\ket{11})/\sqrt2$, the parity
+measurement returns ``even'' with certainty and leaves $\ket{\Phi^+}$
+unchanged, because $P_{\mathrm{even}}\ket{\Phi^+}=\ket{\Phi^+}$. The
+complete measurement also returns even parity, but it collapses the state
+to $\ket{00}$ or $\ket{11}$. Averaged over outcomes, the post-measurement
+state is
+$$\sum_xP_x\rho P_x=\tfrac12\big(\ket{00}\bra{00}+\ket{11}\bra{11}\big)
+\qquad\text{instead of}\qquad
+P_{\mathrm{even}}\rho P_{\mathrm{even}}+P_{\mathrm{odd}}\rho P_{\mathrm{odd}}=\ket{\Phi^+}\bra{\Phi^+}.$$
+A later measurement of $X\otimes X$ distinguishes them, giving
+$\langle X\otimes X\rangle=0$ after the complete measurement and $1$ after
+the parity measurement, as we confirmed numerically. The complete measurement learns the individual bits, and that extra
+information is what kills the coherence between $\ket{00}$ and
+$\ket{11}$. So the two are only equivalent if we throw the state away
+afterwards, which error correction doesn't do.
+
+
+\begin{thebibliography}{99}
 \addcontentsline{toc}{section}{References}
 
 \bibitem{misra1977} B.~Misra and E.~C.~G.~Sudarshan, ``The Zeno's paradox
@@ -2164,10 +4056,6 @@ in quantum theory,'' J.\ Math.\ Phys.\ \textbf{18}, 756 (1977).
 \bibitem{itano1990} W.~M.~Itano, D.~J.~Heinzen, J.~J.~Bollinger and
 D.~J.~Wineland, ``Quantum Zeno effect,'' Phys.\ Rev.\ A \textbf{41}, 2295
 (1990).
-
-\bibitem{kominis2009} I.~K.~Kominis, ``Quantum Zeno effect explains
-magnetic-sensitive radical-ion-pair reactions,'' Phys.\ Rev.\ E
-\textbf{80}, 056115 (2009).
 
 \bibitem{gottesman1999} D.~Gottesman and I.~L.~Chuang, ``Demonstrating the
 viability of universal quantum computation using teleportation and
@@ -2185,16 +4073,73 @@ Phys.\ Rev.\ Lett.\ \textbf{59}, 2044 (1987).
 M.~Rispoli and M.~Greiner, ``Measuring entanglement entropy in a quantum
 many-body system,'' Nature \textbf{528}, 77 (2015).
 
-\bibitem{kaufman2016} A.~M.~Kaufman, M.~E.~Tai, A.~Lukin, M.~Rispoli,
-R.~Schittko, P.~M.~Preiss and M.~Greiner, ``Quantum thermalization through
-entanglement in an isolated many-body system,'' Science \textbf{353}, 794
-(2016).
+\bibitem{klco2026} N.~Klco, private communication via Slack (2026).
+
+\bibitem{wootters1982} W.~K.~Wootters and W.~H.~Zurek, ``A single quantum
+cannot be cloned,'' Nature \textbf{299}, 802 (1982).
+
+\bibitem{dieks1982} D.~Dieks, ``Communication by EPR devices,'' Phys.\ Lett.\ A
+\textbf{92}, 271 (1982).
+
+\bibitem{bb84} C.~H.~Bennett and G.~Brassard, ``Quantum cryptography: Public
+key distribution and coin tossing,'' in \emph{Proceedings of the IEEE
+International Conference on Computers, Systems and Signal Processing}
+(Bangalore, 1984), pp.~175--179.
+
+\bibitem{deutsch1992} D.~Deutsch and R.~Jozsa, ``Rapid solution of problems by
+quantum computation,'' Proc.\ R.\ Soc.\ Lond.\ A \textbf{439}, 553 (1992).
+
+\bibitem{chuang1998} I.~L.~Chuang, L.~M.~K.~Vandersypen, X.~Zhou, D.~W.~Leung and
+S.~Lloyd, ``Experimental realization of a quantum algorithm,'' Nature
+\textbf{393}, 143 (1998).
+
+\bibitem{cubitt2003} T.~S.~Cubitt, F.~Verstraete, W.~D\"ur and J.~I.~Cirac,
+``Separable states can be used to distribute entanglement,'' Phys.\ Rev.\
+Lett.\ \textbf{91}, 037902 (2003).
+
+\bibitem{werner1975} S.~A.~Werner, R.~Colella, A.~W.~Overhauser and
+C.~F.~Eagen, ``Observation of the phase shift of a neutron due to precession
+in a magnetic field,'' Phys.\ Rev.\ Lett.\ \textbf{35}, 1053 (1975).
+
+\bibitem{peres1996} A.~Peres, ``Separability criterion for density
+matrices,'' Phys.\ Rev.\ Lett.\ \textbf{77}, 1413 (1996).
+
+\bibitem{horodecki1996} M.~Horodecki, P.~Horodecki and R.~Horodecki,
+``Separability of mixed states: necessary and sufficient conditions,''
+Phys.\ Lett.\ A \textbf{223}, 1 (1996).
+
+\bibitem{fedrizzi2013} A.~Fedrizzi, M.~Zuppardo, G.~G.~Gillett,
+M.~A.~Broome, M.~P.~Almeida, M.~Paternostro, A.~G.~White and T.~Paterek,
+``Experimental distribution of entanglement with separable carriers,''
+Phys.\ Rev.\ Lett.\ \textbf{111}, 230504 (2013).
+
+\bibitem{hjw1993} L.~P.~Hughston, R.~Jozsa and W.~K.~Wootters, ``A complete
+classification of quantum ensembles having a given density matrix,'' Phys.\
+Lett.\ A \textbf{183}, 14 (1993).
+
+\bibitem{chiaverini2005} J.~Chiaverini, J.~Britton, D.~Leibfried, E.~Knill,
+M.~D.~Barrett, R.~B.~Blakestad, W.~M.~Itano, J.~D.~Jost, C.~Langer,
+R.~Ozeri, T.~Schaetz and D.~J.~Wineland, ``Implementation of the
+semiclassical quantum Fourier transform in a scalable system,'' Science
+\textbf{308}, 997 (2005).
+
+\bibitem{wineland1992} D.~J.~Wineland, J.~J.~Bollinger, W.~M.~Itano,
+F.~L.~Moore and D.~J.~Heinzen, ``Spin squeezing and reduced quantum noise
+in spectroscopy,'' Phys.\ Rev.\ A \textbf{46}, R6797 (1992).
 
 \end{thebibliography}
 
 \section*{Acknowledgments}
 \addcontentsline{toc}{section}{Acknowledgments}
 
-% List collaborators and their contributions.
+I thank Prof.~Natalie Klco for the class lectures and discussions in
+ECE 523, which shaped how I approached many of these exercises. Her
+comments were really useful for the mixed-state
+problems of Section V and for the error-mitigation work in IV.C.3,
+including the reasoning behind the different tolerances for twirling
+and post-selection. I also thank my classmates for the
+in-class collaboration sessions, where working through problems together
+helped me check my reasoning and catch mistakes before writing up the
+solutions. 
 
 \end{document}
